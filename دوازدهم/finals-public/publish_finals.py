@@ -97,6 +97,7 @@ def readme(rows):
              '- فاصلهٔ مطالعه تا مرور همیشه همان هفتهٔ بعد است (۶ روزِ مطالعه، ۷ روز تقویمی)',
              '- تست‌ها و ساعت‌های اصلی برنامه دست‌نخورده‌اند',
              '', 'جزئیات: [FORMULA.md](FORMULA.md) · [تاریخچه و اشکال‌ها](ISSUES.md) · '
+             '[راستی‌آزمایی با کتاب‌ها](BOOK_AUDIT.md) · '
              '[فهرست روزبه‌روز](data/SCHEDULE.md) · '
              '[بستهٔ کامل](finals-public-1405-1406.zip)', '',
              '| آزمون | Word | PDF |', '|---|---|---|']
@@ -111,7 +112,8 @@ def readme(rows):
 def bundle(ids):
     out = BASE / 'finals-public-1405-1406.zip'
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for name in ('README.md', 'FORMULA.md', 'NOTES.md', 'ISSUES.md'):
+        for name in ('README.md', 'FORMULA.md', 'NOTES.md', 'ISSUES.md',
+                     'BOOK_AUDIT.md'):
             if (BASE / name).exists():
                 z.write(BASE / name, name)
         z.write(DATA / 'SCHEDULE.md', 'SCHEDULE.md')

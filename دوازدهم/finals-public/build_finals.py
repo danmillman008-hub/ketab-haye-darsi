@@ -44,20 +44,16 @@ def fa(x):
     return str(x).translate(FA)
 
 
-# (first page, last page, chapter title) — chapter boundaries of each textbook
-BOOKS = {
-    'دین و زندگی': [(1, 26, 'درس ۱–۲'), (27, 60, 'درس ۳–۵'), (61, 79, 'درس ۶'),
-                    (80, 104, 'درس ۷–۸'), (105, 136, 'درس ۹–۱۰')],
-    'فارسی': [(1, 59, 'درس ۱–۷'), (60, 85, 'درس ۸–۹'), (86, 110, 'درس ۱۰–۱۲'),
-              (111, 165, 'درس ۱۳–۱۸')],
-    'عربی': [(1, 32, 'درس ۱–۲'), (33, 48, 'درس ۳'), (49, 64, 'درس ۴')],
-    'زبان انگلیسی': [(1, 59, 'درس ۱–۲'), (60, 74, 'درس ۳'), (75, 99, 'درس ۴')],
-    'هویت اجتماعی': [(1, 43, 'درس ۱–۵'), (44, 90, 'درس ۶–۱۰')],
-    'سلامت و بهداشت': [(1, 100, 'درس ۱–۸'), (101, 184, 'درس ۹–۱۴')],
-}
+# The real page → درس index of each textbook, read out of the six PDFs (Drive
+# folder «نهایی»).  Revision 8 replaced the hand-guessed table that used to live
+# here; the guess invented a «درس ۴» for زبان (the book has three lessons) and cut
+# through several lessons of دین.  See book_index.py and BOOK_AUDIT.md.
+from book_index import (BOOK_INDEX, label as book_label, page_kind,
+                        units_in as BI_units_in)
 
-BOOK_END = {'دین و زندگی': 136, 'فارسی': 165, 'عربی': 64, 'زبان انگلیسی': 99,
-            'هویت اجتماعی': 90, 'سلامت و بهداشت': 184}
+BOOKS = {b: [(lo, hi, t) for lo, hi, t in m['units']] for b, m in BOOK_INDEX.items()}
+
+BOOK_END = {b: m['last_printed'] for b, m in BOOK_INDEX.items()}
 
 # The MAZ «زودبیست» budget, exactly as the PDF prints it: (stage, exam, subject,
 # first page, last page). Rows repeat earlier pages on purpose (stage 3 فارسی
@@ -100,13 +96,8 @@ BOOK_START = {'دین و زندگی': 6, 'فارسی': 12, 'عربی': 1, 'زب�
 
 
 def segment(book, a, b):
-    parts = []
-    for lo, hi, title in BOOKS[book]:
-        x, y = max(a, lo), min(b, hi)
-        if x <= y:
-            rng = f'ص{fa(x)}' if x == y else f'ص{fa(x)}–{fa(y)}'
-            parts.append(f'{title}؛ {rng}')
-    return ' · '.join(parts) or f'ص{fa(a)}–{fa(b)}'
+    """The درس (or lessons) that really occupy printed pages a–b."""
+    return book_label(book, a, b)
 
 
 def base_boxes(day):
@@ -460,14 +451,30 @@ def main():
                     kind = c['kind']          # 'study' | 'review' | 'extra'
                     review = kind != 'study'
                     book = u['book']
+                    # a span that runs over a chapter-divider page is clamped to
+                    # the lesson pages it really contains, so that `pages` and the
+                    # printed «درس …؛ صa–b» always say the same thing
+                    real = BI_units_in(book, u['first'], u['last'])
+                    if not real:
+                        continue          # nothing but front matter / a divider
+                    lo, hi = u['first'], u['last']   # the budget's own span …
+                    pages = [lo, hi]
+                    for k in range(u['first'], u['last'] + 1):
+                        # … trimmed to the lesson pages, but never across a page
+                        # that belongs to no lesson (a chapter divider): a box is
+                        # one unbroken read, so ص92–101 keeps ص101 and says so
+                        if page_kind(book, k) == 'non-lesson' and k not in (u['first'], u['last']):
+                            pages = [real[0][0], real[-1][1]]
+                            break
+                    lo, hi = pages
                     head = ('مرور ' if review else '') + book
                     d['boxes'].append(dict(
                         subject=TITLE,
-                        topic=f'{head}؛ {segment(book, u["first"], u["last"])}',
+                        topic=f'{head}؛ {segment(book, lo, hi)}',
                         detail=('مرور هفتهٔ بعد' if kind == 'review'
                                 else 'جمع‌بندی پیش از امتحان' if kind == 'extra'
                                 else 'جمع‌بندی تشریحی؛ متن و تمرین'),
-                        hours=1, tests=0, pages=[u['first'], u['last']],
+                        hours=1, tests=0, pages=[lo, hi],
                         review=review, box_kind=kind))
                     d['hours'] += 1
         meta['id'] = pid + '-finals'
