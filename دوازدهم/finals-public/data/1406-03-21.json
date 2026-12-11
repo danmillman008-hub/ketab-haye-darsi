@@ -59,13 +59,13 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۵–۹۰",
+     "topic": "هویت اجتماعی؛ درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۴–۹۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      85,
+      84,
       90
      ],
      "review": false,
@@ -112,20 +112,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۹۴–۹۹",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "سلامت و بهداشت؛ درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۸–۱۸۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      94,
-      99
+      178,
+      184
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۹–۱۰۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      99,
+      104
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -172,17 +186,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۸–۱۸۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۵–۱۱۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      178,
-      184
+      105,
+      110
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -225,30 +239,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱۰: تمدّن جدید و مسئولیت ما؛ ص۱۳۱–۱۳۶",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۱–۴۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      131,
-      136
+      41,
+      48
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۰",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۸–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      3,
-      10
+      68,
+      74
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -299,17 +313,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۸: عشق جاودانی؛ ص۱۶۰–۱۶۵",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۵: هویت؛ ص۳۷–۴۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      160,
-      165
+      37,
+      42
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -352,30 +366,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الرّابِع: اَلْفَرَزْدَق؛ ص۶۰–۶۴",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      60,
-      64
+      3,
+      10
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۲۷–۳۲ · درس ۴: کنترل وزن و تناسب اندام؛ ص۳۳–۳۴",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۲۷–۳۲ · درس ۴: کنترل وزن و تناسب اندام؛ ص۳۳–۳۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       27,
       34
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -426,17 +440,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۵–۹۰",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      85,
-      90
+      11,
+      18
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -479,30 +493,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      11,
-      18
-     ],
-     "review": true,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       12,
       18
      ],
-     "review": true,
+     "review": false,
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۴: کنترل وزن و تناسب اندام؛ ص۳۵–۳۹ · درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۰–۴۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      35,
+      42
+     ],
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -553,17 +567,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۸–۱۸۴",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      178,
-      184
+      19,
+      24
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -606,30 +620,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۴: کنترل وزن و تناسب اندام؛ ص۳۵–۳۹ · درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۰–۴۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      35,
-      42
-     ],
-     "review": true,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۵",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       19,
-      25
+      26
      ],
-     "review": true,
+     "review": false,
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      26,
+      31
+     ],
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -680,16 +694,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۲۶",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۳–۴۸ · درس ۶: بیماری‌های غیرواگیر؛ ص۴۹–۵۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      19,
-      26
+      43,
+      50
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -733,30 +747,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      26,
-      31
+      6,
+      12
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۳–۴۸ · درس ۶: بیماری‌های غیرواگیر؛ ص۴۹–۵۰",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      43,
-      50
+      32,
+      38
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -807,16 +821,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۱–۵۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      6,
-      12
+      51,
+      58
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -860,30 +874,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      32,
-      38
+      13,
+      19
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۱–۵۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      51,
-      58
+      39,
+      45
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -934,16 +948,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۹–۶۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      13,
-      19
+      59,
+      65
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -987,30 +1001,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      39,
-      45
+      20,
+      26
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۹–۶۵",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      59,
-      65
+      46,
+      52
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1061,16 +1075,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۶۶ · درس ۷: بیماری‌های واگیردار؛ ص۶۷–۷۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      20,
-      26
+      66,
+      72
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1114,30 +1128,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      46,
-      52
+      27,
+      33
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۶۶ · درس ۷: بیماری‌های واگیردار؛ ص۶۷–۷۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۶: نی‌نامه؛ ص۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      66,
-      72
+      53,
+      59
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1188,16 +1202,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۷۳–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      33
+      73,
+      79
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1241,30 +1255,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۶: نی‌نامه؛ ص۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      53,
-      59
+      34,
+      40
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۷۳–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۶۸–۷۱ · درس ۹: کویر؛ ص۷۲–۷۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      73,
-      79
+      68,
+      75
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1315,16 +1329,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۰–۸۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      40
+      80,
+      86
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1368,30 +1382,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۶۸–۷۱ · درس ۹: کویر؛ ص۷۲–۷۵",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      75
+      41,
+      47
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۰–۸۶",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۷: در حقیقت عشق؛ ص۶۰ · درس ۸: از پاریز تا پاریس؛ ص۶۲–۶۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      80,
-      86
+      60,
+      67
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1442,16 +1456,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      41,
-      47
+      15,
+      21
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -1495,30 +1509,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۷: در حقیقت عشق؛ ص۶۰ · درس ۸: از پاریز تا پاریس؛ ص۶۲–۶۷",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۷–۹۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      60,
-      67
+      87,
+      93
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      15,
-      21
+      48,
+      54
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],

@@ -60,17 +60,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۳۶–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹–۱۴۲",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۹",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      136,
-      142
+      52,
+      59
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -114,31 +114,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۵۱–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۷",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      51,
-      57
-     ],
-     "review": true,
-     "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۷: تحوّلات هویتی جامعه؛ ص۵۸–۶۱ · درس ۸: بُعد فرهنگی هویت ایران؛ ص۶۲–۶۴",
+     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۹–۱۵۶",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      58,
-      64
+      149,
+      156
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      19,
+      26
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -190,17 +190,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۵–۱۳۰ · درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۱",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۵ · درس ۹: پایه‌های استوار؛ ص۱۰۶–۱۱۲",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      125,
-      131
+      105,
+      112
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -245,20 +245,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۳–۱۴۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      143,
-      149
+      48,
+      54
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی فارسی؛ درس ۶: نی‌نامه؛ ص۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      53,
+      59
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -307,17 +321,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۵ · درس ۹: پایه‌های استوار؛ ص۱۰۶–۱۱۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      105,
-      111
+      1,
+      6
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -362,20 +376,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۲–۱۳۳ · درس ۱۶: کباب غاز؛ ص۱۳۴–۱۳۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      132,
-      138
+      22,
+      27
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۳–۴۸ · درس ۶: بیماری‌های غیرواگیر؛ ص۴۹–۵۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      43,
+      50
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -423,14 +451,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۵۰–۱۵۶",
+     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۳۵–۱۴۲",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      150,
-      156
+      135,
+      142
      ],
      "review": false,
      "box_kind": "study"
@@ -477,31 +505,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۷: تحوّلات هویتی جامعه؛ ص۵۸–۶۱ · درس ۸: بُعد فرهنگی هویت ایران؛ ص۶۲–۶۴",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      58,
-      64
-     ],
-     "review": true,
-     "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۳۹–۱۴۵",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۵–۸۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      139,
-      145
+      75,
+      81
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      55,
+      60
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -553,14 +581,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۱۲–۱۱۸",
+     "topic": "هویت اجتماعی؛ درس ۷: تحوّلات هویتی جامعه؛ ص۶۰–۶۱ · درس ۸: بُعد فرهنگی هویت ایران؛ ص۶۲–۶۷",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      112,
-      118
+      60,
+      67
      ],
      "review": false,
      "box_kind": "study"
@@ -608,31 +636,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۳–۱۴۹",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۶۸–۷۱ · درس ۹: کویر؛ ص۷۲–۷۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      143,
-      149
+      68,
+      75
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۵–۸۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      75,
-      81
+      7,
+      11
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -684,17 +712,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۵ · درس ۹: پایه‌های استوار؛ ص۱۰۶–۱۱۱",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      105,
-      111
+      28,
+      33
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -739,20 +767,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۲–۱۳۳ · درس ۱۶: کباب غاز؛ ص۱۳۴–۱۳۸",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۱–۵۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      132,
-      138
+      51,
+      58
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      61,
+      67
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   }
  ],

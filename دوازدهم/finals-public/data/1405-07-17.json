@@ -60,7 +60,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -114,7 +114,7 @@
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -353,7 +353,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -407,7 +407,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -469,7 +469,7 @@
      "subject": "دروس نهایی",
      "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -524,7 +524,7 @@
      "subject": "دروس نهایی",
      "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [

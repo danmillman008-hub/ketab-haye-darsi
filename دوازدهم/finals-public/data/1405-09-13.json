@@ -60,7 +60,7 @@
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -114,7 +114,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -176,7 +176,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -231,7 +231,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -293,7 +293,7 @@
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -395,7 +395,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -449,7 +449,7 @@
      "subject": "دروس نهایی",
      "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -511,7 +511,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -566,7 +566,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -628,7 +628,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -683,7 +683,7 @@
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [

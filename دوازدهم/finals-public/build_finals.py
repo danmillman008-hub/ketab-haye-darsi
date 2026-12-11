@@ -36,11 +36,17 @@ OUT = ROOT / 'دوازدهم/finals-public/data'
 FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
 PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
-# «دی: استثنا — مطالعه، بی‌مرور».  The student asked for the دی window (the
-# نوبت اول exam) to carry new pages instead of reviews, because 192 of the
-# 193 pages MAZ budgets for دی are pages never seen before.  The reviews of
-# those boxes move to the first weeks of بهمن.
-DEFER_STAGE = '۴'
+# MAZ prints five stages that are **جمع‌بندی** (consolidation), not new material:
+#
+#   «مرحله چهارم زودبیست: جمع‌بندی نیم‌سال اول — تمرین واقعی برای امتحانات دی»
+#   «مرحله پنجم  زودبیست: جمع‌بندی تشریحی دروس عمومی»
+#   «مرحله هشتم  زودبیست: جمع‌بندی تشریحی نیم‌سال دوم — دروس عمومی»
+#
+# In a consolidation window the student reads the budget's pages once and the
+# plan puts **no review box inside that window at all** — the window itself is
+# the review. That is the student's instruction («دی ماه جمع‌بندی، مرور نمی‌خواهد»)
+# and it is what MAZ says on the page.
+CONSOLIDATE = {'۴', '۵', '۸'}
 
 PUBLIC = ['دین و زندگی', 'فارسی', 'عربی', 'زبان انگلیسی', 'هویت اجتماعی', 'سلامت و بهداشت']
 
@@ -248,10 +254,6 @@ def build():
         return None
 
     stage_of_week = {t: week_stage(w) for t, w in enumerate(weeks)}
-    # the week block that contains the دی exam — used to tag the boxes that
-    # belong to the «دی: مطالعه بی‌مرور» exception
-    exam_week = max(t for t, w in enumerate(weeks)
-                    if any(d['iso'] <= STAGE_EXAM[DEFER_STAGE] for d in w['days']))
 
     # ---- 1) how many new pages each week carries -------------------------
     per_week = defaultdict(list)          # week -> [(book, first, last, stage)]
@@ -272,10 +274,8 @@ def build():
                 if STAGE_OPEN[stage] < d['iso'] < exam]
         slots = sum(1 + d['spare'] for _, _, d in days)
         pages = sum(b - a + 1 for _, a, b in owed)
-        if stage == DEFER_STAGE:
-            # دی: no review inside the window, so study may take every day.
-            # 7 pages a box is the ceiling: 193 pages then need 28 chunks, which
-            # is what the 21 free days of the window can actually hold.
+        if stage in CONSOLIDATE:
+            # a جمع‌بندی window carries no reviews, so every day is available
             n_chunks = min(slots, max(1, ceil(pages / 7)))
         else:
             # half of the window goes to the reviews of the previous week's read
@@ -329,15 +329,13 @@ def build():
                 pending.append((unit, t + 1, wd, stage))
         # 2) the new pages of this week
         for book, a, b, stage in per_week.get(t, []):
-            # A box counts as part of the «دی: مطالعه بی‌مرور» exception when it
-            # is studied in the دی window itself, or in the exam week that
-            # closes it (the first بهمن boxes, ۲۸–۲۹ دی, sit in that same week
-            # block and their reviews have nowhere to go earlier either).
-            deferred = stage == DEFER_STAGE or (
-                stage == next(x for x in STAGE_ORDER if x > DEFER_STAGE)
-                and t <= exam_week)
+            # A box from a جمع‌بندی window (دی، اسفند، اردیبهشت) is read once and
+            # gets NO review box anywhere: the window is the consolidation. The
+            # old code pushed the دی reviews into بهمن; the student asked for
+            # them to be dropped entirely.
+            consolidate = stage in CONSOLIDATE
             unit = dict(book=book, first=a, last=b, stage=stage,
-                        deferred=deferred)
+                        consolidated=consolidate)
             exam = STAGE_EXAM[stage]
             di = place(w, 'study', unit, before=exam)
             if di is None:
@@ -354,14 +352,8 @@ def build():
                 day['boxes'].append(dict(kind='study', unit=unit, day=day['name'],
                                          date=day['date'], iso=day['iso']))
             wd = di
-            # the review of a دی box is deliberately opened in بهمن
-            if stage == DEFER_STAGE:
-                target = next((t2 for t2 in range(placed_week + 1, n)
-                               if weeks[t2]['days'][0]['iso'] > STAGE_EXAM[stage]),
-                              placed_week + 1)
-            else:
-                target = placed_week + 1
-            pending.append((unit, target, wd, stage))
+            if not consolidate:
+                pending.append((unit, placed_week + 1, wd, stage))
     for unit, due, wd, stage in sorted(pending, key=lambda x: x[1]):
         for t2 in range(max(due, 1), n):
             di = place(weeks[t2], 'review', unit, prefer_weekday=wd)
@@ -372,36 +364,74 @@ def build():
         else:
             raise AssertionError(f'no room for the review of {unit}')
 
-    # ---- Khordad: the MAZ budget ends by 29 Ordibehesht, the school exams are
-    # in Khordad. The remaining free days get a consolidation pass over the same
-    # pages, in book order — one box a day, no new page invented.
-    allc = [(bx['unit']['book'], bx['unit']['first'], bx['unit']['last'])
-            for w in weeks for d in w['days'] for bx in d['boxes']
-            if bx['kind'] == 'study']
-    # interleave the consolidation by subject as well, so a Khordad week is not
-    # nine boxes of one book
-    lanes = defaultdict(list)
-    for c in allc:
-        lanes[c[0]].append(c)
-    allc = []
-    while any(lanes.values()):
-        book = max((b for b in lanes if lanes[b]),
-                   key=lambda b: (len(lanes[b]), -PUBLIC.index(b)))
-        allc.append(lanes[book].pop(0))
-    # the consolidation only starts after the last study box: a review of pages
-    # that have not been studied yet would be nonsense on the student's sheet
-    last_study = max((d['iso'] for w in weeks for d in w['days'] for bx in d['boxes']
-                      if bx['kind'] == 'study'), default='')
-    cyc = allc[:]
-    for t, w in enumerate(weeks):
-        for d in w['days']:
-            if d['iso'] <= last_study:
-                continue
-            while len(d['boxes']) < d['capacity'] and cyc:
-                book, a, b = cyc.pop(0)
-                d['boxes'].append(dict(kind='extra',
-                                       unit=dict(book=book, first=a, last=b),
-                                       day=d['name'], date=d['date'], iso=d['iso']))
+    # ---- 3) the جمع‌بندی pass, once per MAZ consolidation window -----------
+    #
+    # MAZ prints **five** consolidation stages, not one:
+    #   ۳؟ no — ۴ «جمع‌بندی نیم‌سال اول» (دی) · ۵ «جمع‌بندی تشریحی دروس عمومی»
+    #   (بهمن–اسفند) · ۷ «جمع‌بندی نیم‌سال دوم، اختصاصی» (فروردین) · ۸ «جمع‌بندی
+    #   نیم‌سال دوم، عمومی» (فروردین–اردیبهشت) · ۹ «آزمون‌های جامع» (خرداد)
+    #
+    # Each of those windows is read once and takes **no review box** — the window
+    # is itself the review. Every free day inside one gets a second pass over
+    # pages the student read *before that window opened*; the pass never runs
+    # ahead of the student and never re-reads the page of the same window.
+    def studied_by(iso):
+        out = {}
+        for w in weeks:
+            for d in w['days']:
+                if d['iso'] >= iso:
+                    continue
+                for bx in d['boxes']:
+                    if bx['kind'] == 'study':
+                        out[bx['unit']['book']] = max(
+                            out.get(bx['unit']['book'], 0), bx['unit']['last'])
+        return out
+
+    # The stages, not the months, are the unit: MAZ numbers them ۴ (دی),
+    # ۵ (بهمن–اسفند), ۷ (فروردین) and ۸ (فروردین–اردیبهشت), and خرداد is ۹.
+    PHASES = [(STAGE_OPEN['۴'], '1405-11-02'),     # مرحله ۴ — دی
+              (STAGE_OPEN['۵'], '1405-12-14'),     # مرحله ۵ — بهمن و اسفند
+              ('1405-12-15', '1406-02-29'),        # مرحله ۷ و ۸ — فروردین و اردیبهشت
+              ('1406-03-01', '9999-99-99')]        # مرحله ۹ — خرداد و تیر
+    for lo, hi in PHASES:
+        # the pool is every page studied BEFORE this window opened: the second
+        # pass is a revision of what the student already knows, never of the
+        # pages this very window is introducing
+        pool = []
+        for w in weeks:
+            for d in w['days']:
+                if d['iso'] >= lo:
+                    continue
+                for bx in d['boxes']:
+                    if bx['kind'] == 'study':
+                        u = bx['unit']
+                        pool.append((u['book'], u['first'], u['last']))
+        if not pool:
+            continue
+        lanes = defaultdict(list)
+        for c in pool:
+            lanes[c[0]].append(c)
+        pool = []
+        while any(lanes.values()):
+            book = max((b for b in lanes if lanes[b]),
+                       key=lambda b: (len(lanes[b]), -PUBLIC.index(b)))
+            pool.append(lanes[book].pop(0))
+        if hi.startswith('9999'):
+            # خرداد: only after the last new page of the year
+            start = max((d['iso'] for w in weeks for d in w['days']
+                         for bx in d['boxes'] if bx['kind'] == 'study'), default='')
+        else:
+            start = lo
+        for w in weeks:
+            for d in w['days']:
+                if not (start < d['iso'] <= hi) and not (start == lo and
+                                                          lo <= d['iso'] <= hi):
+                    continue
+                while len(d['boxes']) < d['capacity'] and pool:
+                    book, a, b = pool.pop(0)
+                    d['boxes'].append(dict(kind='extra',
+                                           unit=dict(book=book, first=a, last=b),
+                                           day=d['name'], date=d['date'], iso=d['iso']))
     return ids, metas, weeks
 
 
@@ -441,7 +471,9 @@ def main():
                 for c in boxes:
                     u = c['unit']
                     kind = c['kind']          # 'study' | 'review' | 'extra'
-                    review = kind != 'study'
+                    # only a real review box says «مرور»; the دومین دور of a
+                    # جمع‌بندی window is a re-read, not a next-week review
+                    review = kind == 'review'
                     book = u['book']
                     # a span that runs over a chapter-divider page is clamped to
                     # the lesson pages it really contains, so that `pages` and the
@@ -450,7 +482,7 @@ def main():
                     if not real:
                         continue          # nothing but front matter / a divider
                     lo, hi = u['first'], u['last']   # the budget's own span …
-                    pages = [lo, hi]
+                    pages = [real[0][0], real[-1][1]]   # … always the lesson pages
                     for k in range(u['first'], u['last'] + 1):
                         # … trimmed to the lesson pages, but never across a page
                         # that belongs to no lesson (a chapter divider): a box is
@@ -459,15 +491,15 @@ def main():
                             pages = [real[0][0], real[-1][1]]
                             break
                     lo, hi = pages
-                    head = ('مرور ' if review else '') + book
+                    head = ('مرور ' if review
+                            else 'جمع‌بندی ' if kind == 'extra' else '') + book
                     d['boxes'].append(dict(
                         subject=TITLE,
                         topic=f'{head}؛ {segment(book, lo, hi)}',
-                        detail=('مرور معوق (پنجرهٔ دی)' if kind == 'review' and u.get('deferred')
-                            else 'مرور هفتهٔ بعد' if kind == 'review'
-                            else 'جمع‌بندی پیش از امتحان' if kind == 'extra'
-                            else 'جمع‌بندی تشریحی؛ متن و تمرین'),
-                        deferred=bool(u.get('deferred')),
+                        detail=('مرور هفتهٔ بعد' if kind == 'review'
+                                else 'دومین دور جمع‌بندی' if kind == 'extra'
+                                else 'جمع‌بندی تشریحی؛ متن و تمرین'),
+                        consolidated=bool(u.get('consolidated')),
                         hours=1, tests=0, pages=[lo, hi],
                         review=review, box_kind=kind))
                     d['hours'] += 1

@@ -58,14 +58,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۷–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲",
+     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      87,
-      92
+      93,
+      98
      ],
      "review": false,
      "box_kind": "study"
@@ -112,9 +112,9 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۳–۹۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -126,17 +126,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۷: در حقیقت عشق؛ ص۶۰ · درس ۸: از پاریز تا پاریس؛ ص۶۲–۶۷",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      60,
-      67
+      19,
+      24
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -188,17 +188,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۱۶ · درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۲",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      16,
-      22
+      19,
+      26
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -243,31 +243,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۷۳–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      73,
-      79
+      20,
+      26
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۲۳–۲۴ · درس ۴: ارزیابی فرهنگ‌ها؛ ص۲۵–۲۹",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      23,
-      29
+      26,
+      31
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -319,17 +319,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۹–۱۵",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۳–۴۸ · درس ۶: بیماری‌های غیرواگیر؛ ص۴۹–۵۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      9,
-      15
+      43,
+      50
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -374,31 +374,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۶۶ · درس ۷: بیماری‌های واگیردار؛ ص۶۷–۷۲",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      66,
-      72
+      27,
+      33
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۰–۸۶",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      80,
-      86
+      32,
+      38
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -449,14 +449,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۳۸",
+     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۹–۱۰۰ · درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۴",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      33,
-      38
+      99,
+      104
      ],
      "review": false,
      "box_kind": "study"
@@ -503,31 +503,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۶۴",
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۴۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      60,
-      64
+      33,
+      40
      ],
      "review": false,
      "box_kind": "study"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۴: ارزیابی فرهنگ‌ها؛ ص۳۰–۳۳ · درس ۵: هویت؛ ص۳۴–۳۶",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      30,
-      36
+      15,
+      21
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -579,17 +579,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۷: بازگشت؛ ص۸۷–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۱–۵۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      87,
-      92
+      51,
+      58
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -634,31 +634,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      93,
-      98
+      34,
+      40
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۷–۹۳",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      87,
-      93
+      39,
+      45
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -710,17 +710,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۶۸–۷۱ · درس ۹: کویر؛ ص۷۲–۷۵",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      75
+      1,
+      6
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -765,31 +765,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      61,
-      67
+      22,
+      27
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۸–۷۴",
-     "detail": "مرور معوق (پنجرهٔ دی)",
-     "deferred": true,
+     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      74
+      2,
+      8
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,

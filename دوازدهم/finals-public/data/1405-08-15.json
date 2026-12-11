@@ -60,7 +60,7 @@
      "subject": "دروس نهایی",
      "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -112,14 +112,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۵",
+     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       19,
-      25
+      24
      ],
      "review": true,
      "box_kind": "review"
@@ -176,7 +176,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -231,7 +231,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -381,7 +381,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -435,7 +435,7 @@
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -538,7 +538,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [

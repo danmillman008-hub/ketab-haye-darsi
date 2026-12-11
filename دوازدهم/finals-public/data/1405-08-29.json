@@ -60,7 +60,7 @@
      "subject": "دروس نهایی",
      "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -114,7 +114,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -176,7 +176,7 @@
      "subject": "دروس نهایی",
      "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -367,7 +367,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -421,7 +421,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -483,7 +483,7 @@
      "subject": "دروس نهایی",
      "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
      "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -538,7 +538,7 @@
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [

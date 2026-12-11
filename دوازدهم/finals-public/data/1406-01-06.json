@@ -59,17 +59,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۷",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۱–۱۱۸",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      101,
-      107
+      111,
+      118
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -112,31 +112,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۸–۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۱۴",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      108,
-      114
-     ],
-     "review": true,
-     "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۸–۱۲۰ · درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۲–۱۲۴",
+     "topic": "سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۳۳–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹–۱۴۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      118,
-      124
+      133,
+      140
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      20,
+      26
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -186,17 +186,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۱۵–۱۲۱",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۹–۱۲۰ · درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۲–۱۲۶",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      115,
-      121
+      119,
+      126
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -239,31 +239,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۲۲–۱۲۸",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      122,
-      128
+      26,
+      31
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۲۷–۳۲ · درس ۴: کنترل وزن و تناسب اندام؛ ص۳۳–۳۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      50
+      27,
+      34
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -313,17 +313,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۱–۱۱۷",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      111,
-      117
+      27,
+      33
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -366,20 +366,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۲۹–۱۳۵",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      129,
-      135
+      32,
+      38
      ],
      "review": false,
-     "box_kind": "study"
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      11,
+      18
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -426,14 +440,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۳۶–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹–۱۴۲",
+     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      136,
-      142
+      44,
+      51
      ],
      "review": false,
      "box_kind": "study"
@@ -479,31 +493,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۸–۱۲۰ · درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۲–۱۲۴",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      118,
-      124
-     ],
-     "review": true,
-     "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۵۱–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۷",
+     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۱–۱۴۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      51,
-      57
+      141,
+      148
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      34,
+      40
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 9,
@@ -553,14 +567,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۵–۱۳۰ · درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۱",
+     "topic": "فارسی؛ درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۷–۱۳۰ · درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۱–۱۳۳ · درس ۱۶: کباب غاز؛ ص۱۳۴",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "deferred": false,
+     "consolidated": true,
      "hours": 1,
      "tests": 0,
      "pages": [
-      125,
-      131
+      127,
+      134
      ],
      "review": false,
      "box_kind": "study"
@@ -606,20 +620,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۰",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      50
+      39,
+      45
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۴: کنترل وزن و تناسب اندام؛ ص۳۵–۳۹ · درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۰–۴۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      35,
+      42
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -666,17 +694,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۱–۱۱۷",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      111,
-      117
+      41,
+      47
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
     }
    ],
    "hours": 10,
@@ -719,20 +747,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۲۹–۱۳۵",
-     "detail": "مرور هفتهٔ بعد",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      129,
-      135
+      46,
+      52
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "extra"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      15,
+      21
+     ],
+     "review": false,
+     "box_kind": "extra"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   }
  ],

@@ -59,16 +59,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      28,
-      33
+      61,
+      67
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -112,30 +112,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۹–۱۵",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      9,
-      15
+      93,
+      98
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۷",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      101,
-      107
+      1,
+      6
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -186,16 +186,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      61,
-      67
+      34,
+      39
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -239,30 +239,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۱۶ · درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      93,
-      98
+      16,
+      22
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۹–۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۱۶",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      7,
-      11
+      109,
+      116
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -313,16 +313,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۸–۷۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      39
+      68,
+      74
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -366,30 +366,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۱۶ · درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۹–۱۰۰ · درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۴",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      16,
-      22
+      99,
+      104
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۸–۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۱۴",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      108,
-      114
+      7,
+      11
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],

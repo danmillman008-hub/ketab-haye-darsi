@@ -224,9 +224,13 @@ def load_boxes():
 
 
 def parse_topic(topic):
-    """«مرور فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸» → (subject, a, b, lesson, review)"""
+    """«مرور فارسی؛ …» / «جمع‌بندی فارسی؛ …» → (subject, a, b, lesson, review)"""
     review = topic.startswith('مرور ')
-    t = topic[5:] if review else topic
+    for prefix in ('مرور ', 'جمع‌بندی '):
+        if topic.startswith(prefix):
+            topic = topic[len(prefix):]
+            break
+    t = topic
     parts = [p.strip() for p in t.split('؛')]
     if len(parts) < 3:
         return None
@@ -277,7 +281,10 @@ def main():
             bad(f'{b["file"]} {b["date"]}: {subj} ص{a}–{bp} is not a valid span (book is ص1–{n})')
             continue
         parsed.append((b, subj, a, bp, lesson, review))
-        if not review:
+        # Only the first read counts for the coverage/order check: a «دومین دور
+        # جمع‌بندی» deliberately re-reads an earlier span on a later date, which
+        # would otherwise look like an overlap running backwards.
+        if not review and b.get('box_kind') == 'study':
             studied[subj].append((b['iso'], a, bp))
 
     # ---- B ---------------------------------------------------------------

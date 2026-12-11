@@ -59,16 +59,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۷–۹۳",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۹: کویر؛ ص۷۶–۸۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      87,
-      93
+      76,
+      83
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -112,30 +112,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      48,
-      54
+      22,
+      27
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۹: کویر؛ ص۷۶–۸۳",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      76,
-      83
+      2,
+      8
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -186,16 +186,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۹۴–۱۰۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      22,
-      27
+      94,
+      100
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -239,30 +239,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      2,
-      8
+      55,
+      60
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۹۴–۱۰۰",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      94,
-      100
+      86,
+      92
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -313,16 +313,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      55,
-      60
+      28,
+      33
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],
@@ -366,30 +366,30 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۹–۱۵",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      86,
-      92
+      9,
+      15
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
-     "detail": "جمع‌بندی پیش از امتحان",
-     "deferred": false,
+     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۸",
+     "detail": "دومین دور جمع‌بندی",
+     "consolidated": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      1,
-      6
+      101,
+      108
      ],
-     "review": true,
+     "review": false,
      "box_kind": "extra"
     }
    ],

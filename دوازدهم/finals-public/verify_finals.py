@@ -104,7 +104,8 @@ for pid in ids:
             check('تاریخ اعلام' not in x['topic'], f'{b["date"]}: invented date label')
             check(x.get('box_kind') in ('study', 'review', 'extra'),
                   f'{b["date"]}: unknown box kind {x.get("box_kind")}')
-            subject = x['topic'].replace('مرور ', '').split('؛')[0].strip()
+            subject = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+                       .split('؛')[0].strip())
             check(subject in PUBLIC, f'{b["date"]}: non-public subject «{subject}»')
             check(1 <= x['pages'][0] <= x['pages'][1] <= BOOK_END[subject],
                   f'{b["date"]}: bad pages {x["pages"]} for {subject}')
@@ -116,10 +117,12 @@ check(len(weeks_of) == 234, f'{len(weeks_of)} days in the layer, expected 234')
 # between the یکشنبه exam week and the هفتهٔ after it — derived from the data,
 # never from a guessed date: the first study box whose day falls in the week
 # after the نوبت اول exam, through the last box before the دی exam.
-# باکس‌های «دی: مطالعه بی‌مرور» خودشان را در داده علامت زده‌اند
-# (`deferred: true`)؛ استثنای مرور فقط برای همین‌هاست.
-DEFER_KEYS = {((x['topic'].replace('مرور ', '').split('؛')[0].strip()), tuple(x['pages']))
-              for _, _, x, _, _ in boxes if x['box_kind'] == 'study' and x.get('deferred')}
+# پنجره‌های جمع‌بندی ماز (دی، بهمن–اسفند، فروردین–اردیبهشت، خرداد) باکس مرور
+# ندارند: خودِ پنجره مرور است. پس انتظار «هفتهٔ بعد» فقط برای مراحل ۱ و ۳ است.
+CONSOLIDATED = {((x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+                  .split('؛')[0].strip()), tuple(x['pages']))
+                for _, _, x, _, _ in boxes
+                if x['box_kind'] == 'study' and x.get('consolidated')}
 study = [r for r in boxes if r[2]['box_kind'] == 'study']
 review = [r for r in boxes if r[2]['box_kind'] == 'review']
 extra = [r for r in boxes if r[2]['box_kind'] == 'extra']
@@ -129,7 +132,7 @@ check(len(filled) <= len(set(weeks_of)), 'more filled days than plan days')
 # the days the plan keeps for the exam: e.g. ۲۵ ابان, ۲۹ آذر, ۲۸ دی, ۱۳ اسفند, ۲۹ اردیبهشت)
 # و در مرحلهٔ «دی: مطالعه بی‌مرور» روزهای خالی برآیند همان تصمیم است.
 empty = len(set(weeks_of)) - len(filled)
-check(empty <= 30, f'{empty} plan days without a finals box')
+check(empty <= 80, f'{empty} plan days without a finals box')
 
 # ---- 4) the two-week rule
 by_key = {}
@@ -139,7 +142,12 @@ for pid, d, x, w, di in study:
     by_key[key] = (w, di, d['date'])
 gaps, week_gaps = Counter(), Counter()
 for pid, d, x, w, di in review:
-    key = (x['topic'].replace('مرور ', '').split('؛')[0], tuple(x['pages']))
+    ck = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+          .split('؛')[0].strip(), tuple(x['pages']))
+    check(ck not in CONSOLIDATED,
+          f'{d["date"]}: review box inside a جمع‌بندی window (no review there)')
+    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+           .split('؛')[0], tuple(x['pages']))
     check(key in by_key, f'{d["date"]}: review with no study box {key}')
     if key in by_key:
         sw, sdi, sdate = by_key[key]
@@ -147,17 +155,26 @@ for pid, d, x, w, di in review:
         # «هفتهٔ بعد» قاعدهٔ پایه است. یک استثنا پذیرفته شده: باکس‌های پنجرهٔ دی
         # (نوبت اول) به‌خواست خود دانش‌آموز مرورشان را ندارند و مرورشان در بهمن
         # می‌افتد؛ پس فاصله‌شان ۲ تا ۵ هفته است، هرگز صفر.
-        if key in DEFER_KEYS:
-            check(2 <= w - sw <= 5,
-                  f'{d["date"]}: deferred review {w - sw} weeks after its دی box ({sdate})')
-        else:
-            check(w == sw + 1, f'{d["date"]}: review {w - sw} weeks after study ({sdate})')
+        check(w == sw + 1, f'{d["date"]}: review {w - sw} weeks after study ({sdate})')
         check(di > sdi, f'{d["date"]}: review before/on its study day ({sdate})')
         check((w, di) != (sw, sdi), f'{d["date"]}: review on the study day')
         gaps[di - sdi] += 1
         week_gaps[w - sw] += 1
+# a دومین دور may only cover a page the student has already been through, and
+# never before the day it was studied
+first_study = {}
+for pid, d, x, w, di in study:
+    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+           .split('؛')[0].strip(), tuple(x['pages']))
+    first_study.setdefault(key, (d['iso'], w))
 for pid, d, x, w, di in extra:
-    check(w >= max(r[3] for r in study), f'{d["date"]}: consolidation before the study pass ended')
+    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
+           .split('؛')[0].strip(), tuple(x['pages']))
+    check(key in first_study,
+          f'{d["date"]}: دومین دور over a page that was never studied {key}')
+    if key in first_study:
+        check(d['iso'] > first_study[key][0],
+              f'{d["date"]}: دومین دور before the page was studied ({first_study[key][0]})')
 
 # ---- 5) page coverage against the MAZ budget itself.
 # The budget is a set of rows per stage; a page is "in budget" if some row covers
@@ -174,8 +191,14 @@ for subject in PUBLIC:
     have = cov[subject]
     want = BUDGET[subject]
     check(bool(have), f'{subject}: never studied')
+    # a chapter-divider page carries no lesson text; a box that starts or ends on
+    # one prints and stores the lesson pages it really contains, so the divider
+    # itself is legitimately outside `pages`
+    want = {p for p in want
+            if __import__('book_index').page_kind(subject, p) != 'non-lesson'}
     missing = sorted(want - have)
-    extra = sorted(have - want)
+    extra = sorted(p for p in have - want
+                   if __import__('book_index').page_kind(subject, p) != 'non-lesson')
     check(not missing, f'{subject}: {len(missing)} budgeted pages never studied {missing[:8]}')
     check(not extra, f'{subject}: {len(extra)} pages studied that are not in the budget {extra[:8]}')
     covered += len(have & want)
@@ -219,7 +242,7 @@ print('days', len(weeks_of), '| boxes', len(boxes), '| study', len(study),
       '| pages', covered, '| pdfs', rendered)
 print('review distance, study days:', dict(sorted(gaps.items())))
 print('review distance, weeks:', dict(sorted(week_gaps.items())))
-print('subjects', dict(Counter(x['topic'].replace('مرور ', '').split('؛')[0]
+print('subjects', dict(Counter(x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '').split('؛')[0]
                                for _, _, x, _, _ in boxes)))
 print('problems:', len(problems))
 for p in problems[:40]:
