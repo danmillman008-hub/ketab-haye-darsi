@@ -58,15 +58,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۳۷–۴۶",
+     "topic": "فارسی؛ درس ۱–۵؛ ص۳۹–۴۵",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      37,
-      46
+      39,
+      45
      ],
-     "review": false
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -110,30 +111,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۴۷–۵۶",
+     "topic": "فارسی؛ درس ۱–۵؛ ص۴۶–۵۲",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      47,
-      56
+      46,
+      52
      ],
-     "review": false
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۵۷–۶۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      57,
-      60
-     ],
-     "review": false
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -182,15 +172,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ درس ۱–۲؛ ص۳۴–۴۳",
+     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۲۷–۳۳",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      43
+      27,
+      33
      ],
-     "review": false
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -235,30 +226,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ درس ۱–۲؛ ص۴۴–۵۱",
+     "topic": "فارسی؛ درس ۱–۵؛ ص۵۳–۵۹",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      51
+      53,
+      59
      ],
-     "review": false
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ درس ۱–۲؛ ص۱۷–۲۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      17,
-      24
-     ],
-     "review": false
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -307,15 +287,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱–۵؛ ص۲۲–۳۱",
-     "detail": "مرور مبحث و تست تشریحی",
+     "topic": "مرور عربی؛ درس ۱–۲؛ ص۹–۱۶",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      22,
-      31
+      9,
+      16
      ],
-     "review": true
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -360,30 +341,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۳–۵؛ ص۲۷–۳۶",
-     "detail": "مرور مبحث و تست تشریحی",
+     "topic": "مرور فارسی؛ درس ۱–۵؛ ص۳۲–۳۸",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      36
+      32,
+      38
      ],
-     "review": true
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۳–۵؛ ص۳۷–۴۶",
-     "detail": "مرور مبحث و تست تشریحی",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      37,
-      46
-     ],
-     "review": true
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 110
   },
   {
@@ -428,9 +398,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور فارسی؛ درس ۱–۵؛ ص۳۹–۴۵",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      39,
+      45
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -471,13 +454,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مطالعه دروس نهایی",
-     "detail": "مرور متن و تمرین تشریحی",
-     "hours": 2,
-     "tests": 0
+     "topic": "مرور فارسی؛ درس ۱–۵؛ ص۴۶–۵۲",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      46,
+      52
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -523,9 +512,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور دین و زندگی؛ درس ۳–۵؛ ص۲۷–۳۳",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      27,
+      33
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -567,13 +569,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مطالعه دروس نهایی",
-     "detail": "مرور متن و تمرین تشریحی",
-     "hours": 2,
-     "tests": 0
+     "topic": "مرور فارسی؛ درس ۱–۵؛ ص۵۳–۵۹",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      53,
+      59
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -619,9 +627,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۳۴–۴۰",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      34,
+      40
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -660,9 +681,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۳–۵؛ ص۴۱–۴۷",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      41,
+      47
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],

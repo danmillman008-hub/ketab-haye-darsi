@@ -92,6 +92,9 @@ for sheet in range(meta['weeks'] * 2):
                    'اهداف: ' + ('زیست و ریاضی' if day['day'] % 2 == 0 else 'فیزیک و شیمی')
                    + (' و دروس نهایی' if any(b['subject'] == 'دروس نهایی' for b in day['boxes']) else ''),
                    day['hours'], day['tests'])
+        # the finals box goes to the end of the day's list so the sheet fills
+        # the main boxes first and the finals box takes the last free cell
+        day['boxes'].sort(key=lambda x: x['subject'] == 'دروس نهایی')
         for row in [1, 3]:
             t.rows[row].height = Mm(31.8 if half == 0 else 25.8)
             t.rows[row + 1].height = Mm(5.5)

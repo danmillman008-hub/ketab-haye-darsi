@@ -74,16 +74,29 @@ def schedule_md(rows):
 
 
 def readme(rows):
+    n_study = sum(1 for m in rows for d in m['days'] for b in d['boxes']
+                  if b.get('subject') == 'دروس نهایی' and b.get('box_kind') == 'study')
+    n_rev = sum(1 for m in rows for d in m['days'] for b in d['boxes']
+                if b.get('subject') == 'دروس نهایی' and b.get('box_kind') == 'review')
+    n_extra = sum(1 for m in rows for d in m['days'] for b in d['boxes']
+                  if b.get('subject') == 'دروس نهایی' and b.get('box_kind') == 'extra')
+    n_days = len({d['iso'] for m in rows for d in m['days']})
+    fa = lambda x: str(x).translate(FA)
     lines = ['# لایهٔ دروس نهایی — فقط دروس عمومی', '',
-             '**این پوشه کاملاً جداست.** هیچ فایلی از `دوازدهم/`، `برنامه تحصیلی/` یا '
-             '`annual/` در این کار تغییر نکرده است؛ همه‌چیز داخل همین پوشه ساخته می‌شود.', '',
-             'روی همان تقویم برنامهٔ اصلی (۴ مهر تا ۲۰ خرداد)، به هر روز یک یا دو باکس '
-             '**دروس نهایی** اضافه شده است — فقط شش درس عمومی، طبق بودجهٔ مرحله‌ای ماز: '
-             'هر بازهٔ صفحه یک بار در باکس «مطالعه» و یک هفته بعد همان بازه در باکس «مرور».', '',
-             '- ۷۰۴ صفحه، ۹۵ باکس مطالعه، ۱۱۳ باکس مرور، ۲۰۸ ساعت',
-             '- ساعت روز هرگز از ۱۰ و تعداد باکس‌ها از ۶ بیشتر نمی‌شود',
+             '**این پوشه کاملاً جداست.** هیچ فایلی از `دوازدهم/annual/`، `برنامه تحصیلی/` '
+             'یا `stitch-14/` تغییر نکرده است؛ همه‌چیز داخل همین پوشه ساخته می‌شود.', '',
+             'این برنامه **برای دانش‌آموز دوازدهم** است، ولی هر فایلِ هفتگی دو هفته دارد: '
+             'هفتهٔ اول درس‌های دوازدهم و هفتهٔ دوم مرور پایهٔ دهم/یازدهم. بنابراین باکس '
+             '**دروس نهایی** در **هر دو هفته** می‌آید: هر بازهٔ صفحه در یک هفته «مطالعه» '
+             'می‌شود و **هفتهٔ بعد** همان بازه «مرور» می‌شود.', '',
+             f'- {fa(n_days)} روز برنامه، {fa(n_study + n_rev + n_extra)} باکس: '
+             f'{fa(n_study)} مطالعه + {fa(n_rev)} مرور هفتهٔ بعد + {fa(n_extra)} جمع‌بندی خرداد',
+             '- ۷۰۴ صفحهٔ عمومی (بودجهٔ مرحله‌ای ماز)، هر صفحه یک بار خوانده می‌شود',
+             '- یک باکس در روز؛ ساعت روز هرگز از ۱۰ و تعداد باکس‌ها از ۶ بیشتر نمی‌شود',
+             '- فاصلهٔ مطالعه تا مرور همیشه همان هفتهٔ بعد است (۶ روزِ مطالعه، ۷ روز تقویمی)',
              '- تست‌ها و ساعت‌های اصلی برنامه دست‌نخورده‌اند',
-             '', 'جزئیات: [FORMULA.md](FORMULA.md) · [فهرست روزبه‌روز](data/SCHEDULE.md) · '
+             '', 'جزئیات: [FORMULA.md](FORMULA.md) · [تاریخچه و اشکال‌ها](ISSUES.md) · '
+             '[فهرست روزبه‌روز](data/SCHEDULE.md) · '
              '[بستهٔ کامل](finals-public-1405-1406.zip)', '',
              '| آزمون | Word | PDF |', '|---|---|---|']
     for meta in rows:
@@ -97,7 +110,7 @@ def readme(rows):
 def bundle(ids):
     out = BASE / 'finals-public-1405-1406.zip'
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for name in ('README.md', 'FORMULA.md', 'NOTES.md'):
+        for name in ('README.md', 'FORMULA.md', 'NOTES.md', 'ISSUES.md'):
             if (BASE / name).exists():
                 z.write(BASE / name, name)
         z.write(DATA / 'SCHEDULE.md', 'SCHEDULE.md')

@@ -56,9 +56,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۱–۱۳؛ ص۱۲۵–۱۳۱",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      125,
+      131
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -95,9 +108,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "هویت اجتماعی؛ درس ۶–۱۰؛ ص۵۰–۵۶",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      50,
+      56
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -141,9 +167,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۴۳–۱۴۹",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      143,
+      149
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -180,9 +219,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۹–۱۰؛ ص۱۰۵–۱۱۱",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      105,
+      111
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -226,9 +278,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور هویت اجتماعی؛ درس ۱–۵؛ ص۴۳–۴۴ · درس ۶–۱۰؛ ص۴۵–۴۹",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      43,
+      49
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -265,9 +330,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۳۶–۱۴۲",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      136,
+      142
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -311,9 +389,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور فارسی؛ درس ۱۱–۱۳؛ ص۱۲۵–۱۳۱",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      125,
+      131
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -350,9 +441,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور هویت اجتماعی؛ درس ۶–۱۰؛ ص۵۰–۵۶",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      50,
+      56
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -396,9 +500,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۴۳–۱۴۹",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      143,
+      149
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -435,9 +552,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور دین و زندگی؛ درس ۹–۱۰؛ ص۱۰۵–۱۱۱",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      105,
+      111
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -481,9 +611,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۱–۱۳؛ ص۱۳۲–۱۳۸",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      132,
+      138
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -520,9 +663,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "هویت اجتماعی؛ درس ۶–۱۰؛ ص۵۷–۶۳",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      57,
+      63
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],

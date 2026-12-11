@@ -58,15 +58,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۶–۸؛ ص۹۵–۱۰۴",
-     "detail": "مرور مبحث و تست تشریحی",
+     "topic": "هویت اجتماعی؛ درس ۱–۵؛ ص۳۸–۴۲",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      95,
-      104
+      38,
+      42
      ],
-     "review": true
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -110,30 +111,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۶–۱۰؛ ص۹۴–۱۰۳",
+     "topic": "زبان انگلیسی؛ درس ۱–۲؛ ص۵۲–۵۹",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      94,
-      103
+      52,
+      59
      ],
-     "review": false
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۶۰–۶۹",
-     "detail": "مرور مبحث و تست تشریحی",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      60,
-      69
-     ],
-     "review": true
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -182,15 +172,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۷۰–۷۴",
-     "detail": "مرور مبحث و تست تشریحی",
+     "topic": "عربی؛ درس ۱–۲؛ ص۲۵–۳۲",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      70,
-      74
+      25,
+      32
      ],
-     "review": true
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -235,30 +226,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۶–۱۰؛ ص۱۰۴–۱۱۰",
+     "topic": "فارسی؛ درس ۶–۱۰؛ ص۸۴–۹۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      104,
-      110
+      84,
+      90
      ],
-     "review": false
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ درس ۳؛ ص۳۳–۴۲",
-     "detail": "مرور مبحث و تست تشریحی",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      33,
-      42
-     ],
-     "review": true
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -307,15 +287,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ درس ۳؛ ص۴۳–۴۸",
-     "detail": "مرور مبحث و تست تشریحی",
+     "topic": "مرور هویت اجتماعی؛ درس ۱–۵؛ ص۲۴–۳۰",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      43,
-      48
+      24,
+      30
      ],
-     "review": true
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -360,30 +341,19 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۹–۱۰؛ ص۱۰۵–۱۱۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور هویت اجتماعی؛ درس ۱–۵؛ ص۳۱–۳۷",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      105,
-      114
+      31,
+      37
      ],
-     "review": false
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۶–۱۰؛ ص۸۴–۹۳",
-     "detail": "مرور مبحث و تست تشریحی",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      84,
-      93
-     ],
-     "review": true
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -428,9 +398,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور هویت اجتماعی؛ درس ۱–۵؛ ص۳۸–۴۲",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      38,
+      42
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -468,9 +451,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور زبان انگلیسی؛ درس ۱–۲؛ ص۵۲–۵۹",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      52,
+      59
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -516,9 +512,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور عربی؛ درس ۱–۲؛ ص۲۵–۳۲",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      25,
+      32
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -557,9 +566,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور فارسی؛ درس ۶–۱۰؛ ص۸۴–۹۰",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      84,
+      90
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -605,9 +627,22 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۶–۱۰؛ ص۹۱–۹۷",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      91,
+      97
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -646,9 +681,22 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۶–۱۰؛ ص۹۸–۱۰۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      98,
+      104
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],
