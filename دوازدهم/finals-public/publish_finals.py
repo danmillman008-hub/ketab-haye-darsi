@@ -113,7 +113,8 @@ def bundle(ids):
     out = BASE / 'finals-public-1405-1406.zip'
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in ('README.md', 'FORMULA.md', 'NOTES.md', 'ISSUES.md',
-                     'BOOK_AUDIT.md', 'PATTERN.md'):
+                     'BOOK_AUDIT.md', 'PATTERN.md',
+                     'INDEX.md'):
             if (BASE / name).exists():
                 z.write(BASE / name, name)
         z.write(DATA / 'SCHEDULE.md', 'SCHEDULE.md')
