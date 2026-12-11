@@ -63,17 +63,12 @@ def fill(content, metrics, b):
 
 
 def fill_finals(content, metrics, b):
-    """Compact layout for the experimental finals box (geometry untouched)."""
-    from docx.shared import RGBColor
+    """Compact layout for a finals box: subject, chapter & pages, hours."""
     margins(content, top=.5, bottom=.3, left=1, right=1)
     text(content.paragraphs[0], '☐ ' + b['subject'], 8.5, True)
     head, _, tail = b['topic'].partition('؛ ')
     p = text(content.add_paragraph(), head, 8.5, True); p.paragraph_format.space_before = Pt(1)
     p = text(content.add_paragraph(), tail, 8, False); p.paragraph_format.space_before = Pt(1)
-    p = text(content.add_paragraph(), b['detail'], 7)
-    p.paragraph_format.space_before = Pt(1)
-    for run in p.runs:
-        run.font.color.rgb = RGBColor.from_string('707070')
     metric_pair(metrics, b['hours'], b['tests'])
     border(content, 'bottom', 'CCCCCC', 3); border(metrics, 'top', 'CCCCCC', 3)
 
