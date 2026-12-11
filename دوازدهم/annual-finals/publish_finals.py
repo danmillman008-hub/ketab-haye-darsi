@@ -1,25 +1,22 @@
-"""Publish the experimental finals-layer files into `دوازدهم/annual-finals/` only.
+"""Publish the finals-layer files into `دوازدهم/annual-finals/` only.
 
 The approved plans in `دوازدهم/` and `برنامه تحصیلی/` are never touched.
 """
 import json
 import shutil
-import subprocess
-import sys
 import zipfile
 from pathlib import Path
 
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = Path(__file__).resolve().parent        # دوازدهم/annual-finals
+BASE = Path(__file__).resolve().parent          # دوازدهم/annual-finals
 DATA = BASE / 'data'
 DOCX = ROOT / '.work/d12finals/docx'
 PDF = ROOT / '.work/d12finals/render'
 
 
 def main():
-    (ROOT / 'دوازدهم/README.md')  # safeguard: the approved README is never regenerated here
     ids = sorted(p.stem for p in DATA.glob('*.json'))
     rows = []
     for pid in ids:
@@ -35,40 +32,60 @@ def main():
         shutil.copy2(pdf, dest / (meta['stem'] + '.pdf'))
         rows.append(meta)
     audit(rows)
+    schedule_md(rows)
     readme(rows)
     bundle(ids)
     print('published', len(rows), 'finals-layer plans')
 
 
 def audit(rows):
-    """Record the final, rendered state of every finals box in one JSON file."""
-    import re
+    """The final, rendered state of every finals box, in one JSON file."""
     out = []
     for meta in rows:
         for day in meta['days']:
             for box in day['boxes']:
-                if box.get('subject') != 'دروس نهایی':
+                if box.get('subject') != 'دروس نهایی' or not box.get('pages'):
                     continue
                 out.append(dict(plan=meta['id'], date=day['date'], iso=day['iso'],
-                                weekday=day['name'], stage=box.get('stage'),
-                                topic=box['topic'], hours=box['hours'],
+                                weekday=day['name'], topic=box['topic'],
+                                pages=box['pages'], hours=box['hours'],
                                 day_hours=day['hours'], day_tests=day['tests'],
                                 boxes_that_day=len(day['boxes'])))
-    (BASE / 'AUDIT.json').write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding='utf-8')
+    (BASE / 'AUDIT.json').write_text(json.dumps(out, ensure_ascii=False, indent=1),
+                                     encoding='utf-8')
     print('audit rows', len(out))
+
+
+def schedule_md(rows):
+    """One line per finals box, grouped by month, for a quick read."""
+    seen, lines = set(), ['# فهرست روزبه‌روز دروس نهایی', '',
+                          '| تاریخ | درس | مبحث و صفحه | ساعت |', '|---|---|---|---|']
+    for meta in rows:
+        for day in meta['days']:
+            for box in day['boxes']:
+                if box.get('subject') != 'دروس نهایی' or not box.get('pages'):
+                    continue
+                key = (day['iso'], box['topic'])
+                if key in seen:
+                    continue
+                seen.add(key)
+                head, _, tail = box['topic'].partition('؛ ')
+                lines.append(f"| {day['date']} | {head} | {tail} | {box['hours']} |")
+    (DATA / 'SCHEDULE.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def readme(rows):
     base_rel = 'دوازدهم/annual-finals'
-    lines = ['# لایهٔ آزمایشی دروس نهایی (زودبیست)', '',
-             '**این پوشه یک نسخهٔ مجزا و آزمایشی است و با برنامهٔ اصلی قاطی نمی‌شود.** '
-             'فایل‌های تأییدشده در [دوازدهم](../README.md) و [برنامه تحصیلی](../../برنامه%20تحصیلی/README.md) '
+    lines = ['# لایهٔ دروس نهایی (دروس عمومی)', '',
+             '**این پوشه نسخهٔ مجزاست و برنامهٔ اصلی را تغییر نمی‌دهد.** فایل‌های تأییدشده در '
+             '[دوازدهم](../README.md) و [برنامه تحصیلی](../../برنامه%20تحصیلی/README.md) '
              'دست‌نخورده‌اند.', '',
-             'روی همان قالب و همان هندسهٔ برنامهٔ اصلی، به هر روز مطالعه یک باکس ۱ ساعتهٔ **دروس نهایی** '
-             'اضافه شده است: ۱۲ صفحه در هر باکس، با نام درس، مبحث و شمارهٔ صفحه، به ترتیب نزدیک‌ترین '
-             'آزمون عمومی. جمع ساعت روز و جمع ساعت هفته به‌طور خودکار یک ساعت بالا می‌رود؛ تعداد تست هیچ '
-             'هفته‌ای تغییر نکرده است.', '',
-             'جزئیات فرمول و فهرست روزبه‌روز: [FORMULA.md](FORMULA.md) · [SCHEDULE.md](data/SCHEDULE.md) · '
+             'روی همان تقویم و همان قالب برنامهٔ اصلی — از ۴ مهر تا ۲۰ خرداد — به هر روز مطالعه '
+             'یک باکس **دروس نهایی** اضافه شده است: **۱ ساعت در روزهای معمولی و ۲ ساعت در '
+             'روزهای ۷ ساعته**؛ ۱۲۶ باکس، ۱۸۸ ساعت. هر باکس فقط نام درس، مبحث، صفحه و ساعت را '
+             'می‌گوید؛ ساعت روز از ۱۰ و تعداد باکس‌ها از ۶ بیشتر نمی‌شود و تعداد تست‌ها تغییر '
+             'نکرده است.', '',
+             'جزئیات: [FORMULA.md](FORMULA.md) · [فهرست روزبه‌روز](data/SCHEDULE.md) · '
              '[بستهٔ کامل](annual-finals-1405-1406.zip)', '',
              '| آزمون | Word | PDF |', '|---|---|---|']
     for meta in rows:
@@ -88,8 +105,10 @@ def bundle(ids):
         for pid in ids:
             meta = json.loads((DATA / f'{pid}.json').read_text())
             rel = Path(meta['directory']).relative_to('دوازدهم/annual-finals')
-            z.write(ROOT / meta['directory'] / (meta['stem'] + '.docx'), str(rel / (meta['stem'] + '.docx')))
-            z.write(ROOT / meta['directory'] / (meta['stem'] + '.pdf'), str(rel / (meta['stem'] + '.pdf')))
+            z.write(ROOT / meta['directory'] / (meta['stem'] + '.docx'),
+                    str(rel / (meta['stem'] + '.docx')))
+            z.write(ROOT / meta['directory'] / (meta['stem'] + '.pdf'),
+                    str(rel / (meta['stem'] + '.pdf')))
     print('bundle', out.name, out.stat().st_size, 'bytes')
 
 

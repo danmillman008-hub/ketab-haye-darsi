@@ -70,7 +70,7 @@ def fill_finals(content, metrics, b):
     head, _, tail = b['topic'].partition('؛ ')
     p = text(content.add_paragraph(), head, 8.5, True); p.paragraph_format.space_before = Pt(1)
     p = text(content.add_paragraph(), tail, 8, False); p.paragraph_format.space_before = Pt(1)
-    p = text(content.add_paragraph(), b['stage'], 7)
+    p = text(content.add_paragraph(), b['detail'], 7)
     p.paragraph_format.space_before = Pt(1)
     for run in p.runs:
         run.font.color.rgb = RGBColor.from_string('707070')
