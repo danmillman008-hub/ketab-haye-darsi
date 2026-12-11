@@ -70,7 +70,9 @@ def schedule_md(rows):
                     continue
                 seen.add(key)
                 head, _, tail = box['topic'].partition('؛ ')
-                lines.append(f"| {day['date']} | {head} | {tail} | {box['hours']} |")
+                hours = str(box['hours']).translate(
+                    str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+                lines.append(f"| {day['date']} | {head} | {tail} | {hours} |")
     (DATA / 'SCHEDULE.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
