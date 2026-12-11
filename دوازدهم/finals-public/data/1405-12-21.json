@@ -60,13 +60,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۹–۱۰۱",
+     "topic": "مرور عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۹–۴۳",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      99,
-      101
+      39,
+      43
      ],
      "review": true,
      "box_kind": "review"
@@ -113,32 +114,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۵–۱۰۷",
+     "topic": "مرور زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۵–۶۹",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      105,
-      107
+      65,
+      69
      ],
      "review": true,
      "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۵–۴۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      45,
-      48
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -187,13 +176,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۱–۴۴",
+     "topic": "مرور دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۹–۱۰۴",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      41,
-      44
+      99,
+      104
      ],
      "review": true,
      "box_kind": "review"
@@ -241,32 +231,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۲–۱۰۴",
+     "topic": "مرور فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۵–۱۱۰",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      102,
-      104
+      105,
+      110
      ],
      "review": true,
      "box_kind": "review"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۲–۷۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      72,
-      74
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -315,16 +293,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۸–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      71
+      70,
+      74
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -369,13 +348,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۸–۱۱۰",
+     "topic": "مرور عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۴–۴۸",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      108,
-      110
+      44,
+      48
      ],
      "review": true,
      "box_kind": "review"
@@ -431,6 +411,7 @@
      "subject": "دروس نهایی",
      "topic": "سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۷",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -482,16 +463,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۵–۴۸",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۸–۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۱۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      45,
-      48
+      108,
+      114
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -543,13 +525,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۸–۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۱۴",
+     "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۱۵–۱۲۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      108,
-      114
+      115,
+      121
      ],
      "review": false,
      "box_kind": "study"
@@ -597,16 +580,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۲–۷۴",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۲۲–۱۲۸",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      72,
-      74
+      122,
+      128
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -658,16 +642,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۱۵–۱۲۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      115,
-      121
+      70,
+      74
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -709,22 +694,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۲۲–۱۲۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      122,
-      128
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   }
  ],

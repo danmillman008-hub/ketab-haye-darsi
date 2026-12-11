@@ -36,6 +36,11 @@ OUT = ROOT / 'دوازدهم/finals-public/data'
 FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
 PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
+# «دی: استثنا — مطالعه، بی‌مرور».  The student asked for the دی window (the
+# نوبت اول exam) to carry new pages instead of reviews, because 192 of the
+# 193 pages MAZ budgets for دی are pages never seen before.  The reviews of
+# those boxes move to the first weeks of بهمن.
+DEFER_STAGE = '۴'
 
 PUBLIC = ['دین و زندگی', 'فارسی', 'عربی', 'زبان انگلیسی', 'هویت اجتماعی', 'سلامت و بهداشت']
 
@@ -89,8 +94,10 @@ STAGES = [
 # The study window of a stage opens when the previous stage's exam is over.
 STAGE_ORDER = ['۱', '۳', '۴', '۵', '۸']
 STAGE_EXAM = {s: e for s, e, *_ in STAGES}
-WIN_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-            '۵': '1405-10-28', '۸': '1405-12-13'}
+# The day a stage's window opens: the day after the previous stage's exam.
+STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
+              '۵': '1405-10-28', '۸': '1405-12-13'}
+WIN_OPEN = STAGE_OPEN
 BOOK_START = {'دین و زندگی': 6, 'فارسی': 12, 'عربی': 1, 'زبان انگلیسی': 15,
               'هویت اجتماعی': 2, 'سلامت و بهداشت': 3}
 
@@ -205,18 +212,24 @@ def split_range(a, b, n):
 
 
 def build():
-    """Stage-window scheduler (revision 4).
+    """Stage-window scheduler, revision 10.
 
-    MAZ's budget is a list of **windows**, not a wish-list. Stage k owns the days
-    between exam(k-1) and exam(k), and its pages must be studied inside that
-    window. The previous build ignored the windows: it read the whole of سلامت و
-    بهداشت by آذر, so by دی there was almost nothing left and the دی file showed
-    three subjects instead of six.
+    The one rule that decides everything: **a stage's pages belong to the days
+    between the previous exam and its own exam.** MAZ prints «صفحه‌های a تا b»
+    and examines exactly that, so the last page of a stage must be studied
+    before that stage's exam — not in the next stage's window.
 
-    Inside a window the chunks are interleaved over the subjects, so **every week
-    of the window carries every subject of the stage**. A chunk studied in week
-    `w` is reviewed in week `w + 1`, on the same weekday when that day is free.
-    A day takes one box, and a second only on a 7-hour day (which lands on 9 h).
+    Revisions 4–9 got this wrong in a subtle way: they reserved half of every
+    week for reviews, so the study side could only ever use `capacity / 2` and
+    the surplus silently spilled forward. سلامت ۸۷–۱۰۰, هویت ۳۰–۴۲, زبان
+    ۵۲–۵۹ and عربی ۲۵–۳۲ were all read *after* the دی exam even though دی is
+    their deadline.
+
+    This revision places **study boxes first** (they carry the deadline) and
+    the reviews afterwards. That keeps the deadline strict, and the reviews
+    still land one week later whenever the following week has room. In one
+    stage only — دی, at the student's explicit request — the review slot of the
+    window is spent on new pages instead and those pages are reviewed in بهمن.
     """
     ids, metas = load()
     weeks = calendar(ids, metas)
@@ -225,9 +238,6 @@ def build():
     for w in weeks:
         for d in w['days']:
             d['capacity'] = 1 + d['spare']
-
-    def slots(t):
-        return sum(d['capacity'] - len(d['boxes']) for d in weeks[t]['days'])
 
     def week_stage(w):
         """The MAZ stage a week belongs to, by its first day."""
@@ -238,15 +248,14 @@ def build():
         return None
 
     stage_of_week = {t: week_stage(w) for t, w in enumerate(weeks)}
+    # the week block that contains the دی exam — used to tag the boxes that
+    # belong to the «دی: مطالعه بی‌مرور» exception
+    exam_week = max(t for t, w in enumerate(weeks)
+                    if any(d['iso'] <= STAGE_EXAM[DEFER_STAGE] for d in w['days']))
 
-    study_weeks, chunks = {}, {}
-    per_week = defaultdict(list)        # week -> [(book, a, b)] quota for that week
+    # ---- 1) how many new pages each week carries -------------------------
+    per_week = defaultdict(list)          # week -> [(book, first, last, stage)]
     for stage in STAGE_ORDER:
-        ws = [t for t, w in enumerate(weeks)
-              if stage_of_week[t] == stage and t < n - 1]
-        if not ws:
-            continue
-        study_weeks[stage] = ws
         owed = []
         for st, ex, book, a, b in STAGES:
             if st != stage:
@@ -254,130 +263,113 @@ def build():
             lo = max(a, read_upto[book] + 1)
             if lo <= b:
                 owed.append((book, lo, b))
+            read_upto[book] = max(read_upto[book], b)
         if not owed:
             continue
-        pages = sum(b - a + 1 for _, a, b in owed)
         exam = STAGE_EXAM[stage]
-        # real capacity of a week = its days strictly before the exam (a week can
-        # straddle the exam date, e.g. ۲۵ اردیبهشت is the exam itself)
-        cap = [sum(1 + (d['spare'] if d['iso'] < exam else 0)
-                   for d in weeks[t]['days'] if d['iso'] < exam) for t in ws]
-        # Every study box comes back as a review box the next week, so the
-        # window can hold at most `total_cap / 2` study boxes — that is the
-        # binding constraint, not the page count.
-        total_cap = sum(cap)
-        max_chunks = max(1, (total_cap - len(ws)) // 2)
-        want = max(1, min(max_chunks, ceil(pages / 4)))
-        size = max(4, min(14, ceil(pages / want)))
-        # spread the study boxes over the weeks, leaving each week about half of
-        # its days for the reviews
-        allowance = [max(1, min(c // 2, total_cap // 2 // len(ws))) for c in cap]
-        # one queue per book, then interleave: if the queue were simply cut into
-        # contiguous blocks, the first weeks would get all of one book and the
-        # last weeks another, and the دی sheet would again miss subjects.
+        # every day of the window except the exam day itself
+        days = [(t, i, d) for t, w in enumerate(weeks) for i, d in enumerate(w['days'])
+                if STAGE_OPEN[stage] < d['iso'] < exam]
+        slots = sum(1 + d['spare'] for _, _, d in days)
+        pages = sum(b - a + 1 for _, a, b in owed)
+        if stage == DEFER_STAGE:
+            # دی: no review inside the window, so study may take every day.
+            # 7 pages a box is the ceiling: 193 pages then need 28 chunks, which
+            # is what the 21 free days of the window can actually hold.
+            n_chunks = min(slots, max(1, ceil(pages / 7)))
+        else:
+            # half of the window goes to the reviews of the previous week's read
+            n_chunks = min(max(1, slots // 2), max(1, ceil(pages / 6)))
+        size = 2
+        for cand in range(2, 25):
+            if sum(max(1, ceil((b - a + 1) / cand)) for _, a, b in owed) <= n_chunks:
+                size = cand
+                break
         lanes = {}
         for book, a, b in owed:
             k = max(1, ceil((b - a + 1) / size))
             lanes[book] = [(book, ra, rb) for ra, rb in split_range(a, b, k)]
-            read_upto[book] = b
-        # weighted interleave: the book with the most chunks left goes next, so a
-        # 165-page فارسی and a 64-page عربی spread over the same weeks instead of
-        # فارسی taking the whole tail
         queue = []
         while any(lanes.values()):
             book = max((b for b in lanes if lanes[b]),
                        key=lambda b: (len(lanes[b]), -PUBLIC.index(b)))
-            queue.append(lanes[book].pop(0))
-        # spread the queue over the weeks of the window, proportional to slots
-        total = sum(allowance)
-        # hand out the chunks so that no week is over its allowance and the
-        # last week is not left holding the whole tail of one book
-        taken = 0
-        for i, t in enumerate(ws):
-            if i == len(ws) - 1:
-                k = len(queue) - taken
-            else:
-                k = int(round(len(queue) * allowance[i] / total))
-                k = min(k, allowance[i], len(queue) - taken)
-            per_week[t] = queue[taken:taken + k]
-            taken += k
-        # if the last week is over its allowance, push the tail back to earlier
-        # weeks that still have room, keeping every book's order
-        for i in range(len(ws) - 2, -1, -1):
-            if len(per_week[ws[-1]]) <= allowance[-1]:
-                break
-            room = allowance[i] - len(per_week[ws[i]])
-            if room <= 0:
-                continue
-            last = per_week[ws[-1]]
-            move = last[len(last) - min(room, len(last) - allowance[-1]):]
-            if not move:
-                continue
-            per_week[ws[-1]] = last[:len(last) - len(move)]
-            per_week[ws[i]] = per_week[ws[i]] + move
-        if taken < len(queue):                 # anything left spills forward
-            for t in ws:
-                room = allowance[ws.index(t)] - len(per_week.get(t, []))
-                if room <= 0:
-                    continue
-                take = min(room, len(queue) - taken)
-                per_week[t] = per_week.get(t, []) + queue[taken:taken + take]
-                taken += take
-                if taken >= len(queue):
+            queue.append(lanes[book].pop(0) + (stage,))
+        # spread over the window's days in proportion to their capacity,
+        # never more than a day can hold, always in order
+        used = defaultdict(int)
+        cap = {d['iso']: 1 + d['spare'] for _, _, d in days}
+        for i, ch in enumerate(queue):
+            # even pacing: chunk i aims at 1/len of the way through the window
+            tgt = min(len(days) - 1, int(i * len(days) / len(queue)))
+            for j in list(range(tgt, len(days))) + list(range(tgt - 1, -1, -1)):
+                _, di, d = days[j]
+                if used[d['iso']] < cap[d['iso']]:
+                    used[d['iso']] += 1
+                    per_week[days[j][0]].append(ch)
                     break
-        assert taken == len(queue), f'stage {stage}: {len(queue) - taken} chunks left'
+            else:
+                raise AssertionError(f'stage {stage}: no day left for {ch[:3]}')
 
-    # ---- place: week by week, reviews first, then the stage's new pages
-    pending = []                       # [(unit, weekday, target_week)]
+    # ---- 2) place: this week's reviews first, then this week's new pages ----
+    # A review due now is the *promise of the plan* («هفتهٔ بعد»), so it has the
+    # first claim on the week. New pages take whatever days are left, and a new
+    # page that does not fit slides to the next day of the same stage window.
+    # The one exception is the دی window: by the student's instruction it holds
+    # new pages and no reviews, and its reviews open in بهمن.
+    pending = []                    # [(unit, week_due, prefer_weekday, stage)]
     for t, w in enumerate(weeks):
-        # 1) the reviews promised to this week (they always have the first claim
-        #    on the week's free days; a week never gets more new pages than it
-        #    has days left after them)
-        due = [x for x in pending if x[2] == t]
-        pending = [x for x in pending if x[2] != t]
-        for unit, wd, _ in due:
-            # the rule is «the next week», not «six days»: the same weekday when
-            # it is free (exactly 7 days), otherwise any free day of this week
+        # 1) the reviews this week owes
+        due_now = [x for x in pending if x[1] <= t]
+        pending = [x for x in pending if x[1] > t]
+        for unit, due, wd, stage in due_now:
             di = place(w, 'review', unit, prefer_weekday=wd)
             if di is None:
                 di = place(w, 'review', unit, second=True)
             if di is None:
-                raise AssertionError(f'week {t + 1}: review did not fit')
-        # 2) the new pages owed by this week. The quota is a target, not a cap:
-        #    the week uses whatever free days the reviews left, and anything that
-        #    does not fit moves to the next week of the same stage.
-        carry = []
-        for book, a, b in per_week.get(t, []):
-            unit = dict(book=book, first=a, last=b, stage=stage_of_week[t])
-            exam = STAGE_EXAM.get(stage_of_week[t])
-            di = place(w, 'study', unit, before=exam)          # an empty day first
+                pending.append((unit, t + 1, wd, stage))
+        # 2) the new pages of this week
+        for book, a, b, stage in per_week.get(t, []):
+            # A box counts as part of the «دی: مطالعه بی‌مرور» exception when it
+            # is studied in the دی window itself, or in the exam week that
+            # closes it (the first بهمن boxes, ۲۸–۲۹ دی, sit in that same week
+            # block and their reviews have nowhere to go earlier either).
+            deferred = stage == DEFER_STAGE or (
+                stage == next(x for x in STAGE_ORDER if x > DEFER_STAGE)
+                and t <= exam_week)
+            unit = dict(book=book, first=a, last=b, stage=stage,
+                        deferred=deferred)
+            exam = STAGE_EXAM[stage]
+            di = place(w, 'study', unit, before=exam)
             if di is None:
                 di = place(w, 'study', unit, second=True, before=exam)
+            placed_week = t
             if di is None:
-                carry.append((book, a, b))
-                continue
-            pending.append((unit, di, t + 1))
-        if carry:
-            nxt = next((x for x in sorted(per_week) if x > t), None)
-            if nxt is None:
-                raise AssertionError(f'week {t + 1}: {len(carry)} ranges with nowhere to go')
-            per_week[nxt] = carry + per_week[nxt]
-
-    left = {s: len(v) for s, v in chunks.items() if v}
-
-    # any review that could not be placed yet goes to the next week with room
-    for unit, wd, t in pending:
-        placed = False
-        for t2 in range(t, n):
+                # slide to the next day of the same window — never past the exam
+                hit = next(((t2, i, d) for t2 in range(t + 1, n)
+                            for i, d in enumerate(weeks[t2]['days'])
+                            if d['iso'] < exam and len(d['boxes']) < d['capacity']), None)
+                if hit is None:
+                    raise AssertionError(f'{book} {a}-{b}: no day left before {exam}')
+                placed_week, di, day = hit
+                day['boxes'].append(dict(kind='study', unit=unit, day=day['name'],
+                                         date=day['date'], iso=day['iso']))
+            wd = di
+            # the review of a دی box is deliberately opened in بهمن
+            if stage == DEFER_STAGE:
+                target = next((t2 for t2 in range(placed_week + 1, n)
+                               if weeks[t2]['days'][0]['iso'] > STAGE_EXAM[stage]),
+                              placed_week + 1)
+            else:
+                target = placed_week + 1
+            pending.append((unit, target, wd, stage))
+    for unit, due, wd, stage in sorted(pending, key=lambda x: x[1]):
+        for t2 in range(max(due, 1), n):
             di = place(weeks[t2], 'review', unit, prefer_weekday=wd)
+            if di is None:
+                di = place(weeks[t2], 'review', unit, second=True)
             if di is not None:
-                placed = True
                 break
-            di = place(weeks[t2], 'review', unit, second=True)
-            if di is not None:
-                placed = True
-                break
-        if not placed:
+        else:
             raise AssertionError(f'no room for the review of {unit}')
 
     # ---- Khordad: the MAZ budget ends by 29 Ordibehesht, the school exams are
@@ -471,9 +463,11 @@ def main():
                     d['boxes'].append(dict(
                         subject=TITLE,
                         topic=f'{head}؛ {segment(book, lo, hi)}',
-                        detail=('مرور هفتهٔ بعد' if kind == 'review'
-                                else 'جمع‌بندی پیش از امتحان' if kind == 'extra'
-                                else 'جمع‌بندی تشریحی؛ متن و تمرین'),
+                        detail=('مرور معوق (پنجرهٔ دی)' if kind == 'review' and u.get('deferred')
+                            else 'مرور هفتهٔ بعد' if kind == 'review'
+                            else 'جمع‌بندی پیش از امتحان' if kind == 'extra'
+                            else 'جمع‌بندی تشریحی؛ متن و تمرین'),
+                        deferred=bool(u.get('deferred')),
                         hours=1, tests=0, pages=[lo, hi],
                         review=review, box_kind=kind))
                     d['hours'] += 1

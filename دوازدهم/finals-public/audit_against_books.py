@@ -399,9 +399,18 @@ def main():
             bad(f'{b["file"]} {b["date"]}: review «{b["topic"]}» has no study box')
             continue
         w1, w2 = week_of.get(first['iso']), week_of.get(b['iso'])
-        if w1 is not None and w2 is not None and w2 - w1 != 1:
-            bad(f'{b["file"]} {b["date"]}: review is {w2-w1} week block(s) after '
-                f'its study box ({first["date"]}), expected 1')
+        # «هفتهٔ بعد» قاعدهٔ پایه است. استثنای پذیرفته‌شده: باکس‌های پنجرهٔ دی
+        # (نوبت اول) به درخواست دانش‌آموز مرور همان هفته را ندارند و مرورشان در
+        # بهمن می‌افتد، یعنی ۲ تا ۵ هفته بعد؛ هرگز صفر (همان هفته) نمی‌شود.
+        di_box = bool(first.get('deferred'))
+        if w1 is not None and w2 is not None:
+            if di_box:
+                if not 2 <= w2 - w1 <= 5:
+                    bad(f'{b["file"]} {b["date"]}: deferred دی review is '
+                        f'{w2-w1} week block(s) after its study box, expected 2–5')
+            elif w2 - w1 != 1:
+                bad(f'{b["file"]} {b["date"]}: review is {w2-w1} week block(s) after '
+                    f'its study box ({first["date"]}), expected 1')
         s1, s2 = sheet_of.get(first['iso']), sheet_of.get(b['iso'])
         if s1 and s2 and s1 == s2:
             bad(f'{b["file"]} {b["date"]}: review is printed on the same sheet as its '

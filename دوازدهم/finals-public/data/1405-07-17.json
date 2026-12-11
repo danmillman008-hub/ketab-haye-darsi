@@ -58,13 +58,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۹",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       6,
-      9
+      12
      ],
      "review": false,
      "box_kind": "study"
@@ -111,13 +112,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۰–۱۳",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      10,
-      13
+      12,
+      18
      ],
      "review": false,
      "box_kind": "study"
@@ -169,22 +171,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۵",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      15
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -362,13 +351,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۶–۹",
+     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       6,
-      9
+      12
      ],
      "review": true,
      "box_kind": "review"
@@ -415,13 +405,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۱۰–۱۳",
+     "topic": "مرور فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      10,
-      13
+      12,
+      18
      ],
      "review": true,
      "box_kind": "review"
@@ -476,16 +467,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۵",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      12,
-      15
+      1,
+      6
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -530,13 +522,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۸",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       15,
-      18
+      21
      ],
      "review": false,
      "box_kind": "study"
@@ -588,22 +581,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۴–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۷",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      14,
-      17
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -642,22 +622,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۶–۱۸ · درس ۲: مست و هُشیار؛ ص۱۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      16,
-      19
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   }
  ],

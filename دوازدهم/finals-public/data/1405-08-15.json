@@ -58,13 +58,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۳",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      21,
-      23
+      22,
+      27
      ],
      "review": false,
      "box_kind": "study"
@@ -111,16 +112,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۲۴ · درس ۳: آزادی؛ ص۲۶–۲۷",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۵",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      24,
-      27
+      19,
+      25
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 8,
@@ -172,16 +174,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۹–۱۲",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      9,
-      12
+      7,
+      11
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -226,16 +229,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۲۰–۲۳",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       20,
-      23
+      26
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -284,22 +288,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۵–۸",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      5,
-      8
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -338,22 +329,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۳–۲۶",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      23,
-      26
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 110
   },
   {
@@ -401,13 +379,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۳",
+     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      21,
-      23
+      22,
+      27
      ],
      "review": true,
      "box_kind": "review"
@@ -454,16 +433,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۲۴ · درس ۳: آزادی؛ ص۲۶–۲۷",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      24,
-      27
+      26,
+      31
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -512,22 +492,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۹–۱۲",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      9,
-      12
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -569,16 +536,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۷–۳۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      30
+      20,
+      26
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 8,
@@ -627,22 +595,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۴–۲۶",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      24,
-      26
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -681,22 +636,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۸–۳۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      31
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   }
  ],

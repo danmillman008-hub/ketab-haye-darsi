@@ -60,13 +60,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۴۹",
+     "topic": "عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      49
+      17,
+      20
      ],
      "review": false,
      "box_kind": "study"
@@ -113,16 +114,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
       34,
       39
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 8,
@@ -174,13 +176,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۱–۵۵",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۴۵",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      51,
-      55
+      40,
+      45
      ],
      "review": false,
      "box_kind": "study"
@@ -228,13 +231,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۹ · درس ۴: فقط برای تو؛ ص۴۰–۴۴",
+     "topic": "مرور دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      39,
-      44
+      48,
+      54
      ],
      "review": true,
      "box_kind": "review"
@@ -289,16 +293,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۳۸–۴۳",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      38,
-      43
+      55,
+      60
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -343,13 +348,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۵–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰",
+     "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      45,
-      50
+      46,
+      52
      ],
      "review": true,
      "box_kind": "review"
@@ -403,13 +409,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۴۹",
+     "topic": "مرور عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      49
+      17,
+      20
      ],
      "review": true,
      "box_kind": "review"
@@ -456,16 +463,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "فارسی؛ درس ۶: نی‌نامه؛ ص۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      39
+      53,
+      59
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -517,13 +525,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۱–۵۵",
+     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۴۵",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      51,
-      55
+      40,
+      45
      ],
      "review": true,
      "box_kind": "review"
@@ -571,13 +580,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۶: نی‌نامه؛ ص۵۰–۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴",
+     "topic": "عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۲۱–۲۴",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      50,
-      54
+      21,
+      24
      ],
      "review": false,
      "box_kind": "study"
@@ -632,16 +642,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      17,
-      20
+      55,
+      60
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -686,13 +697,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۴۵",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۴۶–۵۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      40,
-      45
+      46,
+      51
      ],
      "review": false,
      "box_kind": "study"

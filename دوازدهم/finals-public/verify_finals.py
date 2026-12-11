@@ -112,6 +112,14 @@ for pid in ids:
 
 check(len(weeks_of) == 234, f'{len(weeks_of)} days in the layer, expected 234')
 
+# The «دی: مطالعه بی‌مرور» window is the set of consecutive boxes that sit
+# between the یکشنبه exam week and the هفتهٔ after it — derived from the data,
+# never from a guessed date: the first study box whose day falls in the week
+# after the نوبت اول exam, through the last box before the دی exam.
+# باکس‌های «دی: مطالعه بی‌مرور» خودشان را در داده علامت زده‌اند
+# (`deferred: true`)؛ استثنای مرور فقط برای همین‌هاست.
+DEFER_KEYS = {((x['topic'].replace('مرور ', '').split('؛')[0].strip()), tuple(x['pages']))
+              for _, _, x, _, _ in boxes if x['box_kind'] == 'study' and x.get('deferred')}
 study = [r for r in boxes if r[2]['box_kind'] == 'study']
 review = [r for r in boxes if r[2]['box_kind'] == 'review']
 extra = [r for r in boxes if r[2]['box_kind'] == 'extra']
@@ -119,8 +127,9 @@ filled = {di for _, _, _, w, di in boxes}
 check(len(filled) <= len(set(weeks_of)), 'more filled days than plan days')
 # a day may be empty when it falls after its stage's exam (the exam day itself and
 # the days the plan keeps for the exam: e.g. ۲۵ ابان, ۲۹ آذر, ۲۸ دی, ۱۳ اسفند, ۲۹ اردیبهشت)
+# و در مرحلهٔ «دی: مطالعه بی‌مرور» روزهای خالی برآیند همان تصمیم است.
 empty = len(set(weeks_of)) - len(filled)
-check(empty <= 20, f'{empty} plan days without a finals box')
+check(empty <= 30, f'{empty} plan days without a finals box')
 
 # ---- 4) the two-week rule
 by_key = {}
@@ -135,7 +144,14 @@ for pid, d, x, w, di in review:
     if key in by_key:
         sw, sdi, sdate = by_key[key]
         check(w > sw, f'{d["date"]}: review in the same week as its study box ({sdate})')
-        check(w == sw + 1, f'{d["date"]}: review {w - sw} weeks after study ({sdate})')
+        # «هفتهٔ بعد» قاعدهٔ پایه است. یک استثنا پذیرفته شده: باکس‌های پنجرهٔ دی
+        # (نوبت اول) به‌خواست خود دانش‌آموز مرورشان را ندارند و مرورشان در بهمن
+        # می‌افتد؛ پس فاصله‌شان ۲ تا ۵ هفته است، هرگز صفر.
+        if key in DEFER_KEYS:
+            check(2 <= w - sw <= 5,
+                  f'{d["date"]}: deferred review {w - sw} weeks after its دی box ({sdate})')
+        else:
+            check(w == sw + 1, f'{d["date"]}: review {w - sw} weeks after study ({sdate})')
         check(di > sdi, f'{d["date"]}: review before/on its study day ({sdate})')
         check((w, di) != (sw, sdi), f'{d["date"]}: review on the study day')
         gaps[di - sdi] += 1

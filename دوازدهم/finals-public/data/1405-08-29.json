@@ -58,12 +58,13 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۳–۱۶",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      13,
+      12,
       16
      ],
      "review": false,
@@ -111,16 +112,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۱–۳۳",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      31,
-      33
+      26,
+      31
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 8,
@@ -169,9 +171,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      28,
+      33
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -210,22 +226,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۷–۳۰",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      27,
-      30
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -271,22 +274,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۴–۲۶",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      24,
-      26
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -325,22 +315,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۳: آزادی؛ ص۲۸–۳۱",
-     "detail": "مرور هفتهٔ بعد",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      31
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -388,12 +365,13 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۳–۱۶",
+     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
      "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      13,
+      12,
       16
      ],
      "review": true,
@@ -441,16 +419,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۱–۳۳",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
      "hours": 1,
      "tests": 0,
      "pages": [
-      31,
+      27,
       33
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -499,9 +478,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "مرور هفتهٔ بعد",
+     "deferred": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      28,
+      33
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -540,9 +533,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "deferred": false,
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      34,
+      40
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
