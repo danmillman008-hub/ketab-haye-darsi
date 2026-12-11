@@ -58,16 +58,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ درس ۳؛ ص۶۸–۷۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور فارسی؛ درس ۱۰–۱۲؛ ص۹۴–۹۷",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      74
+      94,
+      97
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 9,
@@ -111,19 +111,32 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ درس ۳؛ ص۳۳–۴۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور دین و زندگی؛ درس ۷–۸؛ ص۹۲–۹۵",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      33,
-      40
+      92,
+      95
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "مرور فارسی؛ درس ۱۰–۱۲؛ ص۱۰۲–۱۰۴",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      102,
+      104
+     ],
+     "review": true,
+     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -172,16 +185,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ درس ۳؛ ص۴۱–۴۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور فارسی؛ درس ۱۰–۱۲؛ ص۹۸–۱۰۱",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      41,
-      48
+      98,
+      101
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 10,
@@ -226,19 +239,32 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۰۱–۱۰۷",
+     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۶۰–۶۳",
+     "detail": "مرور هفتهٔ بعد",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      60,
+      63
+     ],
+     "review": true,
+     "box_kind": "review"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ درس ۳؛ ص۳۷–۴۰",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      101,
-      107
+      37,
+      40
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -287,13 +313,13 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۶–۸؛ ص۹۹–۱۰۴",
+     "topic": "مرور عربی؛ درس ۳؛ ص۳۳–۳۶",
      "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      99,
-      104
+      33,
+      36
      ],
      "review": true,
      "box_kind": "review"
@@ -341,19 +367,32 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۶۰–۶۷",
+     "topic": "مرور دین و زندگی؛ درس ۷–۸؛ ص۹۶–۹۸",
      "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      60,
-      67
+      96,
+      98
      ],
      "review": true,
      "box_kind": "review"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ درس ۳؛ ص۶۴–۶۷",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      64,
+      67
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -401,16 +440,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۶۸–۷۴",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "دین و زندگی؛ درس ۷–۸؛ ص۹۹–۱۰۱",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      68,
-      74
+      99,
+      101
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -454,19 +493,32 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ درس ۳؛ ص۳۳–۴۰",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "فارسی؛ درس ۱۰–۱۲؛ ص۱۰۵–۱۰۷",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      33,
-      40
+      105,
+      107
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۷–۸؛ ص۱۰۲–۱۰۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      102,
+      104
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -515,16 +567,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ درس ۳؛ ص۴۱–۴۸",
-     "detail": "مرور هفتهٔ بعد",
+     "topic": "عربی؛ درس ۳؛ ص۴۱–۴۴",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
       41,
-      48
+      44
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -569,19 +621,32 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۰۱–۱۰۷",
+     "topic": "مرور عربی؛ درس ۳؛ ص۳۷–۴۰",
      "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      101,
-      107
+      37,
+      40
      ],
      "review": true,
      "box_kind": "review"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۰–۱۲؛ ص۱۰۸–۱۱۰",
+     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      108,
+      110
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -630,13 +695,13 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۰۸–۱۱۴",
+     "topic": "زبان انگلیسی؛ درس ۳؛ ص۶۸–۷۱",
      "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
      "hours": 1,
      "tests": 0,
      "pages": [
-      108,
-      114
+      68,
+      71
      ],
      "review": false,
      "box_kind": "study"
@@ -684,16 +749,16 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۹–۱۴؛ ص۱۱۵–۱۲۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
+     "topic": "مرور زبان انگلیسی؛ درس ۳؛ ص۶۴–۶۷",
+     "detail": "مرور هفتهٔ بعد",
      "hours": 1,
      "tests": 0,
      "pages": [
-      115,
-      121
+      64,
+      67
      ],
-     "review": false,
-     "box_kind": "study"
+     "review": true,
+     "box_kind": "review"
     }
    ],
    "hours": 8,
