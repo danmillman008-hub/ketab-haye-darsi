@@ -454,7 +454,16 @@ cd دوازدهم/finals-public && node render_finals.mjs && cd ../..
 .venv/bin/python دوازدهم/finals-public/publish_finals.py
 .venv/bin/python دوازدهم/finals-public/verify_finals.py    # باید problems: 0 بدهد
 .venv/bin/python دوازدهم/finals-public/audit_against_books.py  # باید problems: 0 بدهد
+.venv/bin/python دوازدهم/finals-public/safety_check.py     # باید problems: 0 بدهد
 ```
+
+**سه بازرس مستقل، هر کدام با یک منبع حقیقت متفاوت:** `verify_finals.py` برنامه را
+با جدول‌های خودِ `build_finals.py` می‌سنجد، `audit_against_books.py` با شش کتاب
+درسی، و `safety_check.py` با **بروشور ماز** (که خودش دوباره از PDF می‌خواند و
+`build_finals.py` را import نمی‌کند). برای اینکه معلوم شود این بازرس‌ها واقعاً
+گیرا هستند، پنج خرابی عمدی روی نسخهٔ منتشرشده امتحان شد و هر پنج گرفته شد:
+حذف یک باکس، کوچک‌کردن پنهانی یک بازه، جابه‌جا کردن باکس به بعد از مهلت، ساعت
+غلط، و تکرار یک باکس.
 
 `audit_against_books.py` به شش PDF در `google_drive/` نیاز دارد (فولدر «نهایی»).
 اگر نبودند، صادقانه خطا می‌دهد، نه اینکه بی‌صدا رد شود.
