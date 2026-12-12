@@ -57,23 +57,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الرّابِع: اَلْفَرَزْدَق؛ ص۴۹–۵۲",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      49,
-      52
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -114,34 +100,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۳۰ · درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۱–۱۳۳",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۳",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      130,
-      133
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۸: بُعد فرهنگی هویت ایران؛ ص۶۸–۷۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      68,
-      71
+      60,
+      73
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -187,23 +159,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۳۷–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹–۱۴۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      137,
-      140
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -242,37 +200,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۱۶–۱۱۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      116,
-      119
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۰–۸۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      80,
-      83
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -362,34 +292,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۳۴–۱۳۷",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۴–۸۶",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      134,
-      137
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۱–۱۴۴",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      141,
-      144
+      74,
+      86
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -434,23 +350,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۲۰–۱۲۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      120,
-      123
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -490,34 +392,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الرّابِع: اَلْفَرَزْدَق؛ ص۵۳–۵۶",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۷–۹۹",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      53,
-      56
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۳۸–۱۴۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      138,
-      141
+      87,
+      99
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -563,23 +451,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۵–۱۴۸",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      145,
-      148
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -616,37 +490,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱۰: تمدّن جدید و مسئولیت ما؛ ص۱۲۴–۱۲۷",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      124,
-      127
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۴–۸۷",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      84,
-      87
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -692,23 +538,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۹–۱۵۲",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      149,
-      152
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -748,34 +580,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۴۲–۱۴۵",
+     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۹",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      142,
-      145
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۹: بُعد سیاسی هویت ایران؛ ص۷۲–۷۵",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      72,
-      75
+      44,
+      59
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   }
  ],

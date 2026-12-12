@@ -7,7 +7,8 @@ Checks (revision 3 — the two-week model; history in ISSUES.md)
 2. Only the six public subjects; no source name, no invented date label.
 3. **The day ceiling is ۱۲ ساعت, not ۱۰** («سقف ده ساعت را بشکن»), and a day
    carries at most six boxes / three finals boxes of 1–3 hours each. A box's
-   hours are its pages: ~7 pages an hour, so no box is more than 21 pages.
+   hours are its pages: **۱۵ صفحه an hour (revision 18)**, so no box is more
+   than 31 pages.
    Two finals boxes may share one cell of the weekly sheet — it prints both.
 4. **No review and no جمع‌بندی box at all** (revision 13): the student asked for
    the reviews to be deleted and for no invented consolidation on top of MAZ's
@@ -36,6 +37,9 @@ import book_index  # noqa: E402
 from book_index import BOOK_INDEX  # noqa: E402
 
 BOOK_END = {b: m['last_printed'] for b, m in BOOK_INDEX.items()}
+# the yardstick of the layer: ۱۵ صفحه of a book is one hour of study
+# (revision 18; it was ۷ صفحه before the student's «برای هر ۱۵ صفحه ۱ ساعت»).
+PAGES_PER_HOUR = 15
 BOOK_START = {'دین و زندگی': 6, 'فارسی': 12, 'عربی': 1, 'زبان انگلیسی': 15,
               'هویت اجتماعی': 2, 'سلامت و بهداشت': 3}
 # The MAZ days, per subject. **Not** one date per stage: MAZ prints a day next
@@ -122,9 +126,12 @@ for pid in ids:
         for x in finals:
             check(x['tests'] == 0, f'{b["date"]}: finals box carries tests')
             check(1 <= x['hours'] <= 3, f'{b["date"]}: finals box is not 1–3 hours')
+            # **revision 18: ۱۵ صفحه = ۱ ساعت** (was ۷). A box is at most
+            # three hours, so at most ۳×۱۵+۱ pages.
             span = x['pages'][1] - x['pages'][0] + 1
-            check(span <= 3 * 7 + 1, f'{b["date"]}: {span} pages in a box')
-            check(abs(x['hours'] - max(1, round(span / 7))) <= 1,
+            check(span <= 3 * PAGES_PER_HOUR + 1,
+                  f'{b["date"]}: {span} pages in a box')
+            check(abs(x['hours'] - max(1, round(span / PAGES_PER_HOUR))) <= 1,
                   f'{b["date"]}: {span} pages in {x["hours"]} h')
             check('ماز' not in x['topic'], f'{b["date"]}: source name in the topic')
             check('تاریخ اعلام' not in x['topic'], f'{b["date"]}: invented date label')
@@ -164,20 +171,29 @@ empty = len(set(weeks_of)) - len(filled)
 # So the check is now on the *shape* of the distribution, not on its density:
 #   * no stage window may leave a whole week (۶ روز) without a box;
 #   * no day may carry more than the ceiling.
-# «هیچ هفته‌ای خالی نماند»: a **stage window** may not contain six consecutive
-# days without a box. (Outside a window — مهر, and the gap between two stages —
-# the layer has nothing to place yet, so those weeks are legitimately free.)
+# «هیچ هفته‌ای خالی نماند» — but **measured against the stage's own count**.
+# Revision 18 cut the layer to ۱۵ صفحه an hour: a stage now has *fewer boxes
+# than days* (۶ boxes in a ۴۴-day window), so «a box every day» is arithmetically
+# impossible and demanding it only produced noise. What can be demanded is that
+# the boxes are **spread**: inside a stage window no stretch of empty days may
+# be longer than the even spread allows (`⌈days/boxes⌉ + 1`), and the window's
+# ۷-hour days must be used before the ۹-hour ones (checked below).
 STAGE_WIN = [('۱', '1405-07-04', '1405-08-25'), ('۳', '1405-08-25', '1405-09-29'),
              ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-13'),
              ('۸', '1405-12-13', '1406-02-29'), ('۹', '1406-02-29', '1406-04-03')]
 for tag, lo, hi in STAGE_WIN:
     days_in = [iso for iso in sorted(weeks_of) if lo < iso <= hi]
+    n_box = len([1 for _, _, x, _, _ in boxes if x.get('stage') == tag])
+    if not n_box:
+        continue
+    allowed = -(-len(days_in) // n_box) + 1
     run = 0
     for iso in days_in:
         run = 0 if iso in filled else run + 1
-        if run >= 6:
+        if run > allowed:
             check(False, f'stage {tag}: {run} consecutive days without a box '
-                         f'(ends {iso})')
+                         f'(ends {iso}); {n_box} boxes over {len(days_in)} days '
+                         f'allow at most {allowed}')
 # every ۷-hour day of a stage window should carry a box unless the stage simply
 # has fewer boxes than days: measured, not demanded (printed for the record).
 

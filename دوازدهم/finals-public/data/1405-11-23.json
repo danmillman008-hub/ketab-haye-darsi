@@ -98,14 +98,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲–۹۴",
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۴۸",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      92,
-      94
+      33,
+      48
      ],
      "review": false,
      "box_kind": "study"
@@ -198,23 +198,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۶–۶۸",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      66,
-      68
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -301,23 +287,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۸–۱۰۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      98,
-      100
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -362,23 +334,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۵–۹۷",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      95,
-      97
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -416,23 +374,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۲–۴۴",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      42,
-      44
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -519,9 +463,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      60,
+      74
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -608,37 +566,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۸–۱۰۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      98,
-      100
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      102,
-      103
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   }
  ],

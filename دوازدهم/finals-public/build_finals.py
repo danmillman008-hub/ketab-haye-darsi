@@ -37,12 +37,15 @@ OUT = ROOT / 'دوازدهم/finals-public/data'
 
 FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
-PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
-MAX_BOX = 16              # a box bigger than this is not one sitting any more
-# A box may be cut narrower than the nominal ۷ صفحه when a stage's window has
-# far more free cells than its pages need: «با کس بزرگ نماند». A ۴–۵-page box
-# is still one sitting (۱ ساعت) and it lets the ۷-hour days carry a box too.
-BOX_MIN_PAGES = 3
+# **revision 18.** The owner's yardstick: **۱۵ صفحه = ۱ ساعت** (it used to be
+# ۷). Everything below is expressed in that yardstick, so the number of hours a
+# box prints is `round(صفحه ÷ ۱۵)` and a box is ۱۵–۴۴ صفحه wide (۱–۳ ساعت).
+PAGES = 15                # printed pages in one hour of study
+MAX_BOX = 44              # a box bigger than this is not one sitting any more
+# A box may be cut narrower than the nominal ۱۵ صفحه when a stage's window has
+# far more free cells than its pages need. With ۱۵ صفحه an hour, one hour is
+# worth a sensible minimum box; anything smaller is not worth a sheet cell.
+BOX_MIN_PAGES = 6
 # The student's ceiling is now **۱۲ ساعت a day, not ۱۰** («سقف ده ساعت را بشکن»).
 # A day of the weekly sheet has six cells and the main plan already fills four or
 # five of them; one cell is left, and **one finals box goes in it**. So the room a
@@ -53,7 +56,7 @@ BOX_MIN_PAGES = 3
 # complaint, not the ۱۰-hour rule alone.
 DAY_CEILING = 12
 CELLS = 6
-PAGES_PER_HOUR = 7
+PAGES_PER_HOUR = 15       # the owner's yardstick (revision 18)
 HOURS_PER_CELL = 3        # a finals cell holds up to 3 hours of work
 MAX_BOX_HOURS = 3         # … so no box is bigger than 3 hours
 PER_CELL = 2              # boxes that may share one cell on the printed sheet
@@ -330,20 +333,29 @@ def build(grown=None, retry=0):
             before its own MAZ day."""
             return [j for j, d in enumerate(win) if d['iso'] < dl]
 
-        def boxes_for(size):
-            """Cut every row into boxes of `size` pages (never fewer than 1)."""
+        def boxes_for(num=None):
+            """Cut every row into `num` boxes — one per free cell of its line.
+
+            **revision 18 (۱۵ صفحه = ۱ ساعت).** The yardstick decides how wide
+            a box *should* be, not how many boxes there are. Cutting a row into
+            `ceil(total / ۱۵)` boxes was wrong twice over: it made boxes of ۱۰
+            pages (two thirds of an hour, printed as ۱ ساعت) and it left their
+            lines' cells unused, so ۱۴۴ days of the year had no finals box.
+
+            Now the row is cut to the **cells of its own line** (never more than
+            two a day), and the printed hours come out of the pages:
+            `hours = round(pages / ۱۵)`, capped at ۳.
+            """
             out = []
             for book, rs in rows[stage].items():
                 total = sum(b - a + 1 for (a, b, _) in rs)
                 line = line_of(rs[0][2])
-                # a book may not take more boxes than its line has cells: two
-                # cells a day at most, and the other books need cells too
-                # one box per free cell at most, and never a box of fewer
-                # than BOX_MIN_PAGES pages when the row can carry it (`۵ صفحه =
-                # ۱ ساعت`); a ۲-page box is a waste of a cell the sheet does
-                # not have
-                n = max(1, min(len(line) * PER_CELL, len(line) + 1,
-                               ceil(total / size)))
+                if isinstance(num, dict):
+                    n = max(1, num.get(book, 1))
+                elif num:
+                    n = num
+                else:
+                    n = max(1, min(len(line) * PER_CELL, ceil(total / PAGES)))
                 for (ra, rb) in split_range(rs[0][0], rs[-1][1], n):
                     pg = rb - ra + 1
                     out.append(dict(book=book, a=ra, b=rb, dl=rs[0][2],
@@ -352,7 +364,7 @@ def build(grown=None, retry=0):
             out.sort(key=lambda x: (x['dl'], PUBLIC.index(x['book']), x['a']))
             return out
 
-        def fits(size):
+        def fits(num=None):
             """Spread **all** the stage's boxes evenly over its window.
 
             Revision 17 places per book, not per book-slot guess: every box of
@@ -373,7 +385,52 @@ def build(grown=None, retry=0):
               (۷ ساعت → ۸ → ۹ → ۱۰), so the ۷-hour days stop being empty;
             * a book's boxes are handed out in reading order.
             """
-            boxes = boxes_for(size)
+            boxes = boxes_for(num)
+            # a row of ۹۸ pages over ۱۶ days wants ۷ boxes (۱۵ صفحه = ۱ ساعت),
+            # but the sheet only has ۲۴ cells for all six books; the cut is
+            # narrowed here and the caller retries with fewer boxes, so a box
+            # gets bigger instead of a page being dropped
+            by_book = defaultdict(list)
+            for x in boxes:
+                by_book[x['book']].append(x)
+            want = {b: len(v) for b, v in by_book.items()}
+            pages = {b: sum(x['b'] - x['a'] + 1 for x in v) for b, v in by_book.items()}
+            total_pages = sum(pages.values())
+            # **how many boxes may this stage have at all?** one per free
+            # cell, and no more than the pages need at ۱۵ صفحه a hour.
+            # Beyond that the boxes simply get thicker (up to ۳ hours).
+            # the cells that can actually take a box: a book may only use the
+            # days *before* its own MAZ day, so the window's last day is not
+            # free for a book whose deadline is that day
+            usable = sum(start_c[win[x]['iso']]
+                         for x in range(len(win))
+                         if any(win[x]['iso'] < v[0]['dl'] for v in by_book.values()))
+            # each book can take at most one box a day, so a book's boxes are
+            # bounded by the days of its own line too
+            per_book_cap = sum(min(len(line_of(v[0]['dl'])), len(v))
+                               for v in by_book.values())
+            cap = min(usable, ceil(total_pages / PAGES), per_book_cap)
+            if sum(want.values()) > cap:
+                # **largest-remainder split.** The boxes are dealt out in
+                # proportion to the pages of each book, one at least each,
+                # so no book takes three cells for ۳۲ pages while another
+                # sits on ۹۸ pages with one box.
+                base = {b: max(1, int(cap * pages[b] / total_pages)) for b in pages}
+                rest = cap - sum(base.values())
+                order = sorted(pages, key=lambda b: -(cap * pages[b] / total_pages
+                                                      - int(cap * pages[b] / total_pages)))
+                i = 0
+                while rest > 0 and order:
+                    base[order[i % len(order)]] += 1
+                    rest -= 1
+                    i += 1
+                while rest < 0:
+                    big = max((b for b in base if base[b] > 1),
+                              key=lambda b: base[b] - cap * pages[b] / total_pages)
+                    base[big] -= 1
+                    rest += 1
+                want = base
+                boxes = boxes_for(want)
             if not boxes or len(boxes) > sum(start_c.values()):
                 # more boxes than free cells: no placement can hold them all,
                 # so the caller widens the boxes instead of dropping any
@@ -407,66 +464,159 @@ def build(grown=None, retry=0):
             # is near must not wait behind a book that has weeks left
             plan.sort(key=lambda t: (t[3]['dl'], t[0], PUBLIC.index(t[2]), t[1]))
             ideal_of = {(t[2], t[1]): t[0] for t in plan}
-            # ---- each book on its own line, in reading order -------------
-            # One book at a time, in the order of its MAZ day, and inside the
-            # book box by box (so a page read later never lands on an earlier
-            # day — the bug that had فارسی read backwards). Box i of n aims at
-            # `i·(line−1)/(n−1)` of **its own line**, i.e. the window's first
-            # day to the day before the book's MAZ day: the whole window fills,
-            # week by week, because the six lines all span the same window.
-            # When the aimed day is taken, the box takes the nearest free day
-            # *after* the previous box of its book; a ۷-hour day wins a tie.
+            # ---- assign every box a day: a small min-cost flow ------------
+            # **revision 18, the placement.** Cutting the rows to boxes first and
+            # then hoping a day-by-day greedy would seat them kept failing on
+            # دی (۲۴ boxes, ۲۴ cells: one bad choice and the stage could not be
+            # written). So the days are now assigned *globally*: every box of
+            # every book is a unit of flow, every day a node with as many slots
+            # as it has free cells, and the cheapest assignment wins —
+            #
+            #   * a ۷-hour day is cheaper than an ۸- or ۹-hour one (the light
+            #     days must be used before the long ones),
+            #   * a day near the box's own ideal day (`i·(line−1)/(n−1)` of
+            #     its book's line) is cheaper, so the six books stay in step,
+            #   * one book never takes two cells of the same day.
+            #
+            # Order is then free: a book's boxes are simply sorted onto the
+            # days it was given, so page ۵۰ is never printed before page ۱۰.
+            # No page and no box can be lost — the flow either seats every unit
+            # or the stage is reported as impossible.
             out = defaultdict(list)
             free_h = {d['iso']: d['capacity'] for d in win}
-            order_books = sorted(per, key=lambda b: (per[b][0]['dl'], PUBLIC.index(b)))
-            for book in order_books:
-                lst = per[book]
+            nxt = {b: 0 for b in per}
+
+            # ---- tiny min-cost max-flow (successive shortest paths) --------
+            class MCMF:
+                def __init__(self):
+                    self.g = []
+
+                def node(self):
+                    self.g.append([])
+                    return len(self.g) - 1
+
+                def edge(self, u, v, cap, cost):
+                    self.g[u].append([v, cap, cost, len(self.g[v])])
+                    self.g[v].append([u, 0, -cost, len(self.g[u]) - 1])
+
+                def run(self, s, t):
+                    total = 0
+                    while True:
+                        dist = [None] * len(self.g)
+                        inq = [False] * len(self.g)
+                        prev = [None] * len(self.g)
+                        dist[s] = 0
+                        q = [s]
+                        while q:
+                            u = q.pop(0)
+                            inq[u] = False
+                            for i, (v, cap, cost, _) in enumerate(self.g[u]):
+                                if cap and (dist[v] is None or dist[u] + cost < dist[v]):
+                                    dist[v] = dist[u] + cost
+                                    prev[v] = (u, i)
+                                    if not inq[v]:
+                                        inq[v] = True
+                                        q.append(v)
+                        if dist[t] is None:
+                            return total
+                        # push one unit along the cheapest path
+                        v, add = t, 10 ** 9
+                        while v != s:
+                            u, i = prev[v]
+                            add = min(add, self.g[u][i][1])
+                            v = u
+                        v = t
+                        while v != s:
+                            u, i = prev[v]
+                            self.g[u][i][1] -= add
+                            self.g[v][self.g[u][i][3]][1] += add
+                            v = u
+                        total += add
+
+            flow = MCMF()
+            src, snk = flow.node(), flow.node()
+            day_node = [flow.node() for _ in win]
+            for j, d in enumerate(win):
+                flow.edge(day_node[j], snk, max(0, start_c[d['iso']]), 0)
+            # **the stage's boxes spread over the whole window.** Each book's
+            # ideal day is its own line, but with ۱۵ صفحه an hour a stage has
+            # only a handful of boxes (۶ in a ۴۴-day window): giving every book
+            # its own ۰→۱۰۰٪ line piles them on the first and last days and
+            # leaves three weeks empty in between. So the boxes are ranked
+            # *together* — by their book's deadline first, then by how far into
+            # its own book the box is — and rank r of N aims at the r-th day of
+            # the window. The six books therefore take turns through the stage.
+            ordered = sorted(
+                ((box['dl'], (i + 0.5) / len(lst), PUBLIC.index(book), i, book, box)
+                 for book, lst in per.items() for i, box in enumerate(lst)))
+            total_boxes = len(ordered)
+            ideal_of = {}
+            for r, (_, _, _, i, book, box) in enumerate(ordered):
+                target = round(r * (len(win) - 1) / (total_boxes - 1)) \
+                    if total_boxes > 1 else len(win) // 2
+                line = line_of(box['dl'])
+                # never on or after the book's own MAZ day
+                target = min(target, line[-1] if line else 0) if line else target
+                ideal_of[(book, i)] = target
+
+            # a (book, day) gate: at most **one box of a book a day**, so a
+            # book is never read twice in a day (and never out of order)
+            gates = {}
+            for book, lst in per.items():
+                for j in line_of(lst[0]['dl']):
+                    g = flow.node()
+                    flow.edge(g, day_node[j], 1, 0)
+                    gates[(book, j)] = g
+
+            slots = []                      # (book, i, ideal, box, unit node)
+            for book, lst in per.items():
                 n = len(lst)
                 line = line_of(lst[0]['dl'])
-                if not line or n > len(line) * PER_CELL:
-                    return None
-                last = -1
                 for i, box in enumerate(lst):
-                    slot = line[0] if n == 1 else line[round(i * (len(line) - 1) / (n - 1))]
-                    # a day takes the box only if it has a free cell **and** the
-                    # hours left under the ۱۲-hour ceiling. The step must also
-                    # leave one free day per remaining box of this book, or the
-                    # book's own boxes would queue up behind each other at the
-                    # window's end.
-                    left = [j for j in line if j > last]
-                    free = [j for j in left if free_c[win[j]['iso']] > 0
-                            and free_h[win[j]['iso']] >= box['hrs']]
-                    if not free:
-                        return None
-                    need = n - i - 1
-                    capped = [j for j in free
-                              if len([x for x in free if x >= j]) >= need + 1]
-                    if capped:
-                        free = capped
-                    # never after the book's own MAZ day (the line stops there)
-                    near = [j for j in free if abs(j - slot) <= max(2, len(line) // 6)]
-                    pool = near or free
-                    j = min(pool, key=lambda j: (abs(j - slot)
-                                                 + 1.0 * (win[j]['base_hours'] - 7),
-                                                 abs(j - slot),
-                                                 -free_c[win[j]['iso']]))
-                    iso = win[j]['iso']
-                    free_c[iso] -= 1
-                    free_h[iso] -= box['hrs']
-                    last = j
-                    out[iso].append((book, box['a'], box['b'], stage, box['hrs']))
-            return out
+                    ideal = ideal_of[(book, i)]
+                    u = flow.node()
+                    flow.edge(src, u, 1, 0)
+                    for j in line:
+                        if start_c[win[j]['iso']] <= 0:
+                            continue
+                        # a ۷-hour day is preferred to an ۸- or ۹-hour one
+                        cost = abs(j - ideal) + (0 if win[j]['base_hours'] <= 7 else 40)
+                        flow.edge(u, gates[(book, j)], 1, cost)
+                    slots.append((book, i, ideal, box, u))
+            got = flow.run(src, snk)
+            if got != len(slots):
+                return None                 # the window cannot seat the boxes
 
+            # read the assignment back: book → the days it was given. The unit
+            # goes box → gate(book, day) → day; the gate that carries flow is
+            # the one that was used (the gate's own edge to the day is full).
+            gate_day = {g: j for (bk, j), g in gates.items()}
+            days_of = defaultdict(list)
+            for book, i, ideal, box, u in slots:
+                for v, cap, cost, rev in flow.g[u]:
+                    if v in gate_day and flow.g[v][rev][1] == 1:
+                        days_of[book].append(gate_day[v])
+                        break
+            for book, lst in per.items():
+                days = sorted(days_of[book])
+                if len(days) != len(lst):
+                    return None
+                if len(set(days)) != len(days):
+                    return None         # two boxes of a book in one day
+                for k, j in enumerate(days):
+                    box = lst[k]
+                    iso = win[j]['iso']
+                    free_h[iso] -= box['hrs']
+                    free_c[iso] -= 1
+                    nxt[book] += 1
+                    out[iso].append((book, box['a'], box['b'], stage, box['hrs']))
+            if any(free_h[d['iso']] < 0 for d in win):
+                return None                 # hours of a day were overbooked
             return out
 
         start_c = {d['iso']: d['cells'] for d in win}
-        placed = None
-        # a box is one sitting: start at ۷ صفحه = ۱ ساعت and widen only as far
-        # as the stage's own free cells force (never past ۳ ساعت)
-        for size in range(BOX_MIN_PAGES, HOURS_PER_CELL * PAGES + 1):
-            placed = fits(size)
-            if placed is not None:
-                break
+        # one attempt: the rows are already cut to the cells their lines own
+        placed = fits()
         if placed is None:
             raise AssertionError(f'stage {stage}: cannot place its rows '
                                  f'({total_pages} pages, {sum(start_c.values())} cells, {ndays} days)')

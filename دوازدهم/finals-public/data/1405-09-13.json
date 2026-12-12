@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۰–۲۴",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      20,
-      24
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,37 +95,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۵–۲۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      25,
-      29
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۱–۱۵",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      11,
-      15
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -185,23 +143,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۶–۱۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      6,
-      10
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -243,34 +187,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۲۲–۲۴ · درس ۳: آزادی؛ ص۲۶",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸ · درس ۲: مست و هُشیار؛ ص۱۹–۲۴ · درس ۳: آزادی؛ ص۲۶–۲۷",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      22,
-      26
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۲۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      16,
-      20
+      12,
+      27
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -316,23 +246,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۵",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      21,
-      25
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -374,34 +290,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۰–۳۴",
+     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۸–۳۱ · درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۴۳",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      30,
-      34
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۷–۳۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      27,
-      31
+      28,
+      43
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -446,23 +348,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      32,
-      36
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -503,34 +391,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۵–۳۹",
+     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      35,
-      39
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۶–۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      26,
-      30
+      44,
+      59
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -617,37 +491,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۳۷–۴۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      37,
-      41
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۱–۳۵",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      31,
-      35
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -693,23 +539,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۱–۱۵",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      11,
-      15
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -751,34 +583,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      40,
-      43
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۲–۴۶",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۳",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      42,
-      46
+      6,
+      19
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   }
  ],
