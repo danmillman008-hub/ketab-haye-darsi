@@ -24,6 +24,12 @@ def url(rel):
             + quote('دوازدهم/finals-public/' + rel))
 
 
+def tree(rel=''):
+    """A folder link — a `blob` URL on a directory 404s on GitHub."""
+    return (f'https://github.com/{REPO}/tree/{BRANCH}/'
+            + quote('دوازدهم/finals-public/' + rel))
+
+
 def main():
     ids = sorted(p.stem for p in DATA.glob('*.json'))
     metas = [json.loads((DATA / f'{i}.json').read_text()) for i in ids]
@@ -57,7 +63,7 @@ def main():
            f'[SCHEDULE.md]({url("data/SCHEDULE.md")}) |',
            f'| **الگوی برنامه (ماه‌به‌ماه، پنجره‌ها، اعداد)** | '
            f'[PATTERN.md]({url("PATTERN.md")}) |',
-           f'| **همهٔ فایل‌ها در یک پوشه** | [مرور پوشه]({url("")}) |',
+           f'| **همهٔ فایل‌ها در یک پوشه** | [مرور پوشه]({tree()}) |',
            f'| **اشکال هر نسخه و تاریخچه** | [ISSUES.md]({url("ISSUES.md")}) |',
            f'| **راستی‌آزمایی با شش کتاب درسی** | '
            f'[BOOK_AUDIT.md]({url("BOOK_AUDIT.md")}) |',

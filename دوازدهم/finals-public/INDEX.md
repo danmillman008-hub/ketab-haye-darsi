@@ -7,7 +7,7 @@
 | **کل سال در یک فایل (زیپ، ۴۵ فایل)** | [دانلود](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/finals-public-1405-1406.zip) |
 | **فهرست روزبه‌روز — ۱۶۳ باکس، کل سال** | [SCHEDULE.md](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/data/SCHEDULE.md) |
 | **الگوی برنامه (ماه‌به‌ماه، پنجره‌ها، اعداد)** | [PATTERN.md](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/PATTERN.md) |
-| **همهٔ فایل‌ها در یک پوشه** | [مرور پوشه](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/) |
+| **همهٔ فایل‌ها در یک پوشه** | [مرور پوشه](https://github.com/danmillman008-hub/ketab-haye-darsi/tree/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/) |
 | **اشکال هر نسخه و تاریخچه** | [ISSUES.md](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/ISSUES.md) |
 | **راستی‌آزمایی با شش کتاب درسی** | [BOOK_AUDIT.md](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/BOOK_AUDIT.md) |
 | **فرمول و قاعده‌ها** | [FORMULA.md](https://github.com/danmillman008-hub/ketab-haye-darsi/blob/arena/4a570b0c-ketab-haye-darsi/%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85/finals-public/FORMULA.md) |
