@@ -1,0 +1,69 @@
+{
+  "status": "current-pdfs-downloaded-and-checked",
+  "maz_verified_pages": [
+    5,
+    6,
+    7
+  ],
+  "active_book_registry": "BOOK_EDITIONS.json",
+  "active_book_folder": {
+    "id": "1jUwSmhyhmG7gYwdYWs1LzMuzTw4tKPNV",
+    "name": "کتاب‌های درسی تجربی ۱۴۰۵",
+    "url": "https://drive.google.com/drive/folders/1jUwSmhyhmG7gYwdYWs1LzMuzTw4tKPNV"
+  },
+  "files": {
+    "C110216 (2).pdf": {
+      "bytes": 6775781,
+      "sha256": "58f6685b03e63b07a10eb4243f89aca467264eb9d9f419febd2a25bf47320114"
+    },
+    "C111216.pdf": {
+      "bytes": 8357552,
+      "sha256": "ea24ce40ecafd3f5dbdad5ac0e46984c8fe8d43dab33226bd09bda5c03b3262b"
+    },
+    "C112216 (2).pdf": {
+      "bytes": 6587991,
+      "sha256": "e0b8f1be318499a2b162f30a9dea9fc8e8cc334e633ee9748ddfd38e6e0ebd91"
+    },
+    "C110210 (4).pdf": {
+      "bytes": 6891839,
+      "sha256": "ee15155a28806185a3620acbf3f45e4c2825d15e5fb38f57cf14a3bc17ce3e36"
+    },
+    "C111210 (2).pdf": {
+      "bytes": 7867938,
+      "sha256": "c7e35f67ae84d6dedeeefbe3efb77881d39a7620b0e6fc12eeb28358f469f257"
+    },
+    "C112210.pdf": {
+      "bytes": 6806560,
+      "sha256": "8dbf4ab4969abb48bcd55293a834b28fc189f27182d6e5dc7af9a51d6f5ce563"
+    },
+    "C110211 (3).pdf": {
+      "bytes": 7823669,
+      "sha256": "e20ccb8cb88c75dab899ffb9c69801557e5327522044e97c0223840be83da59d"
+    },
+    "C111211 (2).pdf": {
+      "bytes": 9868001,
+      "sha256": "e5c287975ff848a499fc75ed4889120b1cd6aac6b9feb6357e083da3919185b1"
+    },
+    "C112211 (2).pdf": {
+      "bytes": 11403137,
+      "sha256": "bc1b9a3e2e8934025c464672cf0678ffcd7bf20fa2ad39ff14cb397881b1209c"
+    },
+    "C110214 (1).pdf": {
+      "bytes": 11117877,
+      "sha256": "5d8c8f85dc8b79e481694d559404fcf17eacaa1b51f93b746f6a755078a13db9"
+    },
+    "C111244 (1).pdf": {
+      "bytes": 15927226,
+      "sha256": "2fbda9ed4bdedb20ee3182e39e0eb39c15f908770cd7de56fff3d91a6160aac4"
+    },
+    "C112244 (2).pdf": {
+      "bytes": 10573860,
+      "sha256": "25662ce9a7d292b0f70048a82b412e64ed9ac000add1f19730ba9c2b066ebc7e"
+    },
+    "nnn1pTQT401yrhukz2t0zJLr3KNuRZVJwGoorjHP.pdf": {
+      "bytes": 3851220,
+      "sha256": "c9ecf7a0fce8afc87c2c6062dbfe9d2988911cd0a9945baf7a65a22938f78050"
+    }
+  },
+  "verification_scope": "See SOURCE_QA.json and CURRENT_SOURCE_NOTES.md; selected boundary checks, not a full line-by-line textbook audit."
+}
