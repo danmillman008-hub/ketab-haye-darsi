@@ -57,23 +57,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۴۰–۱۵۰ · درس ۱۷: خندۀ تو؛ ص۱۵۲",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      140,
-      152
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -390,9 +376,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۷–۹۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      87,
+      99
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -438,23 +438,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۷–۹۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      87,
-      99
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -493,9 +479,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "هویت اجتماعی؛ درس ۹: بُعد سیاسی هویت ایران؛ ص۷۵–۸۲ · درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۳–۹۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      75,
+      90
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -541,23 +541,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۹: بُعد سیاسی هویت ایران؛ ص۷۵–۸۲ · درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۳–۹۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      75,
-      90
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {

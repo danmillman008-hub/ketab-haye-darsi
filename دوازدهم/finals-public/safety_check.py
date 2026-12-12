@@ -384,6 +384,43 @@ def maz_day_iso(label):
     return f'{year}-{mon:02d}-{day:02d}'
 
 
+def check_light_days(boxes, days):
+    """A ۷-hour day must not be skipped in favour of a ۹-hour one.
+
+    **This is the check that was missing.** The build prefers the lighter day,
+    but the preference is only a cost in a flow, and for twenty revisions its
+    weight was lower than the «stay near the ideal day» term: the published
+    plan put **۳۳ boxes on ۹-hour days while ۶۵ ۷-hour days sat empty** — the
+    exact complaint «روزهایی ۷ ساعت هستند ولی هیچ باکسی ندارند، ولی رفتی روزهایی
+    رو پر کردی که ۱۰ ساعته رو کردی». A flow weight cannot be trusted to encode
+    a promise; the promise is checked here instead.
+
+    The rule: the number of boxes on ۸- or ۹-hour days may not exceed a quarter
+    of all boxes. It is not zero — a ۹-hour day that is the *only* day left in a
+    window still has to take its box — but it can never again be a third of the
+    plan.
+    """
+    # the day's own hours include its finals boxes, so the base is the total
+    # minus the box being counted — that is what «۷ ساعت است» means
+    by_iso = {d['iso']: d for d in days}
+    TITLE = 'دروس نهایی'
+    tally = Counter()
+    for b in boxes:
+        d = by_iso.get(b['iso'])
+        if d is not None:
+            base = d['hours'] - sum(x.get('hours') or 0 for x in d['boxes']
+                                    if x.get('subject') == TITLE)
+            tally[base] += 1
+    heavy = tally.get(8, 0) + tally.get(9, 0)
+    if boxes:
+        share = heavy / len(boxes)
+        if share > 0.25:
+            bad(f'{heavy} of {len(boxes)} boxes ({share:.0%}) sit on ۸- or '
+                f'۹-hour days while ۷-hour days are free — the light-day '
+                f'preference has been overridden by the spread term')
+    return tally
+
+
 def check_hours(boxes):
     """۱ ساعت = ۱۵ صفحه؛ each box ۱–۳ hours and matching its pages."""
     for b in boxes:
@@ -423,6 +460,7 @@ def main():
     check_order(boxes)
     check_dates(boxes, budget)
     check_hours(boxes)
+    check_light_days(boxes, days)
     check_titles(boxes)
 
     rows = sum(len(v) for v in budget.values())

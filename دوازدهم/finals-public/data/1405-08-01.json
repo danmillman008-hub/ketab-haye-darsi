@@ -267,9 +267,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل در همین باکس",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۳۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      15,
+      33
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85,
    "iso": "1405-07-23"
   },
@@ -313,23 +327,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطاها",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۳۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      33
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70,
    "iso": "1405-07-25"
   },

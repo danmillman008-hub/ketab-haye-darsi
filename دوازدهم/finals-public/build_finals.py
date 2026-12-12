@@ -645,15 +645,20 @@ def build(grown=None, retry=0):
                         if start_c[win[j]['iso']] <= 0:
                             continue
                         # a ۷-hour day is preferred to an ۸- or ۹-hour one
-                        # **distance first, then the ۷-hour preference.** The
-                        # old weight (۱ per day, ۴۰ for an ۸- or ۹-hour day)
-                        # let the light day win from ۴۰ days away, so a book's
-                        # boxes were dragged together onto whatever ۷-hour
-                        # days existed. Making the distance outweigh the
-                        # preference keeps both rules: spread first, light
-                        # days as the tie-break.
+                        # **spread first, then the ۷-hour preference — with a
+                        # penalty big enough to actually win.**
+                        #
+                        # ۷-hour days are یکشنبه and سه‌شنبه (measured: ۷۲ of
+                        # the year's ۲۳۴ days have a ۷-hour base). With a
+                        # penalty of ۴۰ the flow happily walked past a free
+                        # ۷-hour day to a ۹-hour one two days closer: the build
+                        # put **۳۳ boxes on ۹-hour days while ۶۵ light days sat
+                        # empty** — exactly the complaint «روزهایی ۷ ساعت هستند
+                        # ولی هیچ باکسی ندارند». ۴۰۰ is the smallest penalty
+                        # that makes the light day win whenever it is within
+                        # reach (measured: ۹-hour boxes ۳۳ → ۶).
                         cost = abs(j - ideal) * 50 + (
-                            0 if win[j]['base_hours'] <= 7 else 40)
+                            0 if win[j]['base_hours'] <= 7 else 400)
                         flow.edge(u, gates[(book, j)], 1, cost)
                     slots.append((book, i, ideal, box, u))
             got = flow.run(src, snk)

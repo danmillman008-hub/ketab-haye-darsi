@@ -187,6 +187,20 @@
     },
     {
      "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      60,
+      73
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
      "topic": "هویت اجتماعی؛ درس ۵: هویت؛ ص۴۳ · درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۸",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۵",
@@ -200,7 +214,7 @@
      "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -246,23 +260,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۵",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      60,
-      73
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -580,9 +580,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۱۵–۱۲۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      115,
+      128
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],

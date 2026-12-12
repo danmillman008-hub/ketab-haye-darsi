@@ -31,9 +31,9 @@
  },
  {
   "plan": "1405-08-01-finals",
-  "date": "۲۵ مهر",
-  "iso": "1405-07-25",
-  "weekday": "شنبه",
+  "date": "۲۳ مهر",
+  "iso": "1405-07-23",
+  "weekday": "پنجشنبه",
   "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۳۳",
   "pages": [
    15,
@@ -41,8 +41,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-08-15-finals",
@@ -61,9 +61,9 @@
  },
  {
   "plan": "1405-08-29-finals",
-  "date": "۱۸ آبان",
-  "iso": "1405-08-18",
-  "weekday": "دوشنبه",
+  "date": "۱۷ آبان",
+  "iso": "1405-08-17",
+  "weekday": "یکشنبه",
   "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۱۷–۲۶",
   "pages": [
    17,
@@ -71,8 +71,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-08-29-finals",
@@ -121,9 +121,9 @@
  },
  {
   "plan": "1405-08-29-finals",
-  "date": "۲۷ آبان",
-  "iso": "1405-08-27",
-  "weekday": "چهارشنبه",
+  "date": "۲۸ آبان",
+  "iso": "1405-08-28",
+  "weekday": "پنجشنبه",
   "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۱۲",
   "pages": [
    1,
@@ -131,14 +131,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-13-finals",
-  "date": "۲ آذر",
-  "iso": "1405-09-02",
-  "weekday": "دوشنبه",
+  "date": "۱ آذر",
+  "iso": "1405-09-01",
+  "weekday": "یکشنبه",
   "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸ · درس ۲: مست و هُشیار؛ ص۱۹–۲۴ · درس ۳: آزادی؛ ص۲۶–۲۷",
   "pages": [
    12,
@@ -146,14 +146,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-13-finals",
-  "date": "۹ آذر",
-  "iso": "1405-09-09",
-  "weekday": "دوشنبه",
+  "date": "۸ آذر",
+  "iso": "1405-09-08",
+  "weekday": "یکشنبه",
   "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
   "pages": [
    20,
@@ -161,8 +161,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-13-finals",
@@ -181,9 +181,9 @@
  },
  {
   "plan": "1405-09-27-finals",
-  "date": "۱۶ آذر",
-  "iso": "1405-09-16",
-  "weekday": "دوشنبه",
+  "date": "۱۵ آذر",
+  "iso": "1405-09-15",
+  "weekday": "یکشنبه",
   "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰–۴۷",
   "pages": [
    34,
@@ -191,14 +191,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-27-finals",
-  "date": "۱۸ آذر",
-  "iso": "1405-09-18",
-  "weekday": "چهارشنبه",
+  "date": "۱۷ آذر",
+  "iso": "1405-09-17",
+  "weekday": "سه‌شنبه",
   "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۵۱",
   "pages": [
    34,
@@ -206,14 +206,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-27-finals",
-  "date": "۲۱ آذر",
-  "iso": "1405-09-21",
-  "weekday": "شنبه",
+  "date": "۱۹ آذر",
+  "iso": "1405-09-19",
+  "weekday": "پنجشنبه",
   "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
   "pages": [
    44,
@@ -221,14 +221,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-09-27-finals",
-  "date": "۲۳ آذر",
-  "iso": "1405-09-23",
-  "weekday": "دوشنبه",
+  "date": "۲۲ آذر",
+  "iso": "1405-09-22",
+  "weekday": "یکشنبه",
   "topic": "دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۶۰",
   "pages": [
    48,
@@ -236,14 +236,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
-  "plan": "1405-10-25-finals",
-  "date": "۲۸ آذر",
-  "iso": "1405-09-28",
-  "weekday": "شنبه",
+  "plan": "1405-09-27-finals",
+  "date": "۲۶ آذر",
+  "iso": "1405-09-26",
+  "weekday": "پنجشنبه",
   "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۳–۱۶ · الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۴",
   "pages": [
    13,
@@ -251,8 +251,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-10-25-finals",
@@ -304,10 +304,10 @@
   "date": "۲ دی",
   "iso": "1405-10-02",
   "weekday": "چهارشنبه",
-  "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۹",
+  "topic": "سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸ · درس ۳: برنامۀ غذایی سالم؛ ص۱۹",
   "pages": [
-   15,
-   29
+   3,
+   19
   ],
   "hours": 1,
   "review": false,
@@ -319,10 +319,10 @@
   "date": "۳ دی",
   "iso": "1405-10-03",
   "weekday": "پنجشنبه",
-  "topic": "هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸–۱۵",
+  "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۹",
   "pages": [
-   2,
-   15
+   15,
+   29
   ],
   "hours": 1,
   "review": false,
@@ -334,10 +334,10 @@
   "date": "۳ دی",
   "iso": "1405-10-03",
   "weekday": "پنجشنبه",
-  "topic": "سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸ · درس ۳: برنامۀ غذایی سالم؛ ص۱۹",
+  "topic": "هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸–۱۵",
   "pages": [
-   3,
-   19
+   2,
+   15
   ],
   "hours": 1,
   "review": false,
@@ -514,10 +514,10 @@
   "date": "۱۳ دی",
   "iso": "1405-10-13",
   "weekday": "یکشنبه",
-  "topic": "سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۶۹–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹–۸۴",
+  "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۴۵–۵۹",
   "pages": [
-   69,
-   84
+   45,
+   59
   ],
   "hours": 1,
   "review": false,
@@ -529,10 +529,10 @@
   "date": "۱۴ دی",
   "iso": "1405-10-14",
   "weekday": "دوشنبه",
-  "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۴۵–۵۹",
+  "topic": "سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۶۹–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹–۸۴",
   "pages": [
-   45,
-   59
+   69,
+   84
   ],
   "hours": 1,
   "review": false,
@@ -544,10 +544,10 @@
   "date": "۱۵ دی",
   "iso": "1405-10-15",
   "weekday": "سه‌شنبه",
-  "topic": "فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۷۰–۷۱ · درس ۹: کویر؛ ص۷۲–۸۳",
+  "topic": "دین و زندگی؛ درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۷۴",
   "pages": [
-   70,
-   83
+   62,
+   74
   ],
   "hours": 1,
   "review": false,
@@ -574,10 +574,10 @@
   "date": "۱۶ دی",
   "iso": "1405-10-16",
   "weekday": "چهارشنبه",
-  "topic": "دین و زندگی؛ درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۷۴",
+  "topic": "فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۷۰–۷۱ · درس ۹: کویر؛ ص۷۲–۸۳",
   "pages": [
-   62,
-   74
+   70,
+   83
   ],
   "hours": 1,
   "review": false,
@@ -616,9 +616,9 @@
  },
  {
   "plan": "1405-10-25-finals",
-  "date": "۱۹ دی",
-  "iso": "1405-10-19",
-  "weekday": "شنبه",
+  "date": "۲۰ دی",
+  "iso": "1405-10-20",
+  "weekday": "یکشنبه",
   "topic": "فارسی؛ درس ۹: کویر؛ ص۸۴ · درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۷",
   "pages": [
    84,
@@ -641,8 +641,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1405-10-25-finals",
@@ -679,21 +679,6 @@
   "date": "۲۹ دی",
   "iso": "1405-10-29",
   "weekday": "سه‌شنبه",
-  "topic": "هویت اجتماعی؛ درس ۵: هویت؛ ص۴۳ · درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۸",
-  "pages": [
-   43,
-   58
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1405-11-09-finals",
-  "date": "۳۰ دی",
-  "iso": "1405-10-30",
-  "weekday": "چهارشنبه",
   "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۳",
   "pages": [
    60,
@@ -701,7 +686,22 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1405-11-09-finals",
+  "date": "۲۹ دی",
+  "iso": "1405-10-29",
+  "weekday": "سه‌شنبه",
+  "topic": "هویت اجتماعی؛ درس ۵: هویت؛ ص۴۳ · درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۸",
+  "pages": [
+   43,
+   58
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -720,10 +720,10 @@
   "boxes_that_day": 5
  },
  {
-  "plan": "1405-11-23-finals",
-  "date": "۱۰ بهمن",
-  "iso": "1405-11-10",
-  "weekday": "شنبه",
+  "plan": "1405-11-09-finals",
+  "date": "۸ بهمن",
+  "iso": "1405-11-08",
+  "weekday": "پنجشنبه",
   "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۱۵–۱۲۸",
   "pages": [
    115,
@@ -731,8 +731,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-11-23-finals",
@@ -766,9 +766,9 @@
  },
  {
   "plan": "1405-11-23-finals",
-  "date": "۱۹ بهمن",
-  "iso": "1405-11-19",
-  "weekday": "دوشنبه",
+  "date": "۱۸ بهمن",
+  "iso": "1405-11-18",
+  "weekday": "یکشنبه",
   "topic": "سلامت و بهداشت؛ درس ۱۱: مصرف دخانیات و الکل؛ ص۱۲۹–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹–۱۴۲",
   "pages": [
    129,
@@ -776,14 +776,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
-  "plan": "1405-12-07-finals",
-  "date": "۲۴ بهمن",
-  "iso": "1405-11-24",
-  "weekday": "شنبه",
+  "plan": "1405-11-23-finals",
+  "date": "۲۲ بهمن",
+  "iso": "1405-11-22",
+  "weekday": "پنجشنبه",
   "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۴–۸۶",
   "pages": [
    74,
@@ -791,8 +791,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-12-07-finals",
@@ -811,9 +811,9 @@
  },
  {
   "plan": "1405-12-07-finals",
-  "date": "۲۸ بهمن",
-  "iso": "1405-11-28",
-  "weekday": "چهارشنبه",
+  "date": "۲۷ بهمن",
+  "iso": "1405-11-27",
+  "weekday": "سه‌شنبه",
   "topic": "فارسی؛ درس ۱۴: سی‌مرغ و سیمرغ؛ ص۱۲۶–۱۳۰ · درس ۱۵: درس آزاد (ادبیات بومی) ۲؛ ص۱۳۱–۱۳۳ · درس ۱۶: کباب غاز؛ ص۱۳۴–۱۳۹",
   "pages": [
    126,
@@ -821,8 +821,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-12-07-finals",
@@ -855,10 +855,10 @@
   "boxes_that_day": 5
  },
  {
-  "plan": "1405-12-21-finals",
-  "date": "۸ اسفند",
-  "iso": "1405-12-08",
-  "weekday": "شنبه",
+  "plan": "1405-12-07-finals",
+  "date": "۶ اسفند",
+  "iso": "1405-12-06",
+  "weekday": "پنجشنبه",
   "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۴۰–۱۵۰ · درس ۱۷: خندۀ تو؛ ص۱۵۲",
   "pages": [
    140,
@@ -866,8 +866,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 9,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-12-21-finals",
@@ -886,9 +886,9 @@
  },
  {
   "plan": "1405-12-21-finals",
-  "date": "۱۷ اسفند",
-  "iso": "1405-12-17",
-  "weekday": "دوشنبه",
+  "date": "۱۶ اسفند",
+  "iso": "1405-12-16",
+  "weekday": "یکشنبه",
   "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۷–۹۹",
   "pages": [
    87,
@@ -896,14 +896,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1405-12-21-finals",
-  "date": "۱۹ اسفند",
-  "iso": "1405-12-19",
-  "weekday": "چهارشنبه",
+  "date": "۱۸ اسفند",
+  "iso": "1405-12-18",
+  "weekday": "سه‌شنبه",
   "topic": "هویت اجتماعی؛ درس ۹: بُعد سیاسی هویت ایران؛ ص۷۵–۸۲ · درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۳–۹۰",
   "pages": [
    75,
@@ -911,8 +911,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1406-01-06-finals",
@@ -979,21 +979,6 @@
   "date": "۱ فروردین",
   "iso": "1406-01-01",
   "weekday": "یکشنبه",
-  "topic": "سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸",
-  "pages": [
-   3,
-   18
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-01-06-finals",
-  "date": "۲ فروردین",
-  "iso": "1406-01-02",
-  "weekday": "دوشنبه",
   "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸ · درس ۲: مست و هُشیار؛ ص۱۹–۲۴ · درس ۳: آزادی؛ ص۲۶–۲۷",
   "pages": [
    12,
@@ -1001,7 +986,22 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-01-06-finals",
+  "date": "۱ فروردین",
+  "iso": "1406-01-01",
+  "weekday": "یکشنبه",
+  "topic": "سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۸",
+  "pages": [
+   3,
+   18
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1021,9 +1021,9 @@
  },
  {
   "plan": "1406-01-06-finals",
-  "date": "۴ فروردین",
-  "iso": "1406-01-04",
-  "weekday": "چهارشنبه",
+  "date": "۵ فروردین",
+  "iso": "1406-01-05",
+  "weekday": "پنجشنبه",
   "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۹",
   "pages": [
    15,
@@ -1031,7 +1031,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1046,8 +1046,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-01-20-finals",
@@ -1061,14 +1061,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-01-20-finals",
-  "date": "۹ فروردین",
-  "iso": "1406-01-09",
-  "weekday": "دوشنبه",
+  "date": "۸ فروردین",
+  "iso": "1406-01-08",
+  "weekday": "یکشنبه",
   "topic": "سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۳۲ · درس ۴: کنترل وزن و تناسب اندام؛ ص۳۳–۳۴",
   "pages": [
    19,
@@ -1076,7 +1076,22 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-01-20-finals",
+  "date": "۱۰ فروردین",
+  "iso": "1406-01-10",
+  "weekday": "سه‌شنبه",
+  "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۵",
+  "pages": [
+   21,
+   35
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1091,22 +1106,22 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-01-20-finals",
-  "date": "۱۱ فروردین",
-  "iso": "1406-01-11",
-  "weekday": "چهارشنبه",
-  "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۵",
+  "date": "۱۲ فروردین",
+  "iso": "1406-01-12",
+  "weekday": "پنجشنبه",
+  "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
   "pages": [
-   21,
-   35
+   44,
+   59
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1118,21 +1133,6 @@
   "pages": [
    35,
    49
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-01-20-finals",
-  "date": "۱۴ فروردین",
-  "iso": "1406-01-14",
-  "weekday": "شنبه",
-  "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۴–۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
-  "pages": [
-   44,
-   59
   ],
   "hours": 1,
   "review": false,
@@ -1151,14 +1151,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-01-20-finals",
-  "date": "۱۶ فروردین",
-  "iso": "1406-01-16",
-  "weekday": "دوشنبه",
+  "date": "۱۵ فروردین",
+  "iso": "1406-01-15",
+  "weekday": "یکشنبه",
   "topic": "هویت اجتماعی؛ درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۴ · درس ۴: ارزیابی فرهنگ‌ها؛ ص۲۵–۳۱",
   "pages": [
    17,
@@ -1166,7 +1166,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1189,25 +1189,25 @@
   "date": "۱۹ فروردین",
   "iso": "1406-01-19",
   "weekday": "پنجشنبه",
-  "topic": "سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۰–۶۴",
-  "pages": [
-   50,
-   64
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-02-03-finals",
-  "date": "۲۱ فروردین",
-  "iso": "1406-01-21",
-  "weekday": "شنبه",
   "topic": "فارسی؛ درس ۷: در حقیقت عشق؛ ص۶۰ · درس ۸: از پاریز تا پاریس؛ ص۶۲–۷۱ · درس ۹: کویر؛ ص۷۲–۷۵",
   "pages": [
    60,
    75
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-01-20-finals",
+  "date": "۱۹ فروردین",
+  "iso": "1406-01-19",
+  "weekday": "پنجشنبه",
+  "topic": "سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۰–۶۴",
+  "pages": [
+   50,
+   64
   ],
   "hours": 1,
   "review": false,
@@ -1226,14 +1226,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-03-finals",
-  "date": "۲۳ فروردین",
-  "iso": "1406-01-23",
-  "weekday": "دوشنبه",
+  "date": "۲۲ فروردین",
+  "iso": "1406-01-22",
+  "weekday": "یکشنبه",
   "topic": "سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۶۵–۶۶ · درس ۷: بیماری‌های واگیردار؛ ص۶۷–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
   "pages": [
    65,
@@ -1241,7 +1241,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1256,14 +1256,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-03-finals",
-  "date": "۲۵ فروردین",
-  "iso": "1406-01-25",
-  "weekday": "چهارشنبه",
+  "date": "۲۴ فروردین",
+  "iso": "1406-01-24",
+  "weekday": "سه‌شنبه",
   "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۴۴–۵۷",
   "pages": [
    44,
@@ -1271,7 +1271,22 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-02-03-finals",
+  "date": "۲۶ فروردین",
+  "iso": "1406-01-26",
+  "weekday": "پنجشنبه",
+  "topic": "فارسی؛ درس ۹: کویر؛ ص۷۶–۸۴ · درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰",
+  "pages": [
+   76,
+   90
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1283,21 +1298,6 @@
   "pages": [
    32,
    46
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-02-03-finals",
-  "date": "۲۸ فروردین",
-  "iso": "1406-01-28",
-  "weekday": "شنبه",
-  "topic": "فارسی؛ درس ۹: کویر؛ ص۷۶–۸۴ · درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰",
-  "pages": [
-   76,
-   90
   ],
   "hours": 1,
   "review": false,
@@ -1331,14 +1331,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-03-finals",
-  "date": "۱ اردیبهشت",
-  "iso": "1406-02-01",
-  "weekday": "چهارشنبه",
+  "date": "۳۱ فروردین",
+  "iso": "1406-01-31",
+  "weekday": "سه‌شنبه",
   "topic": "سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۹۵–۱۰۰ · درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۹",
   "pages": [
    95,
@@ -1346,7 +1346,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1361,18 +1361,33 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
-  "plan": "1406-02-17-finals",
-  "date": "۴ اردیبهشت",
-  "iso": "1406-02-04",
-  "weekday": "شنبه",
+  "plan": "1406-02-03-finals",
+  "date": "۲ اردیبهشت",
+  "iso": "1406-02-02",
+  "weekday": "پنجشنبه",
   "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۵۸–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱",
   "pages": [
    58,
    71
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-02-17-finals",
+  "date": "۵ اردیبهشت",
+  "iso": "1406-02-05",
+  "weekday": "یکشنبه",
+  "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۱–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲–۹۴",
+  "pages": [
+   81,
+   94
   ],
   "hours": 1,
   "review": false,
@@ -1391,22 +1406,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-02-17-finals",
-  "date": "۶ اردیبهشت",
-  "iso": "1406-02-06",
-  "weekday": "دوشنبه",
-  "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۱–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲–۹۴",
-  "pages": [
-   81,
-   94
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1421,14 +1421,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-17-finals",
-  "date": "۸ اردیبهشت",
-  "iso": "1406-02-08",
-  "weekday": "چهارشنبه",
+  "date": "۷ اردیبهشت",
+  "iso": "1406-02-07",
+  "weekday": "سه‌شنبه",
   "topic": "سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۱۰ · درس ۱۰: بهداشت روان؛ ص۱۱۱–۱۲۴",
   "pages": [
    110,
@@ -1436,7 +1436,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1451,14 +1451,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-17-finals",
-  "date": "۱۱ اردیبهشت",
-  "iso": "1406-02-11",
-  "weekday": "شنبه",
+  "date": "۹ اردیبهشت",
+  "iso": "1406-02-09",
+  "weekday": "پنجشنبه",
   "topic": "سلامت و بهداشت؛ درس ۱۰: بهداشت روان؛ ص۱۲۵–۱۲۸ · درس ۱۱: مصرف دخانیات و الکل؛ ص۱۲۹–۱۳۸ · درس ۱۲: اعتیاد و عوارض آن؛ ص۱۳۹",
   "pages": [
    125,
@@ -1471,9 +1471,9 @@
  },
  {
   "plan": "1406-02-17-finals",
-  "date": "۱۳ اردیبهشت",
-  "iso": "1406-02-13",
-  "weekday": "دوشنبه",
+  "date": "۱۲ اردیبهشت",
+  "iso": "1406-02-12",
+  "weekday": "یکشنبه",
   "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۵–۱۰۵ · درس ۹: پایه‌های استوار؛ ص۱۰۶–۱۰۸",
   "pages": [
    95,
@@ -1481,8 +1481,8 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
-  "boxes_that_day": 6
+  "day_hours": 8,
+  "boxes_that_day": 5
  },
  {
   "plan": "1406-02-17-finals",
@@ -1496,14 +1496,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-17-finals",
-  "date": "۱۵ اردیبهشت",
-  "iso": "1406-02-15",
-  "weekday": "چهارشنبه",
+  "date": "۱۴ اردیبهشت",
+  "iso": "1406-02-14",
+  "weekday": "سه‌شنبه",
   "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۲–۸۵",
   "pages": [
    72,
@@ -1511,7 +1511,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1526,14 +1526,14 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
-  "plan": "1406-02-24-finals",
-  "date": "۱۸ اردیبهشت",
-  "iso": "1406-02-18",
-  "weekday": "شنبه",
+  "plan": "1406-02-17-finals",
+  "date": "۱۶ اردیبهشت",
+  "iso": "1406-02-16",
+  "weekday": "پنجشنبه",
   "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۰–۱۵۴",
   "pages": [
    140,
@@ -1561,9 +1561,9 @@
  },
  {
   "plan": "1406-02-24-finals",
-  "date": "۲۰ اردیبهشت",
-  "iso": "1406-02-20",
-  "weekday": "دوشنبه",
+  "date": "۲۱ اردیبهشت",
+  "iso": "1406-02-21",
+  "weekday": "سه‌شنبه",
   "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۳۶–۱۵۰",
   "pages": [
    136,
@@ -1571,7 +1571,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
@@ -1586,14 +1586,29 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
+  "day_hours": 9,
+  "boxes_that_day": 6
  },
  {
   "plan": "1406-02-24-finals",
-  "date": "۲۲ اردیبهشت",
-  "iso": "1406-02-22",
-  "weekday": "چهارشنبه",
+  "date": "۲۳ اردیبهشت",
+  "iso": "1406-02-23",
+  "weekday": "پنجشنبه",
+  "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۶–۹۹",
+  "pages": [
+   86,
+   99
+  ],
+  "hours": 1,
+  "review": false,
+  "day_hours": 9,
+  "boxes_that_day": 6
+ },
+ {
+  "plan": "1406-02-24-finals",
+  "date": "۲۳ اردیبهشت",
+  "iso": "1406-02-23",
+  "weekday": "پنجشنبه",
   "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۵۵–۱۵۶ · درس ۱۳: پیشگیری از اختلالات عضلانی‑اسکلتی (کمردرد)؛ ص۱۵۷–۱۶۹",
   "pages": [
    155,
@@ -1601,18 +1616,18 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
   "plan": "1406-03-21-finals",
-  "date": "۲۵ اردیبهشت",
-  "iso": "1406-02-25",
-  "weekday": "شنبه",
-  "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۶–۹۹",
+  "date": "۲۶ اردیبهشت",
+  "iso": "1406-02-26",
+  "weekday": "یکشنبه",
+  "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۲۳ · درس ۱۰: تمدّن جدید و مسئولیت ما؛ ص۱۲۴–۱۳۶",
   "pages": [
-   86,
-   99
+   123,
+   136
   ],
   "hours": 1,
   "review": false,
@@ -1631,22 +1646,7 @@
   ],
   "hours": 1,
   "review": false,
-  "day_hours": 8,
-  "boxes_that_day": 5
- },
- {
-  "plan": "1406-03-21-finals",
-  "date": "۲۷ اردیبهشت",
-  "iso": "1406-02-27",
-  "weekday": "دوشنبه",
-  "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۲۳ · درس ۱۰: تمدّن جدید و مسئولیت ما؛ ص۱۲۴–۱۳۶",
-  "pages": [
-   123,
-   136
-  ],
-  "hours": 1,
-  "review": false,
-  "day_hours": 10,
+  "day_hours": 9,
   "boxes_that_day": 6
  },
  {
