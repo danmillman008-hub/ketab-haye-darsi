@@ -1,0 +1,6 @@
+PyMuPDF>=1.24,<3
+Pillow>=10,<14
+reportlab>=4,<6
+pypdf>=5,<8
+arabic-reshaper>=3,<4
+python-bidi>=0.6,<0.7

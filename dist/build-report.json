@@ -1,0 +1,29 @@
+{
+  "document_reference": "1405/09/21",
+  "questions_validated": 80,
+  "detailed_solutions_validated": 80,
+  "answer_key_entries_validated": 80,
+  "answer_key_mismatches": 0,
+  "files": [
+    {
+      "file": "Rotbeland-Exam-Booklet-Full-1405-09-21.pdf",
+      "pages": 28,
+      "size_bytes": 715118,
+      "text_characters": 59354,
+      "bookmarks": 15,
+      "a4": true,
+      "legacy_school_identity_found": false,
+      "source_body_lines_preserved": 3857
+    },
+    {
+      "file": "Rotbeland-Exam-Booklet-Candidate-1405-09-21.pdf",
+      "pages": 16,
+      "size_bytes": 503519,
+      "text_characters": 28216,
+      "bookmarks": 10,
+      "a4": true,
+      "legacy_school_identity_found": false,
+      "source_body_lines_preserved": 1324
+    }
+  ]
+}

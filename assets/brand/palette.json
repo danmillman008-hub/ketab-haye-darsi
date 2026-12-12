@@ -1,0 +1,19 @@
+{
+  "brand_fa": "موسسه مشاوره کنکور رتبه‌لند",
+  "handle": "@Rotbelands",
+  "colors": {
+    "gold": "#D1A843",
+    "gold_dark": "#B88D1D",
+    "gold_deep": "#775A00",
+    "gold_light": "#FBF6E8",
+    "ink": "#17191C",
+    "ink_blue": "#111827",
+    "brown": "#251A00",
+    "paper": "#FFFFFF",
+    "warm_surface": "#FAF9F5",
+    "muted": "#6B7280",
+    "rule": "#E5E1D7"
+  },
+  "font": "Vazirmatn",
+  "source": "Brand master and A4 form templates from danmillman008-hub/new-files (stitch_ 10/11)"
+}

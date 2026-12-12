@@ -1,0 +1,15 @@
+# Local Drive/reference downloads
+google_drive/
+
+# Original exam contains the legacy school identity; keep it local only.
+source/*.pdf
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
