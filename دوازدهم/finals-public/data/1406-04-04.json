@@ -56,23 +56,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      86,
-      92
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,37 +95,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      7,
-      11
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      34,
-      39
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -183,23 +141,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۹–۱۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      9,
-      15
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -236,37 +180,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      101,
-      107
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      61,
-      67
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -310,23 +226,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      93,
-      98
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -363,37 +265,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      16
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۴۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      40,
-      45
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   }
  ],

@@ -56,23 +56,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      22,
-      27
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,37 +95,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۷–۹۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      87,
-      93
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      55,
-      60
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -183,23 +141,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۹: کویر؛ ص۷۸–۸۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      78,
-      83
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -236,37 +180,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      1,
-      6
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      33
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -310,23 +226,9 @@
      "detail": "۲۰ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      2,
-      8
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -363,37 +265,9 @@
      "detail": "۲۵ تست نشان‌دار + تحلیل خطاهای جامع قبلی",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۹۴–۱۰۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      94,
-      100
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      48,
-      54
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   }
  ],

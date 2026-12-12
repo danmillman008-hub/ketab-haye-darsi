@@ -1,6 +1,19 @@
 """Finals layer (دروس نهایی) — a helper layer for the main grade-12 MAZ plan.
 
-What this file must get right (revision 3; the history is in ISSUES.md)
+Revision 13 — the student's three orders
+----------------------------------------
+1. **No review boxes at all.** «باکس‌های مرور رو کلا حذف کن، من نیاز به مرور
+   ندارم». The layer no longer writes a single «مرور …» box, and no «جمع‌بندی …»
+   box either: MAZ's own جمع‌بندی phases are the student's reading, not a second
+   pass we invent on top of them.
+2. **Study boxes spread over both sheets of each two-week block**, never piled
+   into week 1. Each stage's chunks get evenly spaced target slots over its
+   whole window, so the boxes walk through week 1 and week 2 alike.
+3. **Follow MAZ, don't improvise.** The only thing this layer adds is the page
+   budget of the six public books, placed inside MAZ's own windows, each row
+   before the day MAZ prints next to that subject.
+
+What this file must get right (history in ISSUES.md)
 ----------------------------------------------------------------------
 1. **All 234 days are one student's plan.** Every weekly file has two sheets:
    week 1 is the grade-12 material, week 2 is the review week of grade 10 / 11 /
@@ -36,6 +49,15 @@ OUT = ROOT / 'دوازدهم/finals-public/data'
 FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
 PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
+# A row also has a **day budget**: «one finals box a day» is the rhythm of this
+# layer (a 7 h day may take a second one). When a row's pages ÷ PAGES would ask
+# for more boxes than its window has free days, the boxes get bigger instead of
+# squeezing two onto the same day — the read is still one sitting, it just takes
+# longer. This is what keeps ۱۸ روز of دی able to carry the ۱۹۳ pages MAZ asks
+# for in that window.
+MAX_BOXES_PER_DAY = 1
+
+
 # MAZ prints five stages that are **جمع‌بندی** (consolidation), not new material:
 #
 #   «مرحله چهارم زودبیست: جمع‌بندی نیم‌سال اول — تمرین واقعی برای امتحانات دی»
@@ -47,11 +69,12 @@ PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
 # the review. That is the student's instruction («دی ماه جمع‌بندی، مرور نمی‌خواهد»)
 # and it is what MAZ says on the page.
 CONSOLIDATE = {'۴', '۵', '۸'}
+# ...but since revision 13 no box of this layer is ever labelled جمع‌بندی either:
+# the label on a study box is the lesson it reads. CONSOLIDATE stays because the
+# windows tell the scheduler where MAZ stops asking for new material.
 
-# «هفتهٔ بعد» is the rule; MIN_GAP is the smallest distance that still reads as
-# a review and not as a second pass on the same material. A study box that
-# cannot get a slot this far out does not take that day.
-MIN_GAP = 5
+# There is no review in this layer any more, so there is no «هفتهٔ بعد» rule to
+# honour: every box is a first read of a page (revision 13).
 
 # The five زودبیست windows, as printed on pages 3–8 of the MAZ PDF:
 #   ۱  مهر–آبان   ۴ مهر – ۲۵ آبان      شروع جمع‌بندی تشریحی دروس عمومی
@@ -263,23 +286,27 @@ def _gap(iso1, iso2):
     return (b - a).days
 
 
-def build():
-    """Stage-window scheduler, revision 12.
+def build(_retry=None, grown_map=None):
+    grown_map = grown_map or {}
+    """Stage-window scheduler, revision 13.
 
-    The one rule that decides everything: **a stage's pages belong to the days
-    between the previous exam and that stage's own day**, and MAZ prints one day
-    *per subject* — not one per stage. Revision 11 read the stage's last date as
-    the deadline of every row, so زبان and عربی were read after their own MAZ
-    days in stages 1, 3 and 8, and سلامت/هویت after the دی day. This revision
-    keeps the per-row date.
-
-    Inside a window each subject is read front to back (chunk j never lands
-    before chunk j-1), while the window's slots go to whichever subject is most
-    behind its own day, so six lanes still advance together.
+    1. A row of MAZ's table owns the days of its window. MAZ prints one day
+       next to every subject (دین ۱۹ آبان، زبان ۲۱، فارسی ۲۳، عربی ۲۵ …) and
+       that day — not the stage's last exam day — is the deadline of that row.
+    2. A row is cut into equal boxes (about PAGES pages each) and its boxes are
+       laid along a straight line over the row's whole window: box i of n has
+       day i·(days−1)/(n−1). A box is only ever placed **on its own day or
+       later**, so the read spreads over both sheets of every fortnight instead
+       of being eaten by the first week.
+    3. One box a day. A 7 h day may take a second one only when the stage still
+       has boxes left after every day carries one, and a stage that asks for
+       more boxes than its window has days gets bigger boxes (a bigger box is
+       still one sitting).
+    4. Nothing is invented: there is no review box and no جمع‌بندی box in this
+       layer. One box = one first read.
     """
     ids, metas = load()
     weeks = calendar(ids, metas)
-    n = len(weeks)
     for w in weeks:
         for d in w['days']:
             d['capacity'] = 1 + d['spare']
@@ -288,206 +315,118 @@ def build():
     where = {d['iso']: (t, i) for t, i, d in days_all}
 
     # ---- 1) what each lane owes, and the day it owes it --------------------
-    # A lane is one (stage, subject) row of MAZ's table. **Each row has its own
-    # day** — the day MAZ prints next to that subject — and that day is the
-    # deadline for that row, not the stage's last exam day.
-    read_upto = {b: BOOK_START[b] - 1 for b in PUBLIC}
-    lanes = []
-    for st, dl, book, a, b in STAGES:
-        lo = max(a, read_upto[book] + 1)
-        read_upto[book] = max(read_upto[book], b)
-        if lo > b:
-            continue
-        lanes.append(dict(stage=st, book=book, a=lo, b=b, deadline=dl,
-                          cons=st in CONSOLIDATE))
+    # **Every row is read in full, from its first page.** MAZ's rows overlap on
+    # purpose: مرحله ۴ (دی) starts each book again at its first budgeted page
+    # («در دی ماه باید همه درس‌ها از اول تا بودجه‌بندی خوانده شود») and مرحله ۸
+    # repeats مرحله ۵'s pages. Deduping them — what revisions 11 and 12 did — is
+    # exactly why دی looked like «a review of a few pages» instead of the whole
+    # half-year read once, end to end.
+    lanes = [dict(stage=st, book=book, a=a, b=b, deadline=dl)
+             for st, dl, book, a, b in STAGES]
 
-    # ---- 2) chunks, then the window's days --------------------------------
-    # Every lane is cut into chunks of about PAGES pages. The window's days are
-    # walked in order and, on every free slot, the lane that is **most behind
-    # its own day** takes the slot (chunks left ÷ slots left before that lane's
-    # deadline). A lane that can no longer afford to wait is forced.
-    #
-    # A study chunk that will need a review (every stage except a جمع‌بندی
-    # window) also **books a slot in the next week** before it is allowed to
-    # take a day: that is the only way the review can really be «هفتهٔ بعد»
-    # instead of slipping two weeks later when the next week has filled up.
-    booked = {}                       # iso -> [(book, a, b, stage, deadline)]
-    hold = {}                         # (t, i) -> chunk whose review is promised here
-    promise_slot = {}                 # chunk -> (week, day) reserved for its review
+    booked = defaultdict(list)        # iso -> [(book, a, b, stage, deadline)]
 
-    # free slots of every day, kept as a running number: study chunks take one,
-    # a review promise takes another one out of the following week
-    free = {(t, i): d['capacity'] for t, i, d in days_all}
-    win_week = {t for t, w in enumerate(weeks)
-                if any(lo < w['days'][0]['iso'] < hi for _, lo, hi in WINDOWS)}
-
-    def in_window(iso):
-        return any(lo < iso <= hi for _, lo, hi in WINDOWS)
-
-    def needs_review(stage, t):
-        """A review is possible only if *week t+1* is not a جمع‌بندی week."""
-        return stage not in CONSOLIDATE and (t + 1) not in win_week
-
-    def promise(t, i, key):
-        """Reserve a slot for the review in **week t+1**, never sooner than 4 days.
-
-        «هفتهٔ بعد» is the rule, but a review one day after the read is not a
-        review. So the slots of the next week are tried by how close they are
-        to a week after the study day: 7 days first, then 6, 5, 4 — and only if
-        that whole week is full does it fall back to anything that is still in
-        the next week.
-        """
-        if t + 1 >= n:
-            return False
-        base = weeks[t]['days'][i]['iso']
-        cands = sorted(range(len(weeks[t + 1]['days'])),
-                       key=lambda i2: abs(_gap(base, weeks[t + 1]['days'][i2]['iso'])))
-        for i2 in cands:
-            if free.get((t + 1, i2), 0) <= 0:
-                continue
-            if in_window(weeks[t + 1]['days'][i2]['iso']):
-                continue         # a جمع‌بندی window takes no review box
-            if _gap(base, weeks[t + 1]['days'][i2]['iso']) < MIN_GAP:
-                continue         # two days is not a review
-            free[(t + 1, i2)] -= 1
-            hold[(t + 1, i2)] = key          # the chunk this slot belongs to
-            return (t + 1, i2)
-        return None
-
+    # ---- 2) cut each row into boxes and lay them on its own line ----------
     for stage in STAGE_ORDER:
         mine = [L for L in lanes if L['stage'] == stage]
         if not mine:
             continue
         close = max(L['deadline'] for L in mine)
-        cand = [(t, i, d) for t, i, d in days_all
-                if STAGE_OPEN[stage] < d['iso'] <= close]
-        if not cand:
+        win = [(t, i, d) for t, i, d in days_all
+               if STAGE_OPEN[stage] < d['iso'] <= close]
+        if not win:
             raise AssertionError(f'stage {stage}: empty window')
-        # Every chunk of a lane gets a target slot: the first chunk on the first
-        # slot of the window, the last on the last, the rest evenly between. A
-        # lane is therefore read front to back over its whole window (never in
-        # one burst), and the four/six lanes still share the days.
-        # slots of the **whole window**, counted once per free slot, so that the
-        # targets marked below are spread over the window and not squeezed into
-        # its last days
-        slots = [(t, i) for t, i, d in cand for _ in range(d['capacity'])]
-        chunks = []
-        for L in mine:
-            k = max(1, ceil((L['b'] - L['a'] + 1) / PAGES))
-            # never let a chunk open or close on a page that carries no text
-            # (a chapter title page, a preface): it would hide the real
-            # lesson of the chunk behind an empty page. Only the stretch of
-            # the lane that really has text is cut.
-            lo = L['a']
-            while lo < L['b'] and lo in NON_LESSON.get(L['book'], {}):
+        # one box a day is the rhythm, so the window's days are the box budget
+        room = len(win)
+        need = sum(max(1, ceil((L['b'] - L['a'] + 1) / PAGES)) for L in mine)
+        # Box size has to satisfy two things at once: not more boxes than the
+        # window has slots, and not more boxes in a row than that row has days
+        # (one box a day is the rhythm, so a row of n boxes needs n days).
+        grown = grown_map.get(stage, PAGES)
+        for _ in range(60):
+            # a row of n boxes needs n days of its own (one box a day), and the
+            # window has only so many days in total
+            caps = []
+            for L in mine:
+                have = sum(1 for t, i, d in win if d['iso'] < L['deadline'])
+                caps.append(max(1, min(have, ceil((L['b'] - L['a'] + 1) / grown))))
+            if sum(caps) <= room:
+                break
+            grown += 2
+            if grown > 40:
+                raise AssertionError(f'stage {stage}: window too small')
+
+        need_second = need > len(win)     # only then may a day carry two
+        plan = {}
+        for L, cap_k in zip(mine, caps):
+            k = cap_k
+            lo, hi = L['a'], L['b']
+            while lo < hi and lo in NON_LESSON.get(L['book'], {}):
                 lo += 1
-            hi = L['b']
             while hi > lo and hi in NON_LESSON.get(L['book'], {}):
                 hi -= 1
             parts = split_range(lo, hi, k)
-            for j, (ra, rb) in enumerate(parts):
-                chunks.append((j, PUBLIC.index(L['book']),
-                               (L['book'], ra, rb, stage, L['deadline'])))
-        # Round-robin by position inside the book: every round takes the next
-        # chunk of every book (دین، فارسی، عربی، زبان), so all four advance
-        # together and the reads fill the window from its first day on.
-        chunks.sort()
-        # Spread the ordered chunks evenly over the window's slots: the last
-        # chunk lands near the day MAZ names, the first on the opening days.
-        nch = len(chunks)
-        for ci, (_, _, (book, a0, b0, st, deadline)) in enumerate(chunks):
-            target = 0 if nch == 1 else round(ci * (len(slots) - 1) / (nch - 1))
-            # the target slot first, then onwards, then backwards: the subject's
-            # own day is the only hard boundary
-            order = (list(range(target, len(slots))) +
-                     list(range(target - 1, -1, -1)))
-            for si in order:
-                t, i = slots[si]
-                d = weeks[t]['days'][i]
-                if free[(t, i)] <= 0 or not d['iso'] < deadline:
-                    continue
-                chunk = (book, a0, b0, st, deadline)
-                if needs_review(st, t):
-                    slot = promise(t, i, chunk)
-                    if slot is None:
-                        continue      # no review room in the following week
-                    promise_slot[chunk] = slot
-                free[(t, i)] -= 1
-                booked.setdefault(d['iso'], []).append(chunk)
-                break
-            else:
-                raise AssertionError(f'stage {stage}: no slot for {book} {a0}-{b0}')
+            n = len(parts)
+            plan[L['book']] = [
+                dict(book=L['book'], a=ra, b=rb, stage=stage,
+                     deadline=L['deadline'], j=j, n=n,
+                     # its own line: from the window's first day to the last
+                     # day it is allowed to use (the day before its MAZ day)
+                     want=None)   # filled in below, once the slots are known
+                for j, (ra, rb) in enumerate(parts)]
 
-    # ---- 2b) write those chunks onto their days ---------------------------
-    # The slots promised to reviews are taken out of the days now, so that
-    # `place()` (which only looks at `capacity`) cannot spend them on a study
-    # box and leave the review without a home.
-    # `capacity` stays the day's real number of free slots; the promised review
-    # slots are written in phase 3, which does not go through `place()`.
+        # ---- spread the boxes over the window's slots ----------------------
+        # The boxes are interleaved round-robin (one box of each book, then the
+        # next box of each book) and box k of N is given the slot
+        # k·(slots−1)/(N−1). That single rule does three things at once: every
+        # book advances in step, the read is spread evenly from the window's
+        # first day to its last (so both sheets of every fortnight are used),
+        # and a book's boxes stay in reading order because they are handed out
+        # at fixed steps of the same sequence.
+        slots = [(w_i, k) for w_i, (t, i, d) in enumerate(win)
+                 for k in range(d['capacity'])]
+        order = []
+        for j in range(max((len(v) for v in plan.values()), default=0)):
+            for book in PUBLIC:
+                if book in plan and j < len(plan[book]):
+                    order.append(plan[book][j])
+        if len(order) > len(slots):
+            raise AssertionError(f'stage {stage}: {len(order)} boxes for '
+                                 f'{len(slots)} slots')
+
+        taken = [False] * len(slots)
+        last = defaultdict(lambda: -1)
+        N = len(order)
+        for k, box in enumerate(order):
+            mine_slots = [si for si, (w_i, _) in enumerate(slots)
+                          if win[w_i][2]['iso'] < box['deadline']]
+            legal = [si for si in mine_slots
+                     if not taken[si] and si > last[box['book']]]
+            if not legal:
+                raise AssertionError(
+                    f'stage {stage}: no slot for {box["book"]} {box["a"]}-{box["b"]}')
+            # aim at the same fraction of **this book's own** usable slots, so
+            # a book with an earlier MAZ day is not pushed to the window's end
+            n = len(plan[box['book']])
+            target = mine_slots[round(box['j'] * (len(mine_slots) - 1) / (n - 1))] \
+                if n > 1 else mine_slots[0]
+            placed = min(legal,
+                         key=lambda si: (si < target, abs(si - target)))
+            taken[placed] = True
+            last[box['book']] = placed
+            w_i, _ = slots[placed]
+            d = win[w_i][2]
+            booked[d['iso']].append((box['book'], box['a'], box['b'],
+                                     box['stage'], box['deadline']))
+
+    # ---- 3) write the boxes onto their days -------------------------------
     for iso in sorted(booked):
         t, i = where[iso]
         d = weeks[t]['days'][i]
         for book, a, b, stage, deadline in booked[iso]:
-            unit = dict(book=book, first=a, last=b, stage=stage,
-                        consolidated=stage in CONSOLIDATE)
+            unit = dict(book=book, first=a, last=b, stage=stage)
             d['boxes'].append(dict(kind='study', unit=unit,
                                    day=d['name'], date=d['date'], iso=iso))
-            # the review reserved for this chunk, in the following week
-            slot = promise_slot.get((book, a, b, stage, deadline))
-            if slot is not None:
-                t2, i2 = slot
-                d2 = weeks[t2]['days'][i2]
-                d2['boxes'].append(dict(kind='review', unit=dict(unit),
-                                        day=d2['name'], date=d2['date'], iso=d2['iso']))
-
-    # ---- 4) the جمع‌بندی pass, once per MAZ consolidation window -----------
-    #
-    # MAZ's زودبیست is five جمع‌بندی phases and each phase is a window, not a
-    # month:
-    #
-    #   ۴  دی         ۳۰ آذر – ۲۵ دی     جمع‌بندی نیم‌سال اول
-    #   ۵  بهمن–اسفند  ۲۶ دی – ۱۳ اسفند   جمع‌بندی تشریحی دروس عمومی
-    #   ۷  فروردین     ۱۴ اسفند – ۱۱ اردیبهشت (اختصاصی)
-    #   ۸  اردیبهشت     ۱۵ – ۲۹ اردیبهشت    جمع‌بندی نیم‌سال دوم، عمومی
-    #   ۹  خرداد       ۱ خرداد – ۴ تیر      آزمون‌های جامع
-    #
-    # Each is read once and takes **no review box inside it** — the window is
-    # itself the review. Every free day inside one gets a second pass over pages
-    # the student read *before that window opened*; the pass never runs ahead of
-    # the student and never re-reads a page of the same window.
-    PHASES = [('1405-09-29', '1405-10-25'),      # مرحله ۴ — دی
-              ('1405-10-25', '1405-12-13'),      # مرحله ۵ — بهمن و اسفند
-              ('1405-12-13', '1406-02-29'),      # مرحله ۷ و ۸ — فروردین و اردیبهشت
-              ('1406-02-29', '9999-99-99')]      # مرحله ۹ — خرداد و تیر
-    for lo, hi in PHASES:
-        pool = []
-        for iso in sorted(booked):
-            if iso >= lo:
-                break
-            for book, a, b, stage, deadline in booked[iso]:
-                pool.append((book, a, b))
-        if not pool:
-            continue
-        queues = defaultdict(list)
-        for c in pool:
-            queues[c[0]].append(c)
-        pool = []
-        while any(queues.values()):
-            book = max((b for b in queues if queues[b]),
-                       key=lambda b: (len(queues[b]), -PUBLIC.index(b)))
-            pool.append(queues[book].pop(0))
-        if hi.startswith('9999'):
-            start = max(booked, default='')
-        else:
-            start = lo
-        for t, i, d in days_all:
-            if not (start < d['iso'] <= hi):
-                continue
-            while len(d['boxes']) < d['capacity'] and pool:
-                book, a, b = pool.pop(0)
-                d['boxes'].append(dict(kind='extra',
-                                       unit=dict(book=book, first=a, last=b),
-                                       day=d['name'], date=d['date'], iso=d['iso']))
     return ids, metas, weeks
 
 
@@ -526,10 +465,10 @@ def main():
                 d['hours'] = sum(b.get('hours') or 0 for b in d['boxes'])
                 for c in boxes:
                     u = c['unit']
-                    kind = c['kind']          # 'study' | 'review' | 'extra'
-                    # only a real review box says «مرور»; the دومین دور of a
-                    # جمع‌بندی window is a re-read, not a next-week review
-                    review = kind == 'review'
+                    # revision 13: every box of this layer is one first read.
+                    # No «مرور …» box and no «جمع‌بندی …» box is written.
+                    kind = 'study'
+                    review = False
                     book = u['book']
                     # a span that runs over a chapter-divider page is clamped to
                     # the lesson pages it really contains, so that `pages` and the
@@ -547,17 +486,14 @@ def main():
                             pages = [real[0][0], real[-1][1]]
                             break
                     lo, hi = pages
-                    head = ('مرور ' if review
-                            else 'جمع‌بندی ' if kind == 'extra' else '') + book
+                    head = book
                     d['boxes'].append(dict(
                         subject=TITLE,
                         topic=f'{head}؛ {segment(book, lo, hi)}',
-                        detail=('مرور هفتهٔ بعد' if kind == 'review'
-                                else 'دومین دور جمع‌بندی' if kind == 'extra'
-                                else 'جمع‌بندی تشریحی؛ متن و تمرین'),
-                        consolidated=bool(u.get('consolidated')),
+                        detail='مطالعهٔ متن و تمرین کتاب',
+                        stage=u['stage'],
                         hours=1, tests=0, pages=[lo, hi],
-                        review=review, box_kind=kind))
+                        review=False, box_kind='study'))
                     d['hours'] += 1
         meta['id'] = pid + '-finals'
         meta['title'] = meta['title'] + ' — با دروس نهایی'

@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۵–۴۸ · درس ۶: بیماری‌های غیرواگیر؛ ص۴۹–۵۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      45,
-      51
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -112,34 +98,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۷–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      33
+      87,
+      92
      ],
      "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      39,
-      45
-     ],
-     "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -185,23 +157,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      1,
-      6
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -243,34 +201,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۷–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      87,
-      92
+      93,
+      98
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      22,
-      27
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -316,23 +260,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۲–۵۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      52,
-      58
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -371,37 +301,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      93,
-      98
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      34,
-      40
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -446,23 +348,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۵: دماوندیه؛ ص۴۶ · درس ۶: نی‌نامه؛ ص۴۸–۵۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      46,
-      52
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -503,34 +391,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۹–۴۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      7,
-      11
+      39,
+      43
      ],
      "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      33
-     ],
-     "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -579,17 +453,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۱: کنش‌های ما؛ ص۲–۷ · درس ۲: پدیده‌های اجتماعی؛ ص۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۵–۶۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      2,
-      8
+      65,
+      69
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -631,37 +505,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۹–۴۳",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      39,
-      43
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۵۹–۶۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      59,
-      65
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -707,23 +553,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۱–۴۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      41,
-      47
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -765,34 +597,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۵–۶۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۳–۹۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      65,
-      69
+      93,
+      98
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۶: نی‌نامه؛ ص۵۳ · درس ۷: در حقیقت عشق؛ ص۵۴–۵۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      53,
-      59
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   }
  ],

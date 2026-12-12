@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      16
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,37 +95,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      34,
-      39
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۹–۱۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      9,
-      15
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -185,23 +143,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۶: بیماری‌های غیرواگیر؛ ص۶۶ · درس ۷: بیماری‌های واگیردار؛ ص۶۷–۷۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      66,
-      72
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -243,34 +187,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۳–۹۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۹–۱۰۰ · درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      93,
-      98
+      99,
+      104
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۵۵–۶۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      55,
-      60
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -316,23 +246,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۷: در حقیقت عشق؛ ص۶۰ · درس ۸: از پاریز تا پاریس؛ ص۶۲–۶۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      60,
-      65
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -371,37 +287,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۹–۱۰۰ · درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      99,
-      104
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      17,
-      20
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -446,23 +334,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۴۰–۴۲ · Lesson 2: Look it Up!؛ ص۴۳–۴۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      40,
-      45
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -500,37 +374,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۱۶ · درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      16,
-      22
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۷۳–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      73,
-      79
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -576,23 +422,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۴: فقط برای تو؛ ص۴۸–۴۹ · درس ۵: قدرت پرواز؛ ص۵۰–۵۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      48,
-      54
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -634,23 +466,9 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۴–۴۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      44,
-      48
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۹–۱۰۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -661,7 +479,7 @@
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -707,23 +525,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۸: از پاریز تا پاریس؛ ص۶۶–۷۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      66,
-      71
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -762,37 +566,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      70,
-      74
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۲۱–۲۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      21,
-      24
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   }
  ],

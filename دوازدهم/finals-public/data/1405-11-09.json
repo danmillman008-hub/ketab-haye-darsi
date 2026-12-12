@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      3,
-      9
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,37 +95,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۱۰–۱۱ · درس ۲: سبک زندگی سالم؛ ص۱۲–۱۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      10,
-      16
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۲: سبک زندگی سالم؛ ص۱۷–۱۸ · درس ۳: برنامۀ غذایی سالم؛ ص۱۹–۲۳",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      17,
-      23
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -185,23 +143,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      18
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -244,8 +188,8 @@
     {
      "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۰–۸۶",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -257,17 +201,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۲۴–۳۰",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      24,
-      30
+      86,
+      92
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -319,17 +263,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۳۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      6,
-      12
+      33,
+      38
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -374,34 +318,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۶۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      86,
-      92
+      60,
+      64
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      19,
-      24
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -446,23 +376,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۳: برنامۀ غذایی سالم؛ ص۳۱–۳۲ · درس ۴: کنترل وزن و تناسب اندام؛ ص۳۳–۳۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      31,
-      37
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -500,37 +416,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      13,
-      19
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      26,
-      31
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -576,23 +464,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۴: کنترل وزن و تناسب اندام؛ ص۳۸–۳۹ · درس ۵: بهداشت و ایمنی مواد غذایی؛ ص۴۰–۴۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      38,
-      44
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -631,37 +505,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۳۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      33,
-      38
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      20,
-      26
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -707,23 +553,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      32,
-      38
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -762,37 +594,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۶۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      60,
-      64
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      21
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   }
  ],

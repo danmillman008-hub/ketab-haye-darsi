@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      19,
-      24
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,23 +95,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      7,
-      11
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -260,23 +232,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      22,
-      27
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -362,23 +320,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      7,
-      11
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -464,23 +408,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      22,
-      27
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -519,23 +449,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      20,
-      26
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {

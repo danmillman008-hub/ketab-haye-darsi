@@ -60,17 +60,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۴۶–۵۱",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۴–۴۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      46,
-      51
+      44,
+      48
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -111,37 +111,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۲۳–۲۴ · درس ۴: ارزیابی فرهنگ‌ها؛ ص۲۵–۲۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      23,
-      29
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۸: بهداشت فردی؛ ص۸۰–۸۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      80,
-      86
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -190,17 +162,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۵: قدرت پرواز؛ ص۶۱ · درس ۶: سنّت‌های خداوند در زندگی؛ ص۶۲–۶۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
-      61,
-      67
+      70,
+      74
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -242,37 +214,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۹: کویر؛ ص۷۲–۷۷",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      72,
-      77
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۲۵–۲۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      25,
-      28
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -322,8 +266,8 @@
     {
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۵–۱۱۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -373,37 +317,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۵۲–۵۵",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      52,
-      55
-     ],
-     "review": false,
-     "box_kind": "extra"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۴: ارزیابی فرهنگ‌ها؛ ص۳۰–۳۳ · درس ۵: هویت؛ ص۳۴–۳۶",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      30,
-      36
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -451,14 +367,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۵ · درس ۹: پایه‌های استوار؛ ص۱۰۶–۱۱۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "دین و زندگی؛ درس ۷: بازگشت؛ ص۸۰–۸۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      105,
-      111
+      80,
+      86
      ],
      "review": false,
      "box_kind": "study"
@@ -505,31 +421,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "فارسی؛ درس ۱۰: فصل شکوفایی؛ ص۸۶–۸۹ · درس ۱۱: آن شب عزیز؛ ص۹۰–۹۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      12,
-      18
+      86,
+      92
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۳۳–۳۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      6,
-      12
+      33,
+      39
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -581,14 +497,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۳: خوانِ هشتم؛ ص۱۱۱–۱۱۷",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۶۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      111,
-      117
+      60,
+      66
      ],
      "review": false,
      "box_kind": "study"
@@ -636,31 +552,31 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الرّابِع: اَلْفَرَزْدَق؛ ص۴۹–۵۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      49,
-      54
+      44,
+      50
      ],
      "review": false,
      "box_kind": "study"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "سلامت و بهداشت؛ درس ۹: بهداشت ازدواج و فرزندآوری؛ ص۱۰۱–۱۰۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      19,
-      24
+      101,
+      107
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -709,23 +625,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۱: سلامت چیست؟؛ ص۳–۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      3,
-      9
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -767,34 +669,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۵–۸۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      75,
-      81
+      93,
+      99
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      13,
-      19
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   }
  ],

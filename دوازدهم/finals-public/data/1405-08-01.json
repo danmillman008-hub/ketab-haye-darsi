@@ -53,23 +53,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطاها",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      21
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70,
    "iso": "1405-07-18"
   },
@@ -107,23 +93,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل در همین باکس",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      1,
-      6
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55,
    "iso": "1405-07-19"
   },
@@ -254,23 +226,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطاها",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      13,
-      19
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100,
    "iso": "1405-07-22"
   },
@@ -355,23 +313,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطاها",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      21
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70,
    "iso": "1405-07-25"
   },
@@ -409,9 +353,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل در همین باکس",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      13,
+      19
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55,
    "iso": "1405-07-26"
   },
@@ -458,17 +416,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      13,
-      19
+      22,
+      27
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -514,8 +472,8 @@
     {
      "subject": "دروس نهایی",
      "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
@@ -570,9 +528,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطاها",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      7,
+      11
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100,
    "iso": "1405-07-29"
   },

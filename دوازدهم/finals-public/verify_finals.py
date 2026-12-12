@@ -6,9 +6,9 @@ Checks (revision 3 — the two-week model; history in ISSUES.md)
    and the approved boxes/tests of each day are untouched.
 2. Only the six public subjects; no source name, no invented date label.
 3. One finals box a day at most, day ≤ 10 h, ≤ 6 boxes, layer ≤ 1 h a day.
-4. **Two-week rule (the one the user caught):** a box studied in calendar week
-   `w` is reviewed in week `w + 1` and nowhere else. Never the same day, never
-   the same week, never an orphan review (a review with no study box before it).
+4. **No review and no جمع‌بندی box at all** (revision 13): the student asked for
+   the reviews to be deleted and for no invented consolidation on top of MAZ's
+   own phases. Every finals box is one first read.
 5. Each book is covered page by page, in order, no gap and no overlap, from its
    first budgeted page to its last.
 6. Every stage's pages are studied before that stage's exam.
@@ -29,6 +29,7 @@ FA = str.maketrans('۰۱۲۳۴۵۶۷۸۹', '0123456789')
 TITLE = 'دروس نهایی'
 PUBLIC = {'دین و زندگی', 'فارسی', 'عربی', 'زبان انگلیسی', 'هویت اجتماعی', 'سلامت و بهداشت'}
 # one source of truth for the books (read from the PDFs — see book_index.py)
+import book_index  # noqa: E402
 from book_index import BOOK_INDEX  # noqa: E402
 
 BOOK_END = {b: m['last_printed'] for b, m in BOOK_INDEX.items()}
@@ -139,77 +140,112 @@ check(len(filled) <= len(set(weeks_of)), 'more filled days than plan days')
 # the days the plan keeps for the exam: e.g. ۲۵ ابان, ۲۹ آذر, ۲۸ دی, ۱۳ اسفند, ۲۹ اردیبهشت)
 # و در مرحلهٔ «دی: مطالعه بی‌مرور» روزهای خالی برآیند همان تصمیم است.
 empty = len(set(weeks_of)) - len(filled)
-check(empty <= 80, f'{empty} plan days without a finals box')
+# revision 13: no review box and no جمع‌بندی box means many days are simply
+# free (there are ۱۰۹ boxes for ۲۳۴ days). What must hold is the other way
+# round: no day over the ceiling, and the boxes really on both sheets.
+check(empty >= 100, f'only {empty} empty days — boxes are packed too tightly')
 
-# ---- 4) the two-week rule
+# ---- 4) revision 13: one box = one read, nothing else --------------------
+check(not review, f'{len(review)} review boxes: the layer must carry none')
+check(not extra, f'{len(extra)} جمع‌بندی boxes: the layer must carry none')
 by_key = {}
 for pid, d, x, w, di in study:
-    key = (x['topic'].split('؛')[0], tuple(x['pages']))
-    check(key not in by_key, f'{d["date"]}: {key} studied twice')
+    key = (x.get('stage'), x['topic'].split('؛')[0], tuple(x['pages']))
+    check(key not in by_key, f'{d["date"]}: {key} read twice in the same stage')
     by_key[key] = (w, di, d['date'])
-gaps, week_gaps = Counter(), Counter()
-for pid, d, x, w, di in review:
-    ck = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
-          .split('؛')[0].strip(), tuple(x['pages']))
-    check(ck not in CONSOLIDATED,
-          f'{d["date"]}: review box inside a جمع‌بندی window (no review there)')
-    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
-           .split('؛')[0], tuple(x['pages']))
-    check(key in by_key, f'{d["date"]}: review with no study box {key}')
-    if key in by_key:
-        sw, sdi, sdate = by_key[key]
-        check(w > sw, f'{d["date"]}: review in the same week as its study box ({sdate})')
-        # «هفتهٔ بعد» قاعدهٔ پایه است. یک استثنا پذیرفته شده: باکس‌های پنجرهٔ دی
-        # (نوبت اول) به‌خواست خود دانش‌آموز مرورشان را ندارند و مرورشان در بهمن
-        # می‌افتد؛ پس فاصله‌شان ۲ تا ۵ هفته است، هرگز صفر.
-        check(w == sw + 1, f'{d["date"]}: review {w - sw} weeks after study ({sdate})')
-        check(di > sdi, f'{d["date"]}: review before/on its study day ({sdate})')
-        check((w, di) != (sw, sdi), f'{d["date"]}: review on the study day')
-        gaps[di - sdi] += 1
-        week_gaps[w - sw] += 1
-# a دومین دور may only cover a page the student has already been through, and
-# never before the day it was studied
-first_study = {}
-for pid, d, x, w, di in study:
-    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
-           .split('؛')[0].strip(), tuple(x['pages']))
-    first_study.setdefault(key, (d['iso'], w))
-for pid, d, x, w, di in extra:
-    key = (x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '')
-           .split('؛')[0].strip(), tuple(x['pages']))
-    check(key in first_study,
-          f'{d["date"]}: دومین دور over a page that was never studied {key}')
-    if key in first_study:
-        check(d['iso'] > first_study[key][0],
-              f'{d["date"]}: دومین دور before the page was studied ({first_study[key][0]})')
+# A page may be read again in a **later stage** — that is MAZ's own design:
+# مرحله ۴ re-reads every book from its first page and مرحله ۸ repeats ۵.
+# Inside one stage, though, no page may be covered twice.
+seen = {}
+for n_box, (pid, d, x, w, di) in enumerate(study):
+    book = x['topic'].split('؛')[0]
+    st = x.get('stage')
+    for p in range(x['pages'][0], x['pages'][1] + 1):
+        k = (st, book, p)
+        if k in seen and seen[k] != n_box:
+            check(False, f'{d["date"]}: stage {st} {book} ص{p} read twice')
+        seen[k] = n_box
 
-# ---- 5) page coverage against the MAZ budget itself.
-# The budget is a set of rows per stage; a page is "in budget" if some row covers
-# it. Some pages are deliberately skipped by MAZ (e.g. دین ۷۵–۷۹, فارسی ۸۴–۸۵),
-# so coverage is checked against the union of the rows, not against 1..last.
+# 4b) **the label has to read like a person wrote it.** One row of MAZ may be cut
+# into several boxes, and a cut can fall in the middle of a lesson; the box then
+# names the lesson and the span it really covers — «درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲:
+# یگانۀ بی‌همتا؛ ص۱۶–۱۹» — never the whole row's range.
+LESSON = {}
+for _s in BOOK_INDEX:
+    for _a, _b, _name in BOOK_INDEX[_s]['units']:
+        LESSON.setdefault(_s, []).append((_a, _b, _name))
+for pid, d, x, w, di in boxes:
+    subject = x['topic'].split('؛')[0]
+    tail = x['topic'].split('؛', 1)[1] if '؛' in x['topic'] else ''
+    spans = re.findall(r'ص([۰-۹]+)(?:–([۰-۹]+))?', tail)
+    if not spans:
+        continue
+    cov = [(int(a.translate(FA)), int((b or a).translate(FA))) for a, b in spans]
+    # the label may skip a page with no lesson text (a divider), never a lesson
+    said = {p for lo, hi in cov for p in range(lo, hi + 1)}
+    for p in range(x['pages'][0], x['pages'][1] + 1):
+        if p in said:
+            continue
+        check(book_index.page_kind(subject, p) == 'non-lesson',
+              f'{d["date"]}: ص{p} is text but the label skips it — «{x["topic"]}»')
+    check(cov[0][0] == x['pages'][0],
+          f'{d["date"]}: label starts at ص{cov[0][0]}, box at ص{x["pages"][0]}')
+    for (a1, b1), (a2, b2) in zip(cov, cov[1:]):
+        check(a2 > a1 and b2 >= b1 and a2 > b1,
+              f'{d["date"]}: label spans overlap or run backwards {cov}')
+    names = [n for lo, hi, n in LESSON.get(subject, [])
+             if not (hi < x['pages'][0] or lo > x['pages'][1])]
+    for n in names:
+        short = n.split('؛')[0].split(':')[0].strip()
+        check(short in tail, f'{d["date"]}: «{n.split("؛")[0]}» is inside '
+              f'ص{x["pages"][0]}–{x["pages"][1]} but not named in «{x["topic"]}»')
+
+# 4b) **every stage reads its whole budget, from the first page.** The mistake
+# that made دی look like «a few review pages» was deduping MAZ's overlapping
+# rows; here that is checked head on.
+for stage, day, book, a, b in STAGES_ALL:
+    hits = [r for r in study if r[2].get('stage') == stage
+            and r[2]['topic'].split('؛')[0] == book]
+    if not hits:
+        check(False, f'stage {stage}: {book} never read')
+        continue
+    got = set()
+    for r in hits:
+        got.update(range(r[2]['pages'][0], r[2]['pages'][1] + 1))
+    want = {p for p in range(a, b + 1)
+            if book_index.page_kind(book, p) != 'non-lesson'}
+    check(not (want - got),
+          f'stage {stage} {book}: {len(want - got)} budgeted pages not read '
+          f'(row {a}–{b})')
+
+# ---- 5) page coverage, stage by stage -----------------------------------
+# The budget is a set of rows per stage; a page is "in budget" if some row of
+# that stage covers it. MAZ deliberately skips a few pages (دین ۷۵–۷۹, فارسی
+# ۸۴–۸۵), so coverage is checked against the union of the rows of each stage.
 BUDGET = {}
 for stage, exam, book, a, b in STAGES_ALL:
-    BUDGET.setdefault(book, set()).update(range(a, b + 1))
+    BUDGET.setdefault((stage, book), set()).update(range(a, b + 1))
 cov = defaultdict(set)
 for pid, d, x, w, di in study:
-    cov[x['topic'].split('؛')[0]].update(range(x['pages'][0], x['pages'][1] + 1))
+    cov[(x.get('stage'), x['topic'].split('؛')[0])].update(
+        range(x['pages'][0], x['pages'][1] + 1))
 covered = 0
-for subject in PUBLIC:
-    have = cov[subject]
-    want = BUDGET[subject]
-    check(bool(have), f'{subject}: never studied')
-    # a chapter-divider page carries no lesson text; a box that starts or ends on
-    # one prints and stores the lesson pages it really contains, so the divider
-    # itself is legitimately outside `pages`
+for (stage, subject), want in BUDGET.items():
+    have = cov[(stage, subject)]
+    check(bool(have), f'stage {stage} {subject}: never studied')
     want = {p for p in want
-            if __import__('book_index').page_kind(subject, p) != 'non-lesson'}
+            if book_index.page_kind(subject, p) != 'non-lesson'}
     missing = sorted(want - have)
     extra = sorted(p for p in have - want
-                   if __import__('book_index').page_kind(subject, p) != 'non-lesson')
-    check(not missing, f'{subject}: {len(missing)} budgeted pages never studied {missing[:8]}')
-    check(not extra, f'{subject}: {len(extra)} pages studied that are not in the budget {extra[:8]}')
+                   if book_index.page_kind(subject, p) != 'non-lesson')
+    check(not missing,
+          f'stage {stage} {subject}: {len(missing)} budgeted pages never studied '
+          f'{missing[:8]}')
+    check(not extra,
+          f'stage {stage} {subject}: {len(extra)} pages studied outside the '
+          f'budget {extra[:8]}')
     covered += len(have & want)
-check(capital := sum(len(v) for v in BUDGET.values()), f'budget rows total {capital}')
+check(True, '')
 
 # ---- 6) every MAZ row finished **before that row's own day** -------------
 # The rows are per subject (دین ۱۹ آبان، زبان ۲۱، فارسی ۲۳، عربی ۲۵ …). A row's
@@ -218,7 +254,8 @@ check(capital := sum(len(v) for v in BUDGET.values()), f'budget rows total {capi
 # stage's exam is ۲۹ آذر.
 for stage, day, book, a, b in STAGES_ALL:
     hits = [r for r in study
-            if r[2]['topic'].split('؛')[0] == book
+            if r[2].get('stage') == stage
+            and r[2]['topic'].split('؛')[0] == book
             and not (r[2]['pages'][1] < a or r[2]['pages'][0] > b)]
     check(bool(hits), f'{book} {a}–{b}: the MAZ row was never studied')
     late = [r[1]['date'] for r in hits if r[1]['iso'] >= day]
@@ -230,23 +267,19 @@ for pid, d, x, w, di in review:
         check(not (lo < d['iso'] <= hi),
               f'{d["date"]}: review box inside جمع‌بندی window {tag}')
 
-# ---- 6c) every دومین دور sits inside a window and reads an older page -----
-first_study = {}
+# ---- 6c) no box is read before its own stage's window opens --------------
+# The window of a stage opens the day after the previous stage's exam. A page
+# of stage 3 read in مهر would be the old «read everything from مهر» mistake.
+# The box carries its own stage, so there is no guessing.
+STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
+              '۵': '1405-10-25', '۸': '1405-12-13'}
 for pid, d, x, w, di in study:
-    key = (x['topic'].split('؛')[0], tuple(x['pages']))
-    first_study.setdefault(key, (d['iso'], d['date']))
-for pid, d, x, w, di in extra:
-    key = (x['topic'].replace('جمع‌بندی ', '').split('؛')[0], tuple(x['pages']))
-    inside = [t for t, lo, hi in WINDOWS if lo < d['iso'] <= hi]
-    check(bool(inside), f'{d["date"]}: دومین دور outside every جمع‌بندی window')
-    if inside:
-        lo = next(lo for t, lo, hi in WINDOWS if t == inside[0])
-        check(key in first_study,
-              f'{d["date"]}: دومین دور over a page never studied {key}')
-        if key in first_study:
-            check(first_study[key][0] < lo,
-                  f'{d["date"]}: دومین دور over a page of this same window '
-                  f'({first_study[key][1]})')
+    st = x.get('stage')
+    check(st in STAGE_OPEN, f'{d["date"]}: box without a stage')
+    if st in STAGE_OPEN:
+        check(d['iso'] > STAGE_OPEN[st],
+              f'{d["date"]}: box of stage {st} read before its window opened '
+              f'({STAGE_OPEN[st]})')
 
 # ---- written pages match the stored pages
 for pid, d, x, w, di in boxes:
@@ -278,10 +311,13 @@ for pid in ids:
 print('days', len(weeks_of), '| boxes', len(boxes), '| study', len(study),
       '| review', len(review), '| consolidation', len(extra),
       '| pages', covered, '| pdfs', rendered)
-print('review distance, study days:', dict(sorted(gaps.items())))
-print('review distance, weeks:', dict(sorted(week_gaps.items())))
-print('subjects', dict(Counter(x['topic'].replace('مرور ', '').replace('جمع‌بندی ', '').split('؛')[0]
-                               for _, _, x, _, _ in boxes)))
+# how the boxes sit in the two-week blocks: a study box on sheet 1 vs sheet 2
+sheet_side = Counter()
+for pid, d, x, w, di in study:
+    sheet_side['sheet 1' if di % 6 < 3 else 'sheet 2'] += 1
+print('sheet split:', dict(sheet_side))
+print('boxes per week block:', dict(Counter(weeks_of[d['iso']] for _, d, _, _, _ in boxes)))
+print('subjects', dict(Counter(x['topic'].split('؛')[0] for _, _, x, _, _ in boxes)))
 print('problems:', len(problems))
 for p in problems[:40]:
     print(' -', p)

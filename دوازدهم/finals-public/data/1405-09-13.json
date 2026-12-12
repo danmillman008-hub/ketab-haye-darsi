@@ -55,9 +55,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      13,
+      19
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -98,28 +112,28 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
+     "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      33
+      19,
+      24
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      17,
-      20
+      22,
+      27
      ],
      "review": false,
      "box_kind": "study"
@@ -171,23 +185,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      32,
-      38
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -229,14 +229,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      39
+      20,
+      26
      ],
      "review": false,
      "box_kind": "study"
@@ -288,9 +288,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱ · درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      26,
+      32
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -332,14 +346,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
-      40
+      28,
+      33
      ],
      "review": false,
      "box_kind": "study"
@@ -393,17 +407,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۱۷–۲۰",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      17,
-      20
+      7,
+      12
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 9,
@@ -447,20 +461,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      34,
+      27,
+      33
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۳–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      33,
       39
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -509,14 +537,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۳۹–۴۵",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۴–۳۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      39,
-      45
+      34,
+      39
      ],
      "review": false,
      "box_kind": "study"
@@ -561,23 +589,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      34,
-      40
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -626,14 +640,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الثّاني: مَکَّةُ الْمُکَرَّمَةُ وَ الْمَدينَةُ الْمُنَوَّرَة؛ ص۲۱–۲۴",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "دین و زندگی؛ درس ۳: توحید و سبک زندگی؛ ص۳۴–۳۹ · درس ۴: فقط برای تو؛ ص۴۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      21,
-      24
+      34,
+      40
      ],
      "review": false,
      "box_kind": "study"
@@ -678,9 +692,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۵: دماوندیه؛ ص۴۰–۴۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      40,
+      46
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],

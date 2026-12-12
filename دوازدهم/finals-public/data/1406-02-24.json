@@ -57,23 +57,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۳–۱۴۹",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      143,
-      149
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -111,37 +97,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱۸: عشق جاودانی؛ ص۱۶۰–۱۶۵",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      160,
-      165
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۵۶–۵۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      56,
-      59
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -190,17 +148,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "جمع‌بندی هویت اجتماعی؛ درس ۲: پدیده‌های اجتماعی؛ ص۱۶ · درس ۳: جامعه و فرهنگ (جهان اجتماعی)؛ ص۱۷–۲۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
+     "topic": "فارسی؛ درس ۱۸: عشق جاودانی؛ ص۱۶۰–۱۶۵",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      16,
-      22
+      160,
+      165
      ],
      "review": false,
-     "box_kind": "extra"
+     "box_kind": "study"
     }
    ],
    "hours": 10,
@@ -245,34 +203,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۵۰–۱۵۶",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "سلامت و بهداشت؛ درس ۱۳: پیشگیری از اختلالات عضلانی‑اسکلتی (کمردرد)؛ ص۱۷۱ · درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۲–۱۷۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      150,
-      156
+      171,
+      177
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی سلامت و بهداشت؛ درس ۷: بیماری‌های واگیردار؛ ص۷۳–۷۸ · درس ۸: بهداشت فردی؛ ص۷۹",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      73,
-      79
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -318,23 +262,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی دین و زندگی؛ درس ۷: بازگشت؛ ص۸۷–۹۱ · درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۲",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      87,
-      92
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -376,34 +306,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "سلامت و بهداشت؛ درس ۱۳: پیشگیری از اختلالات عضلانی‑اسکلتی (کمردرد)؛ ص۱۵۷–۱۶۳",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": true,
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۹۴–۹۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      157,
-      163
+      94,
+      99
      ],
      "review": false,
      "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "جمع‌بندی فارسی؛ درس ۱۱: آن شب عزیز؛ ص۹۳–۹۸",
-     "detail": "دومین دور جمع‌بندی",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      93,
-      98
-     ],
-     "review": false,
-     "box_kind": "extra"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   }
  ],

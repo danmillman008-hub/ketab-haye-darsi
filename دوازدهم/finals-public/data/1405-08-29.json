@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      26,
-      31
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -109,23 +95,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      20,
-      26
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -171,9 +143,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      20,
+      26
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -212,23 +198,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      33
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -277,14 +249,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      12,
-      16
+      28,
+      33
      ],
      "review": false,
      "box_kind": "study"
@@ -329,9 +301,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      26,
+      31
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -376,23 +362,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      26,
-      31
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -433,17 +405,17 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "مرور زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      28,
-      33
+      12,
+      16
      ],
-     "review": true,
-     "box_kind": "review"
+     "review": false,
+     "box_kind": "study"
     }
    ],
    "hours": 8,
@@ -492,23 +464,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "مرور عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
-     "detail": "مرور هفتهٔ بعد",
-     "consolidated": false,
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      16
-     ],
-     "review": true,
-     "box_kind": "review"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -550,20 +508,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۷ · درس ۳: توحید و سبک زندگی؛ ص۲۸–۳۳",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      27,
-      33
+      6,
+      12
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      12,
+      18
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -609,9 +581,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      1,
+      6
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -653,14 +639,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۴: درس آزاد (ادبیات بومی) ۱؛ ص۳۲–۳۵ · درس ۵: دماوندیه؛ ص۳۶–۳۸",
-     "detail": "جمع‌بندی تشریحی؛ متن و تمرین",
-     "consolidated": false,
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      32,
-      38
+      15,
+      21
      ],
      "review": false,
      "box_kind": "study"

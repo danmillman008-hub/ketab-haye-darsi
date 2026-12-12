@@ -284,23 +284,32 @@ def main():
         # Only the first read counts for the coverage/order check: a «دومین دور
         # جمع‌بندی» deliberately re-reads an earlier span on a later date, which
         # would otherwise look like an overlap running backwards.
+        # MAZ's rows overlap on purpose (مرحله ۴ reads every book again from
+        # its first page, مرحله ۸ repeats ۵), so the order check runs **inside
+        # one stage**: a book is read front to back within a stage, and a later
+        # stage starts it over.
         if not review and b.get('box_kind') == 'study':
-            studied[subj].append((b['iso'], a, bp))
+            studied[(subj, b.get('stage'))].append((b['iso'], a, bp))
 
     # ---- B ---------------------------------------------------------------
     for subj in PUBLIC:
-        rows = sorted(studied[subj], key=lambda r: (r[1], r[0]))
+        rows = sorted((r for (s2, st), v in studied.items() if s2 == subj
+                       for r in v), key=lambda r: (r[1], r[0]))
         if not rows:
             bad(f'{subj}: no study boxes at all')
             continue
         start = BI.BOOK_INDEX[subj]['units'][0][0]
-        for (i1, a1, b1), (i2, a2, b2) in zip(rows, rows[1:]):
-            if a2 <= b1:
-                bad(f'{subj}: ص{a2} is studied on {i2} but ص{b1} was already studied on {i1} '
-                    f'(overlap or out of order)')
-            elif a2 > b1 + 1:
-                counters['skipped'] += a2 - b1 - 1
-                warn(f'{subj}: ص{b1+1}–{a2-1} is skipped between {i1} and {i2}')
+        for st in sorted({k[1] for k in studied if k[0] == subj}, key=str):
+            rows = sorted(studied[(subj, st)], key=lambda r: (r[1], r[0]))
+            for (i1, a1, b1), (i2, a2, b2) in zip(rows, rows[1:]):
+                if a2 <= b1:
+                    bad(f'{subj} (مرحله {st}): ص{a2} is studied on {i2} but ص{b1} '
+                        f'was already studied on {i1} (overlap or out of order)')
+                elif a2 > b1 + 1:
+                    counters['skipped'] += a2 - b1 - 1
+                    warn(f'{subj} (مرحله {st}): ص{b1+1}–{a2-1} is skipped between {i1} and {i2}')
+        rows = sorted((r for (s2, st), v in studied.items() if s2 == subj
+                       for r in v), key=lambda r: (r[1], r[0]))
         first = rows[0][1]
         if first > start:
             warn(f'{subj}: ص{start}–{first-1} is never studied (starts at ص{first})')
@@ -366,7 +375,9 @@ def main():
             days = d['days'][wi * 6:(wi + 1) * 6]
             fin = [x for day in days for x in day['boxes'] if x.get('subject') == TITLE]
             if not fin:
-                bad(f'{f.stem}: week {wi + 1} carries no finals box')
+                # revision 13: no review and no جمع‌بندی box, so a week with no
+                # first read is normal. It is a warning, not a defect.
+                warn(f'{f.stem}: week {wi + 1} carries no finals box')
             for si in range(2):
                 if not [x for day in days[si * 3:si * 3 + 3] for x in day['boxes']
                         if x.get('subject') == TITLE]:
