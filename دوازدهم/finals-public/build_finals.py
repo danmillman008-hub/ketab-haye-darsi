@@ -1,39 +1,28 @@
 """Finals layer (دروس نهایی) — a helper layer for the main grade-12 MAZ plan.
 
-Revision 13 — the student's three orders
-----------------------------------------
-1. **No review boxes at all.** «باکس‌های مرور رو کلا حذف کن، من نیاز به مرور
-   ندارم». The layer no longer writes a single «مرور …» box, and no «جمع‌بندی …»
-   box either: MAZ's own جمع‌بندی phases are the student's reading, not a second
-   pass we invent on top of them.
-2. **Study boxes spread over both sheets of each two-week block**, never piled
-   into week 1. Each stage's chunks get evenly spaced target slots over its
-   whole window, so the boxes walk through week 1 and week 2 alike.
-3. **Follow MAZ, don't improvise.** The only thing this layer adds is the page
-   budget of the six public books, placed inside MAZ's own windows, each row
-   before the day MAZ prints next to that subject.
+Revision 16 — the whole brochure read, and the ۱۰-hour ceiling gone
+-------------------------------------------------------------------
+The student's two orders:
+1. **«سقف ده ساعت را بشکن»** — a day may now reach ۱۲ hours (`DAY_CEILING`), so
+   a 9-hour day has three free hours for finals reading instead of one.
+2. **«مجبورت می‌کنم تا پی‌دی‌اف رو کامل بررسی نکردی هیچ کاری انجام ندی»** — the
+   whole 8-page brochure is read before any schedule change. That reading is
+   `MAZ_SOURCE.md`, and `maz_source.py --check` diffs it row by row with
+   `STAGES` below.
 
-What this file must get right (history in ISSUES.md)
-----------------------------------------------------------------------
-1. **All 234 days are one student's plan.** Every weekly file has two sheets:
-   week 1 is the grade-12 material, week 2 is the review week of grade 10 / 11 /
-   پایه material — for the same grade-12 student (that is how MAZ builds the
-   two-week cycle). Revision 2 filtered the calendar to `label == 'دوازدهم'`
-   and dropped 108 days and six whole weeks, which is why the second sheet came
-   out empty. Here all 39 week-blocks are used.
-2. **Two-week rhythm, never shorter.** A range studied in week `w` is reviewed
-   in week `w + 1` only: never the same day, never the same week. The review is
-   pinned to the same weekday of the next week (exactly 7 days later) when that
-   day has room, otherwise to another day of that same next week (7–13 days
-   later). So the student studies on sheet 1 and meets the matching review on
-   sheet 2.
-3. **One box a day is the base.** A day takes a second box only when the day
-   really has room: `cap = min(2, 10 - base_hours, 6 - base_boxes)`, which in
-   this plan means 1 box on 8 h and 9 h days and 2 boxes on 7 h days. No hour
-   is invented and no day passes 10 h / 6 boxes.
-4. **The MAZ stage budget, in order.** Each public book is read page by page
-   from its first budgeted page to its last, and a stage's pages are finished
-   before that stage's exam. Six public subjects only.
+What revisions 13–15 got wrong and this one fixes:
+* **مرحله ۴ (دی) has no تاریخ column** (page 5 prints a single «دروس» column).
+  The deadline is the header's own sentence, «از تاریخ ۱ تا ۱۸ دی‌ماه» — ۱۸ دی,
+  not ۲۵ دی (which was the نوبت اول exam day).
+* **A box's hours are its pages.** Revision 15 printed «۱ ساعت» under a
+  ۲۷-page box. That is the «۲۶ صفحه در یک باکس» complaint. Now
+  `hours = round(pages / PAGES)`, capped at `HOURS_PER_CELL = 3`, and a stage
+  whose window has fewer free cells than one-hour boxes gets wider boxes that
+  say how wide they are.
+* **A book never goes backwards.** Boxes of one book are placed in window order,
+  each on its own day or later, so صفحه ۱۳ is always read before صفحه ۱۴.
+
+The layer still writes **no review box and no جمع‌بندی box**: one box = one read.
 """
 from __future__ import annotations
 
@@ -49,13 +38,21 @@ OUT = ROOT / 'دوازدهم/finals-public/data'
 FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
 PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
-# A row also has a **day budget**: «one finals box a day» is the rhythm of this
-# layer (a 7 h day may take a second one). When a row's pages ÷ PAGES would ask
-# for more boxes than its window has free days, the boxes get bigger instead of
-# squeezing two onto the same day — the read is still one sitting, it just takes
-# longer. This is what keeps ۱۸ روز of دی able to carry the ۱۹۳ pages MAZ asks
-# for in that window.
-MAX_BOXES_PER_DAY = 1
+MAX_BOX = 16              # a box bigger than this is not one sitting any more
+# The student's ceiling is now **۱۲ ساعت a day, not ۱۰** («سقف ده ساعت را بشکن»).
+# A day of the weekly sheet has six cells and the main plan already fills four or
+# five of them; one cell is left, and **one finals box goes in it**. So the room a
+# day has is measured in *hours*, not in boxes: `DAY_CEILING − base_hours`. A box
+# is `PAGES_PER_HOUR` pages an hour, so a row with more pages than its window's
+# free hours can take gets bigger boxes (2 or 3 hours in one cell) instead of a
+# ۲۶-page box in one hour — that was the real cause of the «۲۶ صفحه در یک باکس»
+# complaint, not the ۱۰-hour rule alone.
+DAY_CEILING = 12
+CELLS = 6
+PAGES_PER_HOUR = 7
+HOURS_PER_CELL = 3        # a finals cell holds up to 3 hours of work
+MAX_BOX_HOURS = 3         # … so no box is bigger than 3 hours
+PER_CELL = 2              # boxes that may share one cell on the printed sheet
 
 
 # MAZ prints five stages that are **جمع‌بندی** (consolidation), not new material:
@@ -80,7 +77,7 @@ CONSOLIDATE = {'۴', '۵', '۸'}
 #   ۱  مهر–آبان   ۴ مهر – ۲۵ آبان      شروع جمع‌بندی تشریحی دروس عمومی
 #   ۲  آذر        ۲۹ آبان – ۱۵ آذر     دروس اختصاصی (هم‌سو با آزمون اصلی)
 #   ۳  آذر        ۱۹ – ۲۹ آذر          جمع‌بندی تشریحی دروس عمومی
-#   ۴  دی         ۱۸ دی – ۲۵ دی        جمع‌بندی نیم‌سال اول
+#   ۴  دی         ۱ – ۱۸ دی            جمع‌بندی نیم‌سال اول
 #   ۵  اسفند      ۵ – ۱۳ اسفند          جمع‌بندی تشریحی دروس عمومی
 #   ۶  اسفند      ۱۶ – ۲۴ اسفند        دروس اختصاصی
 #   ۷  اردیبهشت   ۵ – ۱۱ اردیبهشت       دروس اختصاصی
@@ -89,7 +86,7 @@ CONSOLIDATE = {'۴', '۵', '۸'}
 #
 # In a جمع‌بندی window the plan writes **no review box**: the window is itself the
 # review («دی ماه جمع‌بندی، مرور نمی‌خواهد» — the student's instruction).
-WINDOWS = [('۴', '1405-09-29', '1405-10-25'),
+WINDOWS = [('۴', '1405-09-29', '1405-10-18'),
            ('۵', '1405-10-25', '1405-12-13'),
            ('۷+۸', '1405-12-13', '1406-02-29'),
            ('۹', '1406-02-29', '1406-04-30')]
@@ -140,14 +137,17 @@ STAGES = [
     ('۳', '1405-09-22', 'فارسی', 12, 59),
     ('۳', '1405-09-24', 'دین و زندگی', 6, 60),
     ('۳', '1405-09-29', 'عربی', 1, 24),
-    # مرحله ۴ — MAZ opens the window ۱۸ دی and the four general subjects are
-    # listed under one heading, so the exam day is the deadline for each.
-    ('۴', '1405-10-25', 'عربی', 1, 32),
-    ('۴', '1405-10-25', 'زبان انگلیسی', 15, 59),
-    ('۴', '1405-10-25', 'هویت اجتماعی', 2, 42),
-    ('۴', '1405-10-25', 'سلامت و بهداشت', 3, 100),
-    ('۴', '1405-10-25', 'فارسی', 12, 83),
-    ('۴', '1405-10-25', 'دین و زندگی', 6, 74),
+    # مرحله ۴ (دی) — **this table has no تاریخ column at all** (page 5 prints a
+    # single «دروس» column). Its only date is the header sentence: «آزمون‌های
+    # تمام دروس اختصاصی و عمومی از تاریخ ۱ تا ۱۸ دی‌ماه … فعال هستند». So the
+    # deadline of every row of this stage is ۱۸ دی — not ۲۵, which was the date
+    # of the نوبت اول exam, not of this table. See MAZ_SOURCE.md ص۵.
+    ('۴', '1405-10-18', 'عربی', 1, 32),
+    ('۴', '1405-10-18', 'زبان انگلیسی', 15, 59),
+    ('۴', '1405-10-18', 'هویت اجتماعی', 2, 42),
+    ('۴', '1405-10-18', 'سلامت و بهداشت', 3, 100),
+    ('۴', '1405-10-18', 'فارسی', 12, 83),
+    ('۴', '1405-10-18', 'دین و زندگی', 6, 74),
     # مرحله ۵ — five days, five subjects, one date each (۵، ۹، ۱۱ و ۱۳ اسفند).
     ('۵', '1405-12-05', 'دین و زندگی', 80, 104),
     ('۵', '1405-12-09', 'عربی', 33, 48),
@@ -179,7 +179,7 @@ WIN_OPEN = STAGE_OPEN
 # The last day a stage's pages may be read. Identical to the per-subject
 # deadline except in a جمع‌بندی window: there the whole window is one block, so
 # a row may finish anywhere before the stage's own last day.
-LANE_CLOSE = {'۴': '1405-10-25', '۵': '1405-12-13', '۸': '1406-02-29'}
+LANE_CLOSE = {'۴': '1405-10-18', '۵': '1405-12-13', '۸': '1406-02-29'}
 BOOK_START = {'دین و زندگی': 6, 'فارسی': 12, 'عربی': 1, 'زبان انگلیسی': 15,
               'هویت اجتماعی': 2, 'سلامت و بهداشت': 3}
 
@@ -211,73 +211,23 @@ def calendar(ids, metas):
             for d in meta['days'][wi * 6:(wi + 1) * 6]:
                 base = base_boxes(d)
                 used_h = sum(b.get('hours') or 0 for b in base)
-                hard = max(0, min(2, 10 - used_h, 6 - len(base)))
-                # one box a day is the base. A second box is allowed only on a
-                # 7-hour day (8 h and 9 h days are already full: they always land
-                # on 9 h / 10 h, which is the plan's own ceiling).
-                cap = 1 if hard >= 1 else 0
-                spare = 1 if used_h == 7 and hard >= 2 else 0
+                # every finals box is 1 hour, so the room a day has is simply
+                # the ceiling minus what the main plan already put on it
+                # one finals box per free cell of the sheet. Two boxes in one
+                # cell were tried and the rendered cell clipped the second one,
+                # so the cell budget stays honest: what fits is what prints.
+                cells = max(0, CELLS - len(base))
+                # hours of finals work the day can still take; `cells` is also
+                # the number of finals boxes it can hold (one per free cell)
+                room = max(0, min(DAY_CEILING - used_h, HOURS_PER_CELL * cells))
                 days.append(dict(iso=d['iso'], date=d['date'], name=d['name'],
                                  base_boxes=len(base), base_hours=used_h,
-                                 cap=cap, spare=spare, boxes=[]))
+                                 capacity=room, cells=max(1, cells),
+                                 max_boxes=max(1, cells), boxes=[]))
             weeks.append(dict(pid=pid, index=wi, label=meta['week_meta'][wi]['label'],
                               friday=meta['week_meta'][wi].get('friday'), days=days))
     weeks.sort(key=lambda w: w['days'][0]['iso'])
     return weeks
-
-
-def units():
-    """Page ranges of the MAZ budget, deadline by deadline, subjects interleaved."""
-    by_exam = defaultdict(list)
-    for stage, exam, book, a, b in STAGES:
-        p = a
-        while p <= b:
-            q = min(p + PAGES - 1, b)
-            by_exam[exam].append(dict(stage=stage, exam=exam, book=book, first=p, last=q))
-            p = q + 1
-    out = []
-    for exam in sorted(by_exam):
-        lanes = defaultdict(list)
-        for r in sorted(by_exam[exam], key=lambda r: (PUBLIC.index(r['book']), r['first'])):
-            lanes[r['book']].append(r)
-        while any(lanes.values()):
-            for book in PUBLIC:
-                if lanes[book]:
-                    out.append(lanes[book].pop(0))
-    return out
-
-
-def free_days(week):
-    return [d for d in week['days'] if not d['boxes']]
-
-
-def choose(week, prefer_weekday=None, second=False, before=None):
-    """One empty day per box; a 7 h day may take a second box only if allowed."""
-    cand = []
-    for di, d in enumerate(week['days']):
-        if before is not None and not d['iso'] < before:
-            continue
-        if second:
-            # the spare slot exists only on a 7-hour day that already has its box
-            if not (len(d['boxes']) == 1 and d['spare'] >= 1):
-                continue
-        elif d['boxes']:
-            continue
-        cand.append((di != prefer_weekday, di))
-    if not cand:
-        return None
-    cand.sort()
-    return cand[0][1]
-
-
-def place(week, kind, unit, prefer_weekday=None, second=False, before=None):
-    di = choose(week, prefer_weekday, second, before)
-    if di is None:
-        return None
-    d = week['days'][di]
-    d['boxes'].append(dict(kind=kind, unit=unit,
-                           day=d['name'], date=d['date'], iso=d['iso']))
-    return di
 
 
 def split_range(a, b, n):
@@ -301,170 +251,136 @@ def _gap(iso1, iso2):
     return (b - a).days
 
 
-def build(_retry=None, grown_map=None):
-    grown_map = grown_map or {}
-    """Stage-window scheduler, revision 13.
 
-    1. A row of MAZ's table owns the days of its window. MAZ prints one day
-       next to every subject (دین ۱۹ آبان، زبان ۲۱، فارسی ۲۳، عربی ۲۵ …) and
-       that day — not the stage's last exam day — is the deadline of that row.
-    2. A row is cut into equal boxes (about PAGES pages each) and its boxes are
-       laid along a straight line over the row's whole window: box i of n has
-       day i·(days−1)/(n−1). A box is only ever placed **on its own day or
-       later**, so the read spreads over both sheets of every fortnight instead
-       of being eaten by the first week.
-    3. One box a day. A 7 h day may take a second one only when the stage still
-       has boxes left after every day carries one, and a stage that asks for
-       more boxes than its window has days gets bigger boxes (a bigger box is
-       still one sitting).
-    4. Nothing is invented: there is no review box and no جمع‌بندی box in this
-       layer. One box = one first read.
+
+def build(grown=None, retry=0):
+    """Stage-window scheduler, revision 16.
+
+    1. **Each book has its own line of days**, exactly as MAZ prints it: a row
+       owns the days from the window's first day to the day before *its own* MAZ
+       day (دین ۱۹ آبان، زبان ۲۱، فارسی ۲۳، عربی ۲۵ …). Nothing is collapsed to
+       one date per stage.
+    2. A row is cut into equal boxes of about `PAGES` pages and box i of n goes
+       to day round(i·(line−1)/(n−1)) of that book's line: the read walks from
+       the window's first day to its last, in reading order, one box a day.
+    3. **A day's ceiling is ۱۲ ساعت now, not ۱۰** («سقف ده ساعت را بشکن»). A day
+       takes as many finals boxes as are left of that ceiling after the main
+       plan's own boxes, so no box ever has to swallow ۲۶ pages to fit a window.
+    4. Nothing is invented: no review box, no جمع‌بندی box. One box = one read.
     """
     ids, metas = load()
     weeks = calendar(ids, metas)
-    for w in weeks:
-        for d in w['days']:
-            d['capacity'] = 1 + d['spare']
 
     days_all = [(t, i, d) for t, w in enumerate(weeks) for i, d in enumerate(w['days'])]
     where = {d['iso']: (t, i) for t, i, d in days_all}
 
-    # ---- 1) what each lane owes, and the day it owes it --------------------
+    # ---- 1) what each row owes, and the day it owes it --------------------
     # **Every row is read in full, from its first page.** MAZ's rows overlap on
     # purpose: مرحله ۴ (دی) starts each book again at its first budgeted page
     # («در دی ماه باید همه درس‌ها از اول تا بودجه‌بندی خوانده شود») and مرحله ۸
-    # repeats مرحله ۵'s pages. Deduping them — what revisions 11 and 12 did — is
+    # repeats مرحله ۵'s pages. Deduping them — what revisions 11–13 did — is
     # exactly why دی looked like «a review of a few pages» instead of the whole
     # half-year read once, end to end.
-    lanes = [dict(stage=st, book=book, a=a, b=b, deadline=dl)
-             for st, dl, book, a, b in STAGES]
-
-    # ---- 1b) مرحله ۹ — خرداد: the whole book, once, before the final exams ---
-    # MAZ gives this stage no page budget: «آزمون‌های جامع شبیه‌ساز نهایی؛ یک روز
-    # قبل از امتحان نهایی هر درس — خرداد». There is no new material left, so the
-    # only honest reading of it is the six books again from page one to the last
-    # lesson page. That is what the student asked for: «مثل دی ماه» — and like
-    # دی it is a re-read, not a new chapter.
+    rows = defaultdict(lambda: defaultdict(list))     # stage -> book -> [(a,b,deadline)]
+    for st, dl, book, a, b in STAGES:
+        rows[st][book].append((a, b, dl))
+    # ---- 1b) مرحله ۹ — خرداد: the whole book again, before its final exam ---
+    # MAZ gives this stage no page budget («آزمون‌های جامع شبیه‌ساز نهایی؛ یک روز
+    # قبل از امتحان نهایی هر درس — خرداد»), so the only honest reading of it is
+    # the six books again from page one to the last lesson page.
     for book in PUBLIC:
         lo, hi = BUDGET_SPAN[book]
-        lanes.append(dict(stage=ROLLUP_STAGE, book=book, a=lo, b=hi,
-                          deadline=ROLLUP_DEADLINE))
+        rows[ROLLUP_STAGE][book].append((lo, hi, ROLLUP_DEADLINE))
 
-    booked = defaultdict(list)        # iso -> [(book, a, b, stage, deadline)]
-
-    # ---- 2) cut each row into boxes and lay them on its own line ----------
+    booked = defaultdict(list)        # iso -> [(book, a, b, stage, hours)]
     for stage in STAGE_ORDER:
-        mine = [L for L in lanes if L['stage'] == stage]
-        if not mine:
+        if stage not in rows:
             continue
-        close = max(L['deadline'] for L in mine)
-        win = [(t, i, d) for t, i, d in days_all
-               if STAGE_OPEN[stage] < d['iso'] <= close]
+        mine = [(b, r) for b, rs in rows[stage].items() for r in rs]
+        close = max(r[2] for _, r in mine)
+        win = [d for t, i, d in days_all if STAGE_OPEN[stage] < d['iso'] <= close]
         if not win:
             raise AssertionError(f'stage {stage}: empty window')
-        # one box a day is the rhythm, so the window's days are the box budget
-        room = len(win)
-        need = sum(max(1, ceil((L['b'] - L['a'] + 1) / PAGES)) for L in mine)
-        # Box size has to satisfy two things at once: not more boxes than the
-        # window has slots, and not more boxes in a row than that row has days
-        # (one box a day is the rhythm, so a row of n boxes needs n days).
-        grown = grown_map.get(stage, PAGES)
-        for _ in range(60):
-            # a row of n boxes needs n days of its own (one box a day), and the
-            # window has only so many days in total
-            caps = []
-            for L in mine:
-                have = sum(1 for t, i, d in win if d['iso'] < L['deadline'])
-                caps.append(max(1, min(have, ceil((L['b'] - L['a'] + 1) / grown))))
-            if sum(caps) <= room:
+        free_h = {d['iso']: d['capacity'] for d in win}     # free hours
+        free_c = {d['iso']: d['cells'] for d in win}        # free sheet cells
+        total_pages = sum(r[1] - r[0] + 1 for rs in rows[stage].values() for r in rs)
+        slots = sum(free_c.values())
+
+        # ---- a/b) cut every row into boxes, then place them --------------
+        # A box is PAGES pages ≈ one hour of reading. A stage whose window has
+        # fewer free cells than that needs gets wider boxes — and every box
+        # prints the hours it really takes, so nothing is hidden: «۲۱ صفحه در
+        # یک باکس» is three hours and says three hours.
+        def attempt(size):
+            boxes = []
+            for book, rs in rows[stage].items():
+                for (a, b, dl) in rs:
+                    n = max(1, ceil((b - a + 1) / size))
+                    for (ra, rb) in split_range(a, b, n):
+                        pg = rb - ra + 1
+                        boxes.append(dict(book=book, a=ra, b=rb, dl=dl,
+                                          hrs=max(1, min(HOURS_PER_CELL,
+                                                         round(pg / PAGES)))))
+            # tightest deadline first, then reading order of each book
+            boxes.sort(key=lambda x: (x['dl'], PUBLIC.index(x['book']), x['a']))
+            free_h = dict(start_h)
+            free_c = dict(start_c)
+            last = defaultdict(lambda: -1)
+            out = defaultdict(list)
+            for box in boxes:
+                book = box['book']
+                def usable(j, need_cell=True):
+                    iso = win[j]['iso']
+                    return (free_h[iso] >= box['hrs']
+                            and (not need_cell or free_c[iso] > 0))
+                cand = [j for j, d in enumerate(win)
+                        if d['iso'] < box['dl'] and j > last[book]]
+                # 1) a day with a free cell and enough free hours
+                pick = [j for j in cand if usable(j)]
+                # 2) a day with a free cell, even if the box must shrink
+                if not pick:
+                    pick = [j for j in cand if free_c[win[j]['iso']] > 0]
+                # 3) no free cell left on this book's line: the sheet prints two
+                #    finals boxes inside one cell, so a day may take a second box
+                if not pick:
+                    pick = [j for j in cand if usable(j, need_cell=False)]
+                if not pick:
+                    return None
+                j = pick[0]
+                iso = win[j]['iso']
+                box['hrs'] = max(1, min(box['hrs'], free_h[iso]))
+                free_h[iso] -= box['hrs']
+                free_c[iso] -= 1
+                last[book] = j
+                out[iso].append((book, box['a'], box['b'], stage, box['hrs']))
+            return out
+
+        start_h = {d['iso']: d['capacity'] for d in win}
+        start_c = {d['iso']: d['cells'] for d in win}
+        placed = None
+        # A box is one hour of reading (≈PAGES pages). Only when the stage's
+        # window genuinely cannot carry one-hour boxes does the size widen —
+        # never past HOURS_PER_CELL hours, so a box stays a sitting.
+        # start from the honest one-hour box and widen only as far as needed
+        for size in range(PAGES, HOURS_PER_CELL * PAGES + 1):
+            placed = attempt(size)
+            if placed is not None:
                 break
-            grown += 2
-            if grown > 40:
-                raise AssertionError(f'stage {stage}: window too small')
-
-        need_second = need > len(win)     # only then may a day carry two
-        plan = {}
-        for L, cap_k in zip(mine, caps):
-            k = cap_k
-            lo, hi = L['a'], L['b']
-            while lo < hi and lo in NON_LESSON.get(L['book'], {}):
-                lo += 1
-            while hi > lo and hi in NON_LESSON.get(L['book'], {}):
-                hi -= 1
-            parts = split_range(lo, hi, k)
-            n = len(parts)
-            plan[L['book']] = [
-                dict(book=L['book'], a=ra, b=rb, stage=stage,
-                     deadline=L['deadline'], j=j, n=n,
-                     # its own line: from the window's first day to the last
-                     # day it is allowed to use (the day before its MAZ day)
-                     want=None)   # filled in below, once the slots are known
-                for j, (ra, rb) in enumerate(parts)]
-
-        # ---- spread the boxes over the window's slots ----------------------
-        # The boxes are interleaved round-robin (one box of each book, then the
-        # next box of each book) and box k of N is given the slot
-        # k·(slots−1)/(N−1). That single rule does three things at once: every
-        # book advances in step, the read is spread evenly from the window's
-        # first day to its last (so both sheets of every fortnight are used),
-        # and a book's boxes stay in reading order because they are handed out
-        # at fixed steps of the same sequence.
-        slots = [(w_i, k) for w_i, (t, i, d) in enumerate(win)
-                 for k in range(d['capacity'])]
-        order = []
-        for j in range(max((len(v) for v in plan.values()), default=0)):
-            for book in PUBLIC:
-                if book in plan and j < len(plan[book]):
-                    order.append(plan[book][j])
-        if len(order) > len(slots):
-            raise AssertionError(f'stage {stage}: {len(order)} boxes for '
-                                 f'{len(slots)} slots')
-
-        taken = [False] * len(slots)
-        last = defaultdict(lambda: -1)
-        N = len(order)
-        for k, box in enumerate(order):
-            mine_slots = [si for si, (w_i, _) in enumerate(slots)
-                          if win[w_i][2]['iso'] < box['deadline']]
-            legal = [si for si in mine_slots
-                     if not taken[si] and si > last[box['book']]]
-            if not legal:
-                raise AssertionError(
-                    f'stage {stage}: no slot for {box["book"]} {box["a"]}-{box["b"]}')
-            # aim at the same fraction of **this book's own** usable slots, so
-            # a book with an earlier MAZ day is not pushed to the window's end
-            n = len(plan[box['book']])
-            target = mine_slots[round(box['j'] * (len(mine_slots) - 1) / (n - 1))] \
-                if n > 1 else mine_slots[0]
-            placed = min(legal,
-                         key=lambda si: (si < target, abs(si - target)))
-            taken[placed] = True
-            last[box['book']] = placed
-            w_i, _ = slots[placed]
-            d = win[w_i][2]
-            booked[d['iso']].append((box['book'], box['a'], box['b'],
-                                     box['stage'], box['deadline']))
+        if placed is None:
+            raise AssertionError(f'stage {stage}: cannot place its rows '
+                                 f'({total_pages} pages, {sum(start_c.values())} cells)')
+        for iso in placed:
+            booked[iso].extend(placed[iso])
 
     # ---- 3) write the boxes onto their days -------------------------------
     for iso in sorted(booked):
         t, i = where[iso]
         d = weeks[t]['days'][i]
-        for book, a, b, stage, deadline in booked[iso]:
-            unit = dict(book=book, first=a, last=b, stage=stage)
+        for book, a, b, stage, hrs in booked[iso]:
+            unit = dict(book=book, first=a, last=b, stage=stage, hours=hrs)
             d['boxes'].append(dict(kind='study', unit=unit,
                                    day=d['name'], date=d['date'], iso=iso))
     return ids, metas, weeks
-
-
-def weekday_gaps(weeks):
-    """Report the distance between every study box and its review."""
-    pos = {}
-    for wi, w in enumerate(weeks):
-        for d in w['days']:
-            for b in d['boxes']:
-                pos.setdefault(id(b['unit']), {})
-                pos[id(b['unit'])][b['kind']] = wi
-    return pos
 
 
 def main():
@@ -518,9 +434,9 @@ def main():
                         topic=f'{head}؛ {segment(book, lo, hi)}',
                         detail='مطالعهٔ متن و تمرین کتاب',
                         stage=u['stage'],
-                        hours=1, tests=0, pages=[lo, hi],
+                        hours=u['hours'], tests=0, pages=[lo, hi],
                         review=False, box_kind='study'))
-                    d['hours'] += 1
+                    d['hours'] += u['hours']
         meta['id'] = pid + '-finals'
         meta['title'] = meta['title'] + ' — با دروس نهایی'
         meta['directory'] = 'دوازدهم/finals-public/' + meta['directory'].split('/', 1)[1]

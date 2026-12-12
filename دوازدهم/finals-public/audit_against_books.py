@@ -386,7 +386,9 @@ def main():
                          f'({days[si*3]["date"]}–{days[si*3+2]["date"]}) has no finals box')
             for day in days:
                 hrs = sum(x.get('hours') or 0 for x in day['boxes'])
-                if hrs > 10:
+                # the student removed the ۱۰-hour ceiling: a day may now reach
+                # ۱۲ hours, and no more («سقف ده ساعت را بشکن» — revision 16)
+                if hrs > 12:
                     bad(f'{f.stem} {day["date"]}: {hrs} h in one day')
                 if len(day['boxes']) > 6:
                     bad(f'{f.stem} {day["date"]}: {len(day["boxes"])} boxes in one day')

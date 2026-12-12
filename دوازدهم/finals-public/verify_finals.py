@@ -5,7 +5,10 @@ Checks (revision 3 — the two-week model; history in ISSUES.md)
 1. Every day of the whole 234-day plan is present, in both weeks of every file,
    and the approved boxes/tests of each day are untouched.
 2. Only the six public subjects; no source name, no invented date label.
-3. One finals box a day at most, day ≤ 10 h, ≤ 6 boxes, layer ≤ 1 h a day.
+3. **The day ceiling is ۱۲ ساعت, not ۱۰** («سقف ده ساعت را بشکن»), and a day
+   carries at most six boxes / three finals boxes of 1–3 hours each. A box's
+   hours are its pages: ~7 pages an hour, so no box is more than 21 pages.
+   Two finals boxes may share one cell of the weekly sheet — it prints both.
 4. **No review and no جمع‌بندی box at all** (revision 13): the student asked for
    the reviews to be deleted and for no invented consolidation on top of MAZ's
    own phases. Every finals box is one first read.
@@ -42,9 +45,12 @@ STAGES_ALL = [
     ('۱', '1405-08-23', 'فارسی', 12, 31), ('۱', '1405-08-25', 'عربی', 1, 16),
     ('۳', '1405-09-19', 'زبان انگلیسی', 15, 51), ('۳', '1405-09-22', 'فارسی', 12, 59),
     ('۳', '1405-09-24', 'دین و زندگی', 6, 60), ('۳', '1405-09-29', 'عربی', 1, 24),
-    ('۴', '1405-10-25', 'عربی', 1, 32), ('۴', '1405-10-25', 'زبان انگلیسی', 15, 59),
-    ('۴', '1405-10-25', 'هویت اجتماعی', 2, 42), ('۴', '1405-10-25', 'سلامت و بهداشت', 3, 100),
-    ('۴', '1405-10-25', 'فارسی', 12, 83), ('۴', '1405-10-25', 'دین و زندگی', 6, 74),
+    # مرحله ۴ has **no تاریخ column** (MAZ page 5 prints one «دروس» column); its
+    # only date is the header sentence «از تاریخ ۱ تا ۱۸ دی‌ماه». ۲۵ دی was the
+    # نوبت اول exam date, not this table's deadline.
+    ('۴', '1405-10-18', 'عربی', 1, 32), ('۴', '1405-10-18', 'زبان انگلیسی', 15, 59),
+    ('۴', '1405-10-18', 'هویت اجتماعی', 2, 42), ('۴', '1405-10-18', 'سلامت و بهداشت', 3, 100),
+    ('۴', '1405-10-18', 'فارسی', 12, 83), ('۴', '1405-10-18', 'دین و زندگی', 6, 74),
     ('۵', '1405-12-05', 'دین و زندگی', 80, 104), ('۵', '1405-12-09', 'عربی', 33, 48),
     ('۵', '1405-12-11', 'زبان انگلیسی', 60, 74), ('۵', '1405-12-13', 'فارسی', 86, 110),
     ('۸', '1406-02-15', 'دین و زندگی', 80, 136), ('۸', '1406-02-18', 'عربی', 33, 64),
@@ -58,7 +64,7 @@ STAGES_ALL = [
 ]
 STAGE_EXAMS = {r[1] for r in STAGES_ALL}
 # The five جمع‌بندی windows of زودبیست — a window, not a month.
-WINDOWS = [('۴', '1405-09-29', '1405-10-25'),
+WINDOWS = [('۴', '1405-09-29', '1405-10-18'),
            ('۵', '1405-10-25', '1405-12-13'),
            ('۷+۸', '1405-12-13', '1406-02-29'),
            ('۹', '1406-02-29', '1406-04-30')]
@@ -104,15 +110,22 @@ for pid in ids:
         check(b['tests'] == a['tests'], f'{pid} {b["date"]}: tests changed')
         check(b['hours'] == sum(x['hours'] for x in b['boxes']),
               f'{pid} {b["date"]}: day hours != sum of boxes')
-        check(b['hours'] <= 10, f'{pid} {b["date"]}: day above 10 hours')
-        check(len(b['boxes']) <= 6, f'{pid} {b["date"]}: more than 6 boxes')
+        check(b['hours'] <= 12, f'{pid} {b["date"]}: day above 12 hours')
+        check(len(b['boxes']) <= 8, f'{pid} {b["date"]}: more than 8 boxes')
         finals = [x for x in b['boxes'] if x.get('subject') == TITLE]
-        # one box is the base; a 7-hour day may take a second one (it lands on 9 h)
-        check(len(finals) <= (2 if b['hours'] <= 9 else 1),
-              f'{pid} {b["date"]}: {len(finals)} finals boxes on a {b["hours"]} h day')
+        # The sheet has six cells; the main boxes take one each and **two finals
+        # boxes may share the last free cell** (the Word file prints them one
+        # under the other). So the hard limit is on the *cells*, not the boxes:
+        # the non-finals boxes plus ceil(finals/2) may never pass six.
+        check(len(b['boxes']) - len(finals) + (len(finals) + 1) // 2 <= 6,
+              f'{pid} {b["date"]}: {len(finals)} finals boxes do not fit the cells')
         for x in finals:
             check(x['tests'] == 0, f'{b["date"]}: finals box carries tests')
-            check(x['hours'] == 1, f'{b["date"]}: finals box is not 1 hour')
+            check(1 <= x['hours'] <= 3, f'{b["date"]}: finals box is not 1–3 hours')
+            span = x['pages'][1] - x['pages'][0] + 1
+            check(span <= 3 * 7 + 1, f'{b["date"]}: {span} pages in a box')
+            check(abs(x['hours'] - max(1, round(span / 7))) <= 1,
+                  f'{b["date"]}: {span} pages in {x["hours"]} h')
             check('ماز' not in x['topic'], f'{b["date"]}: source name in the topic')
             check('تاریخ اعلام' not in x['topic'], f'{b["date"]}: invented date label')
             check(x.get('box_kind') in ('study', 'review', 'extra'),

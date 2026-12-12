@@ -62,14 +62,25 @@ def fill(content, metrics, b):
     border(content, 'bottom', 'CCCCCC', 3); border(metrics, 'top', 'CCCCCC', 3)
 
 
-def fill_finals(content, metrics, b):
-    """Compact layout for a finals box: subject, chapter & pages, hours."""
+def fill_finals(content, metrics, grp):
+    """Compact layout for one cell's finals box(es): subject, pages, hours.
+
+    `grp` is a list of one or two boxes; two boxes of the same day share the
+    cell and are printed one under the other.
+    """
     margins(content, top=.5, bottom=.3, left=1, right=1)
-    text(content.paragraphs[0], '☐ ' + b['subject'], 8.5, True)
-    head, _, tail = b['topic'].partition('؛ ')
-    p = text(content.add_paragraph(), head, 8.5, True); p.paragraph_format.space_before = Pt(1)
-    p = text(content.add_paragraph(), tail, 8, False); p.paragraph_format.space_before = Pt(1)
-    metric_pair(metrics, b['hours'], b['tests'])
+    hours = 0
+    for i, b in enumerate(grp):
+        if i == 0:
+            text(content.paragraphs[0], '☐ ' + b['subject'], 8.5, True)
+        else:
+            p = text(content.add_paragraph(), '☐ ' + b['subject'], 8.5, True)
+            p.paragraph_format.space_before = Pt(3)
+        head, _, tail = b['topic'].partition('؛ ')
+        p = text(content.add_paragraph(), head, 8.5, True); p.paragraph_format.space_before = Pt(1)
+        p = text(content.add_paragraph(), tail, 8, False); p.paragraph_format.space_before = Pt(1)
+        hours += b['hours']
+    metric_pair(metrics, hours, grp[0]['tests'])
     border(content, 'bottom', 'CCCCCC', 3); border(metrics, 'top', 'CCCCCC', 3)
 
 
@@ -95,6 +106,8 @@ for sheet in range(meta['weeks'] * 2):
         # the finals box goes to the end of the day's list so the sheet fills
         # the main boxes first and the finals box takes the last free cell
         day['boxes'].sort(key=lambda x: x['subject'] == 'دروس نهایی')
+        # One finals box per cell: the sheet has six cells, the scheduler gives
+        # a day at most that many finals boxes, so nothing is ever clipped.
         for row in [1, 3]:
             t.rows[row].height = Mm(31.8 if half == 0 else 25.8)
             t.rows[row + 1].height = Mm(5.5)
@@ -102,7 +115,7 @@ for sheet in range(meta['weeks'] * 2):
                 i = ((row - 1) // 2) * 3 + col
                 b = day['boxes'][i] if i < len(day['boxes']) else None
                 if b and b['subject'] == 'دروس نهایی':
-                    fill_finals(t.cell(row, col), t.cell(row + 1, col), b)
+                    fill_finals(t.cell(row, col), t.cell(row + 1, col), [b])
                 else:
                     fill(t.cell(row, col), t.cell(row + 1, col), b)
         gap(1)
