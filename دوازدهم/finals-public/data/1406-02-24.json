@@ -57,9 +57,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۶: کباب غاز؛ ص۱۵۰ · درس ۱۷: خندۀ تو؛ ص۱۵۲–۱۵۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      150,
+      153
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -97,9 +111,37 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۱۳: پیشگیری از اختلالات عضلانی‑اسکلتی (کمردرد)؛ ص۱۶۹–۱۷۱ · درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      169,
+      172
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۹۲–۹۵",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      92,
+      95
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -145,9 +187,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۷: خندۀ تو؛ ص۱۵۴–۱۵۶ · درس ۱۸: عشق جاودانی؛ ص۱۵۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      154,
+      157
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -186,9 +242,37 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "هویت اجتماعی؛ درس ۱۰: ابعاد جمعیتی و اقتصادی هویت ایران؛ ص۸۴–۸۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      84,
+      87
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۳–۱۷۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      173,
+      176
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -275,9 +359,37 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۱۴: پیشگیری از حوادث خانگی؛ ص۱۷۷–۱۸۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      177,
+      180
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۹۶–۹۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      96,
+      99
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 9,
    "tests": 85
   }
  ],

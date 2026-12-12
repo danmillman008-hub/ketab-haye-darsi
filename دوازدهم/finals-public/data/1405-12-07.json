@@ -55,9 +55,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۲–۱۰۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      102,
+      103
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -95,9 +109,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۹–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      69,
+      71
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -184,9 +212,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۹۸–۱۰۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      98,
+      100
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -273,9 +315,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۴–۱۰۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      104,
+      106
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -360,9 +416,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۵–۴۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      45,
+      46
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -449,9 +519,37 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۱–۱۰۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      101,
+      102
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۸: زندگی در دنیای امروز و عمل به احکام الهی؛ ص۱۰۳–۱۰۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      103,
+      104
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -538,9 +636,37 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱۲: گذر سیاوش از آتش؛ ص۱۰۷–۱۰۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      107,
+      108
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الثّالِث: اَلْکُتُبُ طَعامُ الْفِکْر؛ ص۴۷–۴۸",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۵",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      47,
+      48
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 9,
    "tests": 85
   }
  ],

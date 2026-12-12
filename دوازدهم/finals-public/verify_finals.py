@@ -65,7 +65,7 @@ STAGES_ALL = [
 STAGE_EXAMS = {r[1] for r in STAGES_ALL}
 # The five جمع‌بندی windows of زودبیست — a window, not a month.
 WINDOWS = [('۴', '1405-09-29', '1405-10-18'),
-           ('۵', '1405-10-25', '1405-12-13'),
+           ('۵', '1405-10-18', '1405-12-13'),
            ('۷+۸', '1405-12-13', '1406-02-29'),
            ('۹', '1406-02-29', '1406-04-30')]
 
@@ -152,16 +152,34 @@ CONSOLIDATED = {((x['topic'].replace('مرور ', '').replace('جمع‌بندی
 study = [r for r in boxes if r[2]['box_kind'] == 'study']
 review = [r for r in boxes if r[2]['box_kind'] == 'review']
 extra = [r for r in boxes if r[2]['box_kind'] == 'extra']
-filled = {di for _, _, _, w, di in boxes}
+filled = {b['iso'] for _, b, _, _, _ in boxes}
 check(len(filled) <= len(set(weeks_of)), 'more filled days than plan days')
 # a day may be empty when it falls after its stage's exam (the exam day itself and
 # the days the plan keeps for the exam: e.g. ۲۵ ابان, ۲۹ آذر, ۲۸ دی, ۱۳ اسفند, ۲۹ اردیبهشت)
 # و در مرحلهٔ «دی: مطالعه بی‌مرور» روزهای خالی برآیند همان تصمیم است.
 empty = len(set(weeks_of)) - len(filled)
-# revision 13: no review box and no جمع‌بندی box means many days are simply
-# free (there are ۱۰۹ boxes for ۲۳۴ days). What must hold is the other way
-# round: no day over the ceiling, and the boxes really on both sheets.
-check(empty >= 100, f'only {empty} empty days — boxes are packed too tightly')
+# **revision 17.** Revision 13 used to demand `empty >= 100`, i.e. it rewarded
+# a plan whose boxes were bunched into a few days. The owner asked for the
+# opposite — «توزیع نرمال»: no empty week, and the light ۷-hour days used too.
+# So the check is now on the *shape* of the distribution, not on its density:
+#   * no stage window may leave a whole week (۶ روز) without a box;
+#   * no day may carry more than the ceiling.
+# «هیچ هفته‌ای خالی نماند»: a **stage window** may not contain six consecutive
+# days without a box. (Outside a window — مهر, and the gap between two stages —
+# the layer has nothing to place yet, so those weeks are legitimately free.)
+STAGE_WIN = [('۱', '1405-07-04', '1405-08-25'), ('۳', '1405-08-25', '1405-09-29'),
+             ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-13'),
+             ('۸', '1405-12-13', '1406-02-29'), ('۹', '1406-02-29', '1406-04-03')]
+for tag, lo, hi in STAGE_WIN:
+    days_in = [iso for iso in sorted(weeks_of) if lo < iso <= hi]
+    run = 0
+    for iso in days_in:
+        run = 0 if iso in filled else run + 1
+        if run >= 6:
+            check(False, f'stage {tag}: {run} consecutive days without a box '
+                         f'(ends {iso})')
+# every ۷-hour day of a stage window should carry a box unless the stage simply
+# has fewer boxes than days: measured, not demanded (printed for the record).
 
 # ---- 4) revision 13: one box = one read, nothing else --------------------
 check(not review, f'{len(review)} review boxes: the layer must carry none')
@@ -290,7 +308,7 @@ for pid, d, x, w, di in review:
 # of stage 3 read in مهر would be the old «read everything from مهر» mistake.
 # The box carries its own stage, so there is no guessing.
 STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-              '۵': '1405-10-25', '۸': '1405-12-13', '۹': '1406-02-29'}
+              '۵': '1405-10-18', '۸': '1405-12-13', '۹': '1406-02-29'}
 for pid, d, x, w, di in study:
     st = x.get('stage')
     check(st in STAGE_OPEN, f'{d["date"]}: box without a stage')

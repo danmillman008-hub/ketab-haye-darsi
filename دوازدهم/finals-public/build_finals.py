@@ -39,6 +39,10 @@ FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 TITLE = 'دروس نهایی'
 PAGES = 7                 # printed pages in one study box (≈7 pages an hour)
 MAX_BOX = 16              # a box bigger than this is not one sitting any more
+# A box may be cut narrower than the nominal ۷ صفحه when a stage's window has
+# far more free cells than its pages need: «با کس بزرگ نماند». A ۴–۵-page box
+# is still one sitting (۱ ساعت) and it lets the ۷-hour days carry a box too.
+BOX_MIN_PAGES = 3
 # The student's ceiling is now **۱۲ ساعت a day, not ۱۰** («سقف ده ساعت را بشکن»).
 # A day of the weekly sheet has six cells and the main plan already fills four or
 # five of them; one cell is left, and **one finals box goes in it**. So the room a
@@ -172,7 +176,7 @@ STAGE_EXAM = {s: e for s, e, *_ in STAGES}
 # Its window opens the night after the last اردیبهشت exam (۲۹ اردیبهشت) and runs
 # to the last day the calendar carries (۳ تیر).
 STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-              '۵': '1405-10-28', '۸': '1405-12-13', '۹': '1406-02-29'}
+              '۵': '1405-10-18', '۸': '1405-12-13', '۹': '1406-02-29'}
 ROLLUP_STAGE = '۹'
 ROLLUP_DEADLINE = '1406-04-03'
 WIN_OPEN = STAGE_OPEN
@@ -304,71 +308,115 @@ def build(grown=None, retry=0):
         free_h = {d['iso']: d['capacity'] for d in win}     # free hours
         free_c = {d['iso']: d['cells'] for d in win}        # free sheet cells
         total_pages = sum(r[1] - r[0] + 1 for rs in rows[stage].values() for r in rs)
+        ndays = len(win)
         slots = sum(free_c.values())
 
-        # ---- a/b) cut every row into boxes, then place them --------------
-        # A box is PAGES pages ≈ one hour of reading. A stage whose window has
-        # fewer free cells than that needs gets wider boxes — and every box
-        # prints the hours it really takes, so nothing is hidden: «۲۱ صفحه در
-        # یک باکس» is three hours and says three hours.
-        def attempt(size):
-            boxes = []
+        # ---- a) how many boxes the window can really carry ---------------
+        # **revision 17.** Revisions 11–16 cut every row into as many boxes as
+        # its pages needed (one box ≈ ۷ صفحه) and then *hoped* the window had
+        # room. When it did not, the surplus boxes were dropped **silently**:
+        # that is why ۱۹–۲۸ دی had no box at all and why the ۷-hour days were
+        # left empty while ۱۰-hour days were pushed to ۱۲. The number of boxes
+        # a stage gets is therefore now fixed by the window, not by the pages:
+        #
+        #   boxes(book) = the free **cells** of that book's own line, spread
+        #                 over the whole line
+        #
+        # and the pages are cut into exactly that many pieces, so a bigger row
+        # gets bigger boxes (never more boxes than the sheet can hold) and a
+        # short row keeps its small ones. No page is ever dropped.
+        def line_of(dl):
+            """The days a book may use: the window's first day to the day
+            before its own MAZ day."""
+            return [j for j, d in enumerate(win) if d['iso'] < dl]
+
+        def boxes_for(size):
+            """Cut every row into boxes of `size` pages (never fewer than 1)."""
+            out = []
             for book, rs in rows[stage].items():
-                for (a, b, dl) in rs:
-                    n = max(1, ceil((b - a + 1) / size))
-                    for (ra, rb) in split_range(a, b, n):
-                        pg = rb - ra + 1
-                        boxes.append(dict(book=book, a=ra, b=rb, dl=dl,
-                                          hrs=max(1, min(HOURS_PER_CELL,
-                                                         round(pg / PAGES)))))
-            # tightest deadline first, then reading order of each book
-            boxes.sort(key=lambda x: (x['dl'], PUBLIC.index(x['book']), x['a']))
-            free_h = dict(start_h)
-            free_c = dict(start_c)
-            last = defaultdict(lambda: -1)
-            out = defaultdict(list)
-            for box in boxes:
-                book = box['book']
-                def usable(j, need_cell=True):
-                    iso = win[j]['iso']
-                    return (free_h[iso] >= box['hrs']
-                            and (not need_cell or free_c[iso] > 0))
-                cand = [j for j, d in enumerate(win)
-                        if d['iso'] < box['dl'] and j > last[book]]
-                # 1) a day with a free cell and enough free hours
-                pick = [j for j in cand if usable(j)]
-                # 2) a day with a free cell, even if the box must shrink
-                if not pick:
-                    pick = [j for j in cand if free_c[win[j]['iso']] > 0]
-                # 3) no free cell left on this book's line: the sheet prints two
-                #    finals boxes inside one cell, so a day may take a second box
-                if not pick:
-                    pick = [j for j in cand if usable(j, need_cell=False)]
-                if not pick:
-                    return None
-                j = pick[0]
-                iso = win[j]['iso']
-                box['hrs'] = max(1, min(box['hrs'], free_h[iso]))
-                free_h[iso] -= box['hrs']
-                free_c[iso] -= 1
-                last[book] = j
-                out[iso].append((book, box['a'], box['b'], stage, box['hrs']))
+                total = sum(b - a + 1 for (a, b, _) in rs)
+                line = line_of(rs[0][2])
+                # a book may not take more boxes than its line has cells: two
+                # cells a day at most, and the other books need cells too
+                n = max(1, min(len(line) * PER_CELL, ceil(total / size)))
+                for (ra, rb) in split_range(rs[0][0], rs[-1][1], n):
+                    pg = rb - ra + 1
+                    out.append(dict(book=book, a=ra, b=rb, dl=rs[0][2],
+                                    hrs=max(1, min(HOURS_PER_CELL,
+                                                   round(pg / PAGES)))))
+            out.sort(key=lambda x: (x['dl'], PUBLIC.index(x['book']), x['a']))
             return out
 
-        start_h = {d['iso']: d['capacity'] for d in win}
+        def fits(size):
+            """Spread **all** the stage's boxes evenly over its window.
+
+            Revision 17 places per book, not per book-slot guess: every box of
+            the stage is given a rank `k` in reading order (books merged by
+            their own progress through their row) and the day
+
+                `round(k·(days−1)/(N−1))`
+
+            of the window. So the stage's boxes walk the window from its first
+            day to its last, one by one, and **no week can be skipped** — the
+            bug «هفتهٔ آخر دی خالی است» came from placing each book on its own
+            slots, which all collided on the same few days.
+
+            Then:
+
+            * a box never lands after its own book's MAZ day;
+            * among the free days near its target the **lightest** wins
+              (۷ ساعت → ۸ → ۹ → ۱۰), so the ۷-hour days stop being empty;
+            * a book's boxes are handed out in reading order.
+            """
+            boxes = boxes_for(size)
+            if not boxes or len(boxes) > sum(start_c.values()):
+                # more boxes than free cells: no placement can hold them all,
+                # so the caller widens the boxes instead of dropping any
+                return None
+            free_c = dict(start_c)
+            out = defaultdict(list)
+            per = defaultdict(list)
+            for b in boxes:
+                per[b['book']].append(b)
+            merged = []                    # (progress through the book, box)
+            for book, lst in per.items():
+                n = len(lst)
+                for i, box in enumerate(lst):
+                    merged.append(((i + 0.5) / n, PUBLIC.index(book), i, box))
+            merged.sort()
+            N = len(merged)
+            for k, (_, _, _, box) in enumerate(merged):
+                target = round(k * (ndays - 1) / max(1, N - 1))
+                line = [j for j, d in enumerate(win) if d['iso'] < box['dl']]
+                if not line:
+                    return None
+                free = [j for j in line if free_c[win[j]['iso']] > 0]
+                if not free:
+                    return None
+                near = [j for j in free if abs(j - target) <= max(2, ndays // 8)]
+                pool = near or free
+                # distance to the even target, with a light day worth a detour:
+                # a box belongs on a ۷-hour day before a ۹-hour one
+                j = min(pool, key=lambda j: (abs(j - target)
+                                             + 1.0 * (win[j]['base_hours'] - 7),
+                                             abs(j - target),
+                                             -free_c[win[j]['iso']]))
+                iso = win[j]['iso']
+                free_c[iso] -= 1
+                out[iso].append((box['book'], box['a'], box['b'], stage, box['hrs']))
+            return out
+
         start_c = {d['iso']: d['cells'] for d in win}
         placed = None
-        # A box is one hour of reading (≈PAGES pages). Only when the stage's
-        # window genuinely cannot carry one-hour boxes does the size widen —
-        # never past HOURS_PER_CELL hours, so a box stays a sitting.
-        # start from the honest one-hour box and widen only as far as needed
-        for size in range(PAGES, HOURS_PER_CELL * PAGES + 1):
-            placed = attempt(size)
+        # a box is one sitting: start at ۷ صفحه = ۱ ساعت and widen only as far
+        # as the stage's own free cells force (never past ۳ ساعت)
+        for size in range(BOX_MIN_PAGES, HOURS_PER_CELL * PAGES + 1):
+            placed = fits(size)
             if placed is not None:
                 break
         if placed is None:
             raise AssertionError(f'stage {stage}: cannot place its rows '
-                                 f'({total_pages} pages, {sum(start_c.values())} cells)')
+                                 f'({total_pages} pages, {sum(start_c.values())} cells, {ndays} days)')
         for iso in placed:
             booked[iso].extend(placed[iso])
 

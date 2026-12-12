@@ -55,9 +55,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۴–۲۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      24,
+      26
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 70
   },
   {
@@ -95,9 +109,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۰–۱۲",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      10,
+      12
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -184,9 +212,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۱۸–۲۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      18,
+      20
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -273,9 +315,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۲۴ · درس ۳: آزادی؛ ص۲۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      24,
+      26
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 110
   },
   {
@@ -360,9 +416,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۷–۲۹",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      27,
+      29
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -449,9 +519,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۳–۱۴",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      13,
+      14
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -538,9 +622,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۱–۲۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      21,
+      23
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],

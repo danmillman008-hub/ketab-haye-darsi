@@ -98,34 +98,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۲",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۸",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
       6,
-      12
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۲۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      21
+      8
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -171,23 +157,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۱۳–۱۵ · درس ۲: یگانۀ بی‌همتا؛ ص۱۶–۱۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      13,
-      19
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -229,34 +201,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۰–۲۶",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۴",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      20,
-      26
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۲–۲۷",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      22,
-      27
+      12,
+      14
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -302,23 +260,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۲۸–۳۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      28,
-      33
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -360,34 +304,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۸",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۷",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      12,
-      18
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۶",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      1,
-      6
+      15,
+      17
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -435,14 +365,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۲: مست و هُشیار؛ ص۱۹–۲۴",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۳",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      19,
-      24
+      1,
+      3
      ],
      "review": false,
      "box_kind": "study"
@@ -489,34 +419,20 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۶–۳۱",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۹–۱۱",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
      "hours": 1,
      "tests": 0,
      "pages": [
-      26,
-      31
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۷–۱۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      7,
+      9,
       11
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -562,23 +478,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۲–۱۶",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      12,
-      16
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 10,
+   "hours": 9,
    "tests": 100
   },
   {
@@ -617,9 +519,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۵–۱۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      15,
+      17
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -706,9 +622,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۸–۲۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      18,
+      20
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 85
   }
  ],
