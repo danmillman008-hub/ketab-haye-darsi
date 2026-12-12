@@ -68,25 +68,32 @@ STAGES_ALL = [
 # book (دی's last page + 1 → the book's last), ۸ is the whole book again. Their
 # deadline is the end of the block, not MAZ's م۵/م۸ day — see ISSUES.md §۵·۷.
 BLOCK_ROWS = {
+    '۴': ('1405-10-30', {'دین و زندگی': (6, 74), 'فارسی': (12, 83),
+                         'عربی': (1, 32), 'زبان انگلیسی': (15, 59),
+                         'هویت اجتماعی': (2, 42), 'سلامت و بهداشت': (3, 100)}),
     '۵': ('1405-12-29', {'دین و زندگی': (75, 136), 'فارسی': (84, 165),
                          'عربی': (33, 64), 'زبان انگلیسی': (60, 99),
                          'هویت اجتماعی': (43, 90), 'سلامت و بهداشت': (101, 184)}),
     '۸': ('1406-02-29', {'دین و زندگی': (6, 136), 'فارسی': (12, 165),
                          'عربی': (1, 64), 'زبان انگلیسی': (15, 99),
                          'هویت اجتماعی': (2, 90), 'سلامت و بهداشت': (3, 184)}),
+    '۹': ('1406-04-03', {'دین و زندگی': (6, 136), 'فارسی': (12, 165),
+                         'عربی': (1, 64), 'زبان انگلیسی': (15, 99),
+                         'هویت اجتماعی': (2, 90), 'سلامت و بهداشت': (3, 184)}),
 }
 # keep stages ۱، ۳، ۴ as MAZ prints them; drop the literals for ۵، ۸ (re-cut)
 # and for ۹ (خرداد carries no study box)
-STAGES_ALL = [r for r in STAGES_ALL if r[0] in ('۱', '۳', '۴')]
+STAGES_ALL = [r for r in STAGES_ALL if r[0] in ('۱', '۳')]
 for _st, (_dl, _rows) in BLOCK_ROWS.items():
     for _bk, (_a, _b) in _rows.items():
         STAGES_ALL.append((_st, _dl, _bk, _a, _b))
 STAGE_EXAMS = {r[1] for r in STAGES_ALL}
 # The three blocks of the year (revision 20): «نصف اول تا دی، نصف دوم تا اسفند،
 # کل تا خرداد». خرداد is deliberately absent — no study box there.
-WINDOWS = [('۴', '1405-09-29', '1405-10-18'),
-           ('۵', '1405-10-18', '1405-12-29'),
-           ('۷+۸', '1405-12-29', '1406-02-29')]
+WINDOWS = [('۴', '1405-09-29', '1405-10-30'),
+           ('۵', '1405-10-30', '1405-12-29'),
+           ('۸', '1405-12-29', '1406-02-29'),
+           ('۹', '1406-02-29', '1406-04-03')]
 
 problems = []
 
@@ -194,8 +201,8 @@ empty = len(set(weeks_of)) - len(filled)
 # be longer than the even spread allows (`⌈days/boxes⌉ + 1`), and the window's
 # ۷-hour days must be used before the ۹-hour ones (checked below).
 STAGE_WIN = [('۱', '1405-07-04', '1405-08-25'), ('۳', '1405-08-25', '1405-09-29'),
-             ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-29'),
-             ('۸', '1405-12-29', '1406-02-29')]
+             ('۴', '1405-09-29', '1405-10-30'), ('۵', '1405-10-30', '1405-12-29'),
+             ('۸', '1405-12-29', '1406-02-29'), ('۹', '1406-02-29', '1406-04-03')]
 
 # **two different questions, two different limits.**
 #
@@ -485,7 +492,7 @@ for pid, d, x, w, di in review:
 # of stage 3 read in مهر would be the old «read everything from مهر» mistake.
 # The box carries its own stage, so there is no guessing.
 STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-              '۵': '1405-10-18', '۸': '1405-12-29'}
+              '۵': '1405-10-30', '۸': '1405-12-29', '۹': '1406-02-29'}
 for pid, d, x, w, di in study:
     st = x.get('stage')
     check(st in STAGE_OPEN, f'{d["date"]}: box without a stage')

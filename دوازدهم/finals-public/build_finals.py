@@ -291,46 +291,39 @@ def build(grown=None, retry=0):
     rows = defaultdict(lambda: defaultdict(list))     # stage -> book -> [(a,b,deadline)]
     for st, dl, book, a, b in STAGES:
         rows[st][book].append((a, b, dl))
-    # ---- 1b) مرحله ۹ — خرداد: the whole book again, before its final exam ---
-    # MAZ gives this stage no page budget («آزمون‌های جامع شبیه‌ساز نهایی؛ یک روز
-    # قبل از امتحان نهایی هر درس — خرداد»), so the only honest reading of it is
-    # the six books again from page one to the last lesson page.
-    for book in PUBLIC:
-        lo, hi = BUDGET_SPAN[book]
-        rows[ROLLUP_STAGE][book].append((lo, hi, ROLLUP_DEADLINE))
+    # **revision 21 — the student's structure, which now outranks MAZ.**
+    #
+    #   ۱  ۴ مهر   → ۳۰ آذر   MAZ stages ۱ and ۳ exactly as printed
+    #   ۴  ۱ دی    → ۳۰ دی    the FIRST HALF of every book — all six together
+    #   ۵  ۱ بهمن  → ۲۹ اسفند the SECOND HALF of every book — all six together
+    #   ۸  ۱ فروردین → ۳۱ اردیبهشت  the WHOLE book again
+    #   ۹  ۱ خرداد  → ۳۱ خرداد  the WHOLE book again — خرداد is a second دی
+    #
+    # This is the student's instruction in so many words, and it overrides
+    # MAZ's own window dates («باید خواسته منو در اولویت قرار بدی»). What is
+    # kept from MAZ is the *content*: which lessons are in the first half, which
+    # in the second, and the page order inside each book.
+    BLOCK_OPEN = {'۴': '1405-09-29', '۵': '1405-10-30',
+                  '۸': '1405-12-29', '۹': '1406-02-29'}
+    BLOCK_CLOSE = {'۴': '1405-10-30', '۵': '1405-12-29',
+                   '۸': '1406-02-29', '۹': '1406-04-03'}
 
-    # **revision 20 — the plan the student asked for: half, half, whole.**
-    #
-    # «نصف اول تا دی، نصف دوم تا اسفند، کل تا خرداد». The four blocks replace
-    # the six MAZ windows as *scheduling* windows; the rows themselves are still
-    # MAZ's, page for page:
-    #
-    #   ۱  ۴ مهر → ۱۸ دی      MAZ stages ۱، ۳ and ۴, untouched (357 pages)
-    #   ۵  ۱۹ دی → ۲۹ اسفند    the SECOND HALF of every book (348 pages)
-    #   ۸  ۱ فروردین → ۳۱ خرداد the whole book again, from its first page
-    #
-    # Two consequences, both intended and both measured:
-    #
-    #  • The blocks run **long** (a block may start weeks before MAZ's own
-    #    window). Nothing ever lands *after* its MAZ day — the per-row deadline
-    #    check below still uses `dl` — so the plan is early, never late.
-    #  • خرداد carries no finals box: those are the نهایی exams, and the student
-    #    said «اون تایم رو نمیشه پلن ریخت». The full re-read finishes on ۳۱
-    #    اردیبهشت, the day before the exams start.
-    # only blocks ۵ and ۸ are re-cut; ۱، ۳ and ۴ keep MAZ's own windows
-    BLOCK_OPEN = {'۵': '1405-10-18', '۸': '1405-12-29'}
-    BLOCK_CLOSE = {'۵': '1405-12-29', '۸': '1406-02-29'}
-    # The second half of each book starts where stage ۴ stopped.
-    HALF = {}
-    for st, dl, book, a, b in STAGES:
-        if st == '۴':
-            HALF[book] = b + 1
+    # ---- the three passes -------------------------------------------------
+    # HALF = where each book's first half ends. Taken from MAZ's دی table, which
+    # is the only place the publisher draws that line (دین ص۷۴، فارسی ۸۳،
+    # عربی ۳۲، زبان ۵۹، هویت ۴۲، سلامت ۱۰۰).
+    HALF = {book: b for st, dl, book, a, b in STAGES if st == '۴'}
     for book in PUBLIC:
         lo, hi = BUDGET_SPAN[book]
-        rows['۵'][book] = [(HALF[book], hi, '1405-12-29')]
-        # block ۸ is **the whole book again**, from its first budgeted page —
-        # not MAZ's stage-۸ ranges (which only cover the second half).
+        mid = HALF[book]
+        # دی — the first half (MAZ's دی table, page for page)
+        rows['۴'][book] = [(lo, mid, '1405-10-30')]
+        # اسفند — the second half
+        rows['۵'][book] = [(mid + 1, hi, '1405-12-29')]
+        # فروردین–اردیبهشت — the whole book, from its first lesson page
         rows['۸'][book] = [(lo, hi, '1406-02-29')]
+        # خرداد — the whole book again, exactly like دی but complete
+        rows['۹'][book] = [(lo, hi, '1406-04-03')]
 
     booked = defaultdict(list)        # iso -> [(book, a, b, stage, hours)]
     for stage in STAGE_ORDER:
@@ -341,12 +334,8 @@ def build(grown=None, retry=0):
         open_ = BLOCK_OPEN.get(stage, STAGE_OPEN[stage])
         close = max(close, BLOCK_CLOSE.get(stage, close))
         win = [d for t, i, d in days_all if open_ < d['iso'] <= close]
-        if stage == '۹':
-            win = []                  # خرداد: exams, not study
-        if not win and stage != '۹':
+        if not win:
             raise AssertionError(f'stage {stage}: empty window')
-        if stage == '۹':
-            continue                  # خرداد: no study box (the exams are)
         free_h = {d['iso']: d['capacity'] for d in win}     # free hours
         free_c = {d['iso']: d['cells'] for d in win}        # free sheet cells
         total_pages = sum(r[1] - r[0] + 1 for rs in rows[stage].values() for r in rs)

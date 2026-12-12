@@ -40,28 +40,29 @@ TITLE = 'دروس نهایی'
 FA = str.maketrans('۰۱۲۳۴۵۶۷۸۹', '0123456789')
 PAGES_PER_HOUR = 15
 STAGE_ORDER = ['۱', '۳', '۴', '۵', '۸', '۹']
-# **revision 20 — the plan is three blocks, not six MAZ windows.**
+# **revision 21 — the student's five blocks, which outrank MAZ's dates.**
 #
-# مراحل ۱، ۳ و ۴ are MAZ's own windows and keep them exactly. The second half of
-# the year is re-cut the way the student asked («نصف اول تا دی، نصف دوم تا
-# اسفند، کل تا خرداد»):
+#   ۱  ۴ مهر → ۳۰ آذر          MAZ stages ۱ and ۳ exactly as printed
+#   ۴  ۱ دی → ۳۰ دی            the FIRST HALF of every book — all six together
+#   ۵  ۱ بهمن → ۲۹ اسفند       the SECOND HALF of every book — all six together
+#   ۸  ۱ فروردین → ۳۱ اردیبهشت  the WHOLE book again
+#   ۹  ۱ خرداد → ۳۱ خرداد       the WHOLE book again — خرداد is a second دی
 #
-#   ۵  ۱۹ دی → ۲۹ اسفند        the second half of every book (348 pages)
-#   ۸  ۱ فروردین → ۳۱ اردیبهشت  the whole book again, from page one
-#   ۹  —                        خرداد is the نهایی exams; no study box
-#
-# The windows below are therefore deliberately wider than MAZ's for ۵ and ۸: a
-# block starts long before MAZ's own stage and finishes before it ends. Nothing
-# lands *after* a MAZ day — `check_dates` still enforces that row by row — so the
-# plan is early, never late.
-WINDOW_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-               '۵': '1405-10-18', '۸': '1405-12-29'}
-WINDOW_CLOSE = {'۱': '1405-08-25', '۳': '1405-09-29', '۴': '1405-10-18',
-                '۵': '1405-12-29', '۸': '1406-02-29'}
-# The day each re-cut block must be finished by (not a MAZ row date — see
-# `check_dates`): half the books by the end of اسفند, all of them by the end of
-# اردیبهشت, which is the day before the نهایی exams open.
-BLOCK_DEADLINE = {'۵': '1405-12-29', '۸': '1406-02-29'}
+# The windows are the student's («اینو حالا چه مطابق باشه با برنامه ماز چه نباشه
+# باید اینجور بنویسی»). What is kept from MAZ is the **content**: where each
+# book's first half ends, and the order of pages inside it. Only stages ۱ and ۳
+# are still measured against MAZ's own printed days.
+WINDOW_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25',
+               '۴': '1405-09-29', '۵': '1405-10-30',
+               '۸': '1405-12-29', '۹': '1406-02-29'}
+WINDOW_CLOSE = {'۱': '1405-08-25', '۳': '1405-09-29',
+                '۴': '1405-10-30', '۵': '1405-12-29',
+                '۸': '1406-02-29', '۹': '1406-04-03'}
+# The day each block must be finished by — not a MAZ row date:
+#   دی = half the books · اسفند = the other half · اردیبهشت = all of them ·
+#   خرداد = all of them again, before the نهایی exams.
+BLOCK_DEADLINE = {'۴': '1405-10-30', '۵': '1405-12-29',
+                  '۸': '1406-02-29', '۹': '1406-04-03'}
 # MAZ prints **no page range** for مرحله ۹ (page 8: only «جامع شبیه‌ساز نهایی»,
 # «خردادماه»). With every page already read by the end of اردیبهشت, the only
 # honest reading of the roll-up is «each book again, from the first page the
@@ -188,14 +189,24 @@ HALF_START = {'دین و زندگی': 75, 'فارسی': 84, 'عربی': 33,
               'زبان انگلیسی': 60, 'هویت اجتماعی': 43, 'سلامت و بهداشت': 101}
 
 
+# Where each book's FIRST half ends. This is MAZ's دی table (page ۵), which is
+# the only place the publisher draws that line; it is repeated here rather than
+# imported from `build_finals.py` on purpose — a checker that reads the build's
+# own constants cannot catch a mistake in them.
+HALF_END = {'دین و زندگی': 74, 'فارسی': 83, 'عربی': 32,
+            'زبان انگلیسی': 59, 'هویت اجتماعی': 42, 'سلامت و بهداشت': 100}
+
+
 def block_span(stage, subject, budget):
     """The printed page span block `stage` is contracted to cover."""
+    half_end = HALF_END[subject]
+    lo_all, hi_all = ROLLUP_SPAN[subject]
+    if stage == '۴':
+        return lo_all, half_end          # first half, exactly MAZ's دی row
     if stage == '۵':
-        return HALF_START[subject], ROLLUP_SPAN[subject][1]
-    if stage == '۸':
-        return ROLLUP_SPAN[subject][0], ROLLUP_SPAN[subject][1]
-    if stage == '۹':
-        return None, None                 # خرداد carries no study box
+        return half_end + 1, hi_all      # second half
+    if stage in ('۸', '۹'):
+        return lo_all, hi_all            # the whole book again
     rows = budget.get((stage, subject)) or []
     if not rows:
         return None, None
@@ -258,33 +269,87 @@ def check_pages(boxes, budget):
                     bad(f'stage {stage} {subject}: ص{lost[0]}–{lost[-1]} falls '
                         f'between the boxes of {prev["date"]} and {cur["date"]}')
 
-    # ---- خرداد: the نهایی exams ---- the student's instruction is that no
-    # study box is written there («اون تایم رو نمیشه پلن ریخت»), so a stage ۹ box
-    # would itself be the error.
+    # ---- خرداد: a second دی, on the WHOLE book ----
+    # «خرداد دقیق شبیه دی ماه باشه با این تفاوت که کل کتابا مرور میشه» — the
+    # student's instruction, which replaced the earlier «خرداد خالی بماند».
     for subject in BI.BOOK_INDEX:
         lst = by_block.get(('۹', subject), [])
-        if lst:
-            bad(f'stage ۹ {subject}: {len(lst)} study box(es) in خرداد — that '
-                f'month is the نهایی exams, not study')
-        continue
+        if not lst:
+            bad(f'stage ۹ {subject}: no خرداد pass at all')
+            continue
+        want_lo, want_hi = ROLLUP_SPAN[subject]
         lo = min(b['printed'][0] for b in lst)
         hi = max(b['printed'][1] for b in lst)
-        want_lo, want_hi = ROLLUP_SPAN[subject]
         if (lo, hi) != (want_lo, want_hi):
-            bad(f'stage ۹ {subject}: covers ص{lo}–{hi}, the programmed span is '
-                f'ص{want_lo}–{want_hi}')
+            bad(f'stage ۹ {subject}: covers ص{lo}–{hi}; خرداد must be the whole '
+                f'book ص{want_lo}–{want_hi}')
         got = Counter()
         for b in lst:
             for p in range(b['printed'][0], b['printed'][1] + 1):
                 got[p] += 1
         dup = sorted(p for p, n in got.items() if n > 1)
         if dup:
-            bad(f'stage ۹ {subject}: pages read twice {dup[:10]}')
+            bad(f'stage ۹ {subject}: pages read twice in خرداد {dup[:10]}')
         miss = [p for p in range(want_lo, want_hi + 1)
                 if BI.page_kind(subject, p) == 'lesson' and p not in got]
         if miss:
-            bad(f'stage ۹ {subject}: {len(miss)} lesson pages never studied '
-                f'{miss[:10]}')
+            bad(f'stage ۹ {subject}: {len(miss)} lesson pages never revisited '
+                f'in خرداد {miss[:10]}')
+
+
+def check_passes(boxes):
+    """Each page must be read exactly the number of times the plan promises.
+
+    **The failure this catches** (asked by name: «مثل زبان سه تا درس ننوشته
+    باشی»): block ۴ and block ۵ together must cover each book *once*, end to
+    end; block ۸ once more; block ۹ once more. So every page is read **۳ times**
+    — never ۲, never ۴. A page read twice is a book read in fewer sittings than
+    the plan claims; a page read four times is a duplicate the student pays for.
+
+    Stages ۱ and ۳ are extra (they are the first read, before دی), so a page
+    that appears there is read once more; that is why only the four passes are
+    compared with each other.
+    """
+    seen = defaultdict(lambda: defaultdict(int))     # book -> page -> passes
+    for b in boxes:
+        for p in range(b['printed'][0], b['printed'][1] + 1):
+            seen[b['subject']][(b['stage'], p)] += 1
+    for subject, pmap in seen.items():
+        passes = defaultdict(set)
+        for (stage, page), n in pmap.items():
+            # a chapter divider is not a lesson: it may fall inside one pass's
+            # printed span and outside another's, and that is not a duplicate
+            if BI.page_kind(subject, page) != 'lesson':
+                continue
+            passes[page].add(stage)
+        # A page is read **۳** times if it was never in مهر/آذر, and **۵**
+        # times if it was there too: the first read (۱ or ۳), دی or اسفند,
+        # اردیبهشت, خرداد — and the lessons that both ۱ and ۳ cover add one
+        # more, which is MAZ's own overlap and not a duplicate.
+        odd = {}
+        for p, v in passes.items():
+            extra = len(v & {'۱', '۳'})
+            want = 3 + extra
+            if len(v) != want:
+                odd[p] = (len(v), want)
+        if odd:
+            p0 = sorted(odd)[0]
+            got, want = odd[p0]
+            bad(f'{subject}: ص{p0} is read {got} time(s), the plan promises '
+                f'{want} — passes {sorted(passes[p0])}')
+        # the two halves must not overlap and must not leave a hole
+        first = {p for p, v in passes.items() if v & {'۴', '۵'}}
+        if first:
+            lo, hi = min(first), max(first)
+            hole = [p for p in range(lo, hi + 1)
+                    if p not in first and BI.page_kind(subject, p) == 'lesson']
+            if hole:
+                bad(f'{subject}: the two halves leave ص{hole[0]}–{hole[-1]} unread')
+        dup = [p for p, v in passes.items()
+               if len(v & {'۴', '۵'}) > 1]
+        if dup:
+            bad(f'{subject}: ص{dup[0]} is read in BOTH halves — دی and اسفند '
+                f'overlap')
 
 
 def check_order(boxes):
@@ -459,6 +524,7 @@ def main():
     check_pages(boxes, budget)
     check_order(boxes)
     check_dates(boxes, budget)
+    check_passes(boxes)
     check_hours(boxes)
     check_light_days(boxes, days)
     check_titles(boxes)
