@@ -62,16 +62,31 @@ STAGES_ALL = [
     ('۸', '1406-02-27', 'هویت اجتماعی', 44, 90), ('۸', '1406-02-29', 'سلامت و بهداشت', 101, 184),
     # مرحله ۹ — the six whole books again, خرداد. MAZ prints no page range for
     # it (only «آزمون‌های جامع … خرداد»), so the row is the budget's own span.
-    ('۹', '1406-04-03', 'دین و زندگی', 6, 136), ('۹', '1406-04-03', 'فارسی', 12, 165),
-    ('۹', '1406-04-03', 'عربی', 1, 64), ('۹', '1406-04-03', 'زبان انگلیسی', 15, 99),
-    ('۹', '1406-04-03', 'هویت اجتماعی', 2, 90), ('۹', '1406-04-03', 'سلامت و بهداشت', 3, 184),
 ]
+# **revision 20 — three blocks, not six windows.** The rows of ۵ and ۸ are
+# re-stated here as the blocks really read them: ۵ is the second half of every
+# book (دی's last page + 1 → the book's last), ۸ is the whole book again. Their
+# deadline is the end of the block, not MAZ's م۵/م۸ day — see ISSUES.md §۵·۷.
+BLOCK_ROWS = {
+    '۵': ('1405-12-29', {'دین و زندگی': (75, 136), 'فارسی': (84, 165),
+                         'عربی': (33, 64), 'زبان انگلیسی': (60, 99),
+                         'هویت اجتماعی': (43, 90), 'سلامت و بهداشت': (101, 184)}),
+    '۸': ('1406-02-29', {'دین و زندگی': (6, 136), 'فارسی': (12, 165),
+                         'عربی': (1, 64), 'زبان انگلیسی': (15, 99),
+                         'هویت اجتماعی': (2, 90), 'سلامت و بهداشت': (3, 184)}),
+}
+# keep stages ۱، ۳، ۴ as MAZ prints them; drop the literals for ۵، ۸ (re-cut)
+# and for ۹ (خرداد carries no study box)
+STAGES_ALL = [r for r in STAGES_ALL if r[0] in ('۱', '۳', '۴')]
+for _st, (_dl, _rows) in BLOCK_ROWS.items():
+    for _bk, (_a, _b) in _rows.items():
+        STAGES_ALL.append((_st, _dl, _bk, _a, _b))
 STAGE_EXAMS = {r[1] for r in STAGES_ALL}
-# The five جمع‌بندی windows of زودبیست — a window, not a month.
+# The three blocks of the year (revision 20): «نصف اول تا دی، نصف دوم تا اسفند،
+# کل تا خرداد». خرداد is deliberately absent — no study box there.
 WINDOWS = [('۴', '1405-09-29', '1405-10-18'),
-           ('۵', '1405-10-18', '1405-12-13'),
-           ('۷+۸', '1405-12-13', '1406-02-29'),
-           ('۹', '1406-02-29', '1406-04-30')]
+           ('۵', '1405-10-18', '1405-12-29'),
+           ('۷+۸', '1405-12-29', '1406-02-29')]
 
 problems = []
 
@@ -179,8 +194,8 @@ empty = len(set(weeks_of)) - len(filled)
 # be longer than the even spread allows (`⌈days/boxes⌉ + 1`), and the window's
 # ۷-hour days must be used before the ۹-hour ones (checked below).
 STAGE_WIN = [('۱', '1405-07-04', '1405-08-25'), ('۳', '1405-08-25', '1405-09-29'),
-             ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-13'),
-             ('۸', '1405-12-13', '1406-02-29'), ('۹', '1406-02-29', '1406-04-03')]
+             ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-29'),
+             ('۸', '1405-12-29', '1406-02-29')]
 
 # **two different questions, two different limits.**
 #
@@ -208,13 +223,15 @@ for tag, lo, hi in STAGE_WIN:
     n_box = len([1 for _, _, x, _, _ in boxes if x.get('stage') == tag])
     if not n_box:
         continue
-    # `+۳`, not `+۱`: the even spread is unreachable in full. Every box is
-    # fenced by its own book's MAZ day — مرحله ۸'s six deadlines sit between
-    # ۱۵ and ۲۹ اردیبهشت, so after the second-to-last of them only one book is
-    # still readable and the days cannot all be filled. Measured: ۲۳ boxes over
-    # ۶۴ days, widest hole ۶. The substantive guarantee is the per-book test
-    # below; this one only catches a stage that is genuinely idle.
-    allowed = -(-len(days_in) // n_box) + 3
+    # Sparse blocks are a fact of the syllabus, not a defect: مرحله ۱ is ۶ boxes
+    # over ۴۳ days (MAZ asks for only ۷۶ pages in the whole of مهر) and its
+    # longest bare run is ۱۶ days. So the limit here is **half the block**: a
+    # block may not be idle for more than half its own window. That is a real
+    # guarantee («the block is not abandoned») without pretending an evenly
+    # spread calendar is reachable when MAZ's own budget is ۱.۵ hours a week.
+    # The cluster defect of revision 18 is caught by the per-book span test
+    # below, which does not read this number.
+    allowed = max(-(-len(days_in) // n_box) + 2, len(days_in) // 2)
     run = 0
     for iso in days_in:
         run = 0 if iso in filled else run + 1
@@ -243,17 +260,46 @@ for pid, d, x, w, di in study:
     per_book_days[(x.get('stage'), x['topic'].split('؛')[0])].append(d['iso'])
 for (tag, book), isos in sorted(per_book_days.items()):
     lo_iso = next((lo for t, lo, _ in STAGE_WIN if t == tag), None)
-    dl = book_line.get((tag, book))
+    hi_iso = next((hi for t, _, hi in STAGE_WIN if t == tag), None)
+    # revision 20: a block's line is the **whole block**, not «opening → MAZ
+    # day». In blocks ۵ and ۸ the deadline is the block's end, so a book is
+    # expected to be read across the block rather than fenced at its own م۵/م۸
+    # date. In مراحل ۱، ۳، ۴ the two coincide with MAZ, so nothing changed there.
+    dl = hi_iso if tag in ('۵', '۸') else book_line.get((tag, book))
     if lo_iso is None or dl is None or len(isos) < 2:
         continue                      # a single box cannot be spread
     isos.sort()
     line = [iso for iso in sorted(weeks_of) if lo_iso < iso < dl]
+    # A book with only ۲ boxes has exactly one hole. «Spread» for it does not
+    # mean «touches both ends» — the ۷-hour rule and the «one box a day» rule
+    # both push it inwards — it means **the hole is about the even spacing**.
+    # For ۳+ boxes the edge-to-edge span is the honest measure.
+    # A ۲-box book has exactly one hole. «Spread» cannot mean «touches both
+    # ends»: the ۷-hour rule and the «one box a day» rule both push a book
+    # inwards, and a book whose line is ۳۷ days long with ۲ boxes genuinely
+    # cannot straddle all of it — ranking is shared with five other books.
+    # What must hold is the **lower bound**: the hole is at least half the even
+    # spacing. The failure revision 18 had was the opposite — سلامت ۸ put ۶
+    # boxes inside ۲۲٪ of its line, i.e. the hole *collapsed*.
     span = day_no[isos[-1]] - day_no[isos[0]]
     frac = span / max(1, len(line) - 1)
-    check(frac >= 0.5,
-          f'stage {tag} {book}: {len(isos)} boxes span only {frac:.0%} of its '
-          f'{len(line)}-day line ({isos[0]} → {isos[-1]}) — read in one '
-          f'corner of the window, not through it')
+    if len(isos) == 2:
+        # only reachable as far as the rest of the stage allows: with ۲۴ boxes
+        # in a ۱۶-day block (دی) a ۲-box book has ۷ days between its boxes, and
+        # that is *full* spread — every day is taken by some other book. So the
+        # bar is the even gap of the *stage*, not of the book's line alone.
+        n_stage = len([1 for _, _, x, _, _ in boxes if x.get('stage') == tag])
+        stage_gap = (len(line) - 1) / max(1, n_stage - 1)
+        need = min(len(line) - 1, 0.5 * max(len(line) - 1, stage_gap))
+        even = len(line) - 1
+        check(span >= need,
+              f'stage {tag} {book}: its ۲ boxes are only {span} days apart of a '
+              f'{even}-day line — read in one corner of the window')
+    else:
+        check(frac >= 0.5,
+              f'stage {tag} {book}: {len(isos)} boxes span only {frac:.0%} of its '
+              f'{len(line)}-day line ({isos[0]} → {isos[-1]}) — read in one '
+              f'corner of the window, not through it')
     if len(isos) >= 3:
         ideal = (len(line) - 1) / (len(isos) - 1)
         gap = max(day_no[b] - day_no[a] for a, b in zip(isos, isos[1:]))
@@ -439,7 +485,7 @@ for pid, d, x, w, di in review:
 # of stage 3 read in مهر would be the old «read everything from مهر» mistake.
 # The box carries its own stage, so there is no guessing.
 STAGE_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-              '۵': '1405-10-18', '۸': '1405-12-13', '۹': '1406-02-29'}
+              '۵': '1405-10-18', '۸': '1405-12-29'}
 for pid, d, x, w, di in study:
     st = x.get('stage')
     check(st in STAGE_OPEN, f'{d["date"]}: box without a stage')

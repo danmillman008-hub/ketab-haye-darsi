@@ -299,15 +299,54 @@ def build(grown=None, retry=0):
         lo, hi = BUDGET_SPAN[book]
         rows[ROLLUP_STAGE][book].append((lo, hi, ROLLUP_DEADLINE))
 
+    # **revision 20 — the plan the student asked for: half, half, whole.**
+    #
+    # «نصف اول تا دی، نصف دوم تا اسفند، کل تا خرداد». The four blocks replace
+    # the six MAZ windows as *scheduling* windows; the rows themselves are still
+    # MAZ's, page for page:
+    #
+    #   ۱  ۴ مهر → ۱۸ دی      MAZ stages ۱، ۳ and ۴, untouched (357 pages)
+    #   ۵  ۱۹ دی → ۲۹ اسفند    the SECOND HALF of every book (348 pages)
+    #   ۸  ۱ فروردین → ۳۱ خرداد the whole book again, from its first page
+    #
+    # Two consequences, both intended and both measured:
+    #
+    #  • The blocks run **long** (a block may start weeks before MAZ's own
+    #    window). Nothing ever lands *after* its MAZ day — the per-row deadline
+    #    check below still uses `dl` — so the plan is early, never late.
+    #  • خرداد carries no finals box: those are the نهایی exams, and the student
+    #    said «اون تایم رو نمیشه پلن ریخت». The full re-read finishes on ۳۱
+    #    اردیبهشت, the day before the exams start.
+    # only blocks ۵ and ۸ are re-cut; ۱، ۳ and ۴ keep MAZ's own windows
+    BLOCK_OPEN = {'۵': '1405-10-18', '۸': '1405-12-29'}
+    BLOCK_CLOSE = {'۵': '1405-12-29', '۸': '1406-02-29'}
+    # The second half of each book starts where stage ۴ stopped.
+    HALF = {}
+    for st, dl, book, a, b in STAGES:
+        if st == '۴':
+            HALF[book] = b + 1
+    for book in PUBLIC:
+        lo, hi = BUDGET_SPAN[book]
+        rows['۵'][book] = [(HALF[book], hi, '1405-12-29')]
+        # block ۸ is **the whole book again**, from its first budgeted page —
+        # not MAZ's stage-۸ ranges (which only cover the second half).
+        rows['۸'][book] = [(lo, hi, '1406-02-29')]
+
     booked = defaultdict(list)        # iso -> [(book, a, b, stage, hours)]
     for stage in STAGE_ORDER:
         if stage not in rows:
             continue
         mine = [(b, r) for b, rs in rows[stage].items() for r in rs]
         close = max(r[2] for _, r in mine)
-        win = [d for t, i, d in days_all if STAGE_OPEN[stage] < d['iso'] <= close]
-        if not win:
+        open_ = BLOCK_OPEN.get(stage, STAGE_OPEN[stage])
+        close = max(close, BLOCK_CLOSE.get(stage, close))
+        win = [d for t, i, d in days_all if open_ < d['iso'] <= close]
+        if stage == '۹':
+            win = []                  # خرداد: exams, not study
+        if not win and stage != '۹':
             raise AssertionError(f'stage {stage}: empty window')
+        if stage == '۹':
+            continue                  # خرداد: no study box (the exams are)
         free_h = {d['iso']: d['capacity'] for d in win}     # free hours
         free_c = {d['iso']: d['cells'] for d in win}        # free sheet cells
         total_pages = sum(r[1] - r[0] + 1 for rs in rows[stage].values() for r in rs)
@@ -558,13 +597,28 @@ def build(grown=None, retry=0):
             # Interleaving puts every ۲۰٪ of the stage at every book's own ۲۰٪,
             # so the six books move together and the window is used edge to
             # edge — the student's «بقیهٔ بازه‌های جمع‌بندی» is this.
+            # A book with only ۲ boxes (عربی ۵: ص۳۳–۶۴ = ۲ boxes) cannot be
+            # spread by *rank* alone — its two boxes land on ranks ۳ and ۲۰ of
+            # ۲۴ and both end up in the first half. So a book's target is the
+            # **larger** of its rank and its own even progress, and every other
+            # book is pulled towards it by the same rule. Only books with few
+            # boxes are affected; with ۵–۱۰ boxes the two agree.
             ordered = sorted(
                 (((i + 0.5) / len(lst), box['dl'], PUBLIC.index(book), i, book, box)
                  for book, lst in per.items() for i, box in enumerate(lst)))
             N = len(ordered)
             ideal_of = {}
-            for r, (_, _, _, i, book, box) in enumerate(ordered):
+            for r, (prog, _, _, i, book, box) in enumerate(ordered):
                 t = round(r * (len(win) - 1) / (N - 1)) if N > 1 else len(win) // 2
+                # a ۲-box book must straddle its block, not sit in one corner
+                n_book = len(per[book])
+                if n_book <= 2:
+                    # its only hole must be about the even gap, at the even
+                    # position too — a ۲-box book lands on ½ ± even/4
+                    t = round((prog - 0.5 / n_book) / max(1e-9, 1 - 1 / n_book)
+                              * (len(win) - 1)) if n_book > 1 else t
+                elif n_book == 3:
+                    t = max(t, round(prog * (len(win) - 1)))
                 line = line_of(box['dl'])
                 if line:
                     t = min(t, line[-1])          # never on/past its MAZ day

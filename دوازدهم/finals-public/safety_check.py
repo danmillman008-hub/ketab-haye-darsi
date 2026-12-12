@@ -40,13 +40,28 @@ TITLE = 'دروس نهایی'
 FA = str.maketrans('۰۱۲۳۴۵۶۷۸۹', '0123456789')
 PAGES_PER_HOUR = 15
 STAGE_ORDER = ['۱', '۳', '۴', '۵', '۸', '۹']
-# A stage's study window: the day after the previous stage's last exam day, to
-# the last MAZ day of the stage. Stage ۹ has no dates in MAZ, so it runs from the
-# day after the last اردیبهشت exam to the last day of the calendar.
+# **revision 20 — the plan is three blocks, not six MAZ windows.**
+#
+# مراحل ۱، ۳ و ۴ are MAZ's own windows and keep them exactly. The second half of
+# the year is re-cut the way the student asked («نصف اول تا دی، نصف دوم تا
+# اسفند، کل تا خرداد»):
+#
+#   ۵  ۱۹ دی → ۲۹ اسفند        the second half of every book (348 pages)
+#   ۸  ۱ فروردین → ۳۱ اردیبهشت  the whole book again, from page one
+#   ۹  —                        خرداد is the نهایی exams; no study box
+#
+# The windows below are therefore deliberately wider than MAZ's for ۵ and ۸: a
+# block starts long before MAZ's own stage and finishes before it ends. Nothing
+# lands *after* a MAZ day — `check_dates` still enforces that row by row — so the
+# plan is early, never late.
 WINDOW_OPEN = {'۱': '1405-07-04', '۳': '1405-08-25', '۴': '1405-09-29',
-               '۵': '1405-10-18', '۸': '1405-12-13', '۹': '1406-02-29'}
+               '۵': '1405-10-18', '۸': '1405-12-29'}
 WINDOW_CLOSE = {'۱': '1405-08-25', '۳': '1405-09-29', '۴': '1405-10-18',
-                '۵': '1405-12-13', '۸': '1406-02-29', '۹': '1406-04-03'}
+                '۵': '1405-12-29', '۸': '1406-02-29'}
+# The day each re-cut block must be finished by (not a MAZ row date — see
+# `check_dates`): half the books by the end of اسفند, all of them by the end of
+# اردیبهشت, which is the day before the نهایی exams open.
+BLOCK_DEADLINE = {'۵': '1405-12-29', '۸': '1406-02-29'}
 # MAZ prints **no page range** for مرحله ۹ (page 8: only «جامع شبیه‌ساز نهایی»,
 # «خردادماه»). With every page already read by the end of اردیبهشت, the only
 # honest reading of the roll-up is «each book again, from the first page the
@@ -159,19 +174,46 @@ def check_boxes_exist(boxes, days):
             bad(f'{d["date"]}: {len(d["boxes"])} boxes in one day')
 
 
+# **what each block is contracted to read** (revision 20).
+#
+# For مراحل ۱، ۳ and ۴ the contract is simply MAZ's rows, page for page. For the
+# two re-cut blocks it is the split the student asked for:
+#
+#   ۵ = the second half of every book  = ص(دی's last page + 1) … the book's last
+#   ۸ = the whole book                 = its first budgeted page … its last
+#
+# Anything outside that is a real error (a page read twice, a page invented), and
+# the checker says so. Anything *missing* from it is also an error.
+HALF_START = {'دین و زندگی': 75, 'فارسی': 84, 'عربی': 33,
+              'زبان انگلیسی': 60, 'هویت اجتماعی': 43, 'سلامت و بهداشت': 101}
+
+
+def block_span(stage, subject, budget):
+    """The printed page span block `stage` is contracted to cover."""
+    if stage == '۵':
+        return HALF_START[subject], ROLLUP_SPAN[subject][1]
+    if stage == '۸':
+        return ROLLUP_SPAN[subject][0], ROLLUP_SPAN[subject][1]
+    if stage == '۹':
+        return None, None                 # خرداد carries no study box
+    rows = budget.get((stage, subject)) or []
+    if not rows:
+        return None, None
+    return min(r[0] for r in rows), max(r[1] for r in rows)
+
+
 def check_pages(boxes, budget):
-    """Every page of every MAZ row covered once, in order, nothing else."""
+    """Every page of every block covered once, in order, nothing else."""
     by_block = defaultdict(list)
     for b in boxes:
         by_block[(b['stage'], b['subject'])].append(b)
 
     for (stage, subject), rows in sorted(budget.items()):
         if stage == '۹':
-            continue                    # the roll-up has no printed span
-        want = set()
-        for a, z, _ in rows:
-            want |= {p for p in range(a, z + 1)
-                     if BI.page_kind(subject, p) == 'lesson'}
+            continue                    # خرداد = exams, not study
+        lo, hi = block_span(stage, subject, budget)
+        want = {p for p in range(lo, hi + 1)
+                if BI.page_kind(subject, p) == 'lesson'}
         got = Counter()
         for b in by_block.get((stage, subject), []):
             for p in range(b['printed'][0], b['printed'][1] + 1):
@@ -181,13 +223,13 @@ def check_pages(boxes, budget):
             bad(f'stage {stage} {subject}: pages read twice {over[:10]}')
         missing = sorted(want - set(got))
         if missing:
-            bad(f'stage {stage} {subject}: {len(missing)} budgeted lesson pages '
-                f'never studied {missing[:10]}')
+            bad(f'stage {stage} {subject}: {len(missing)} lesson pages of the '
+                f'block span ص{lo}–{hi} never studied {missing[:10]}')
         outside = sorted(p for p in got if p not in want
                          and BI.page_kind(subject, p) != 'non-lesson')
         if outside:
-            bad(f'stage {stage} {subject}: pages studied outside the MAZ row '
-                f'{outside[:10]}')
+            bad(f'stage {stage} {subject}: pages studied outside the block '
+                f'span ص{lo}–{hi} {outside[:10]}')
         blank = sorted(p for p in got if BI.page_kind(subject, p) == 'non-lesson')
         if blank:
             warn(f'stage {stage} {subject}: box spans the non-lesson page(s) '
@@ -216,12 +258,15 @@ def check_pages(boxes, budget):
                     bad(f'stage {stage} {subject}: ص{lost[0]}–{lost[-1]} falls '
                         f'between the boxes of {prev["date"]} and {cur["date"]}')
 
-    # ---- مرحله ۹: MAZ prints no span, so the block must be the whole book ----
+    # ---- خرداد: the نهایی exams ---- the student's instruction is that no
+    # study box is written there («اون تایم رو نمیشه پلن ریخت»), so a stage ۹ box
+    # would itself be the error.
     for subject in BI.BOOK_INDEX:
         lst = by_block.get(('۹', subject), [])
-        if not lst:
-            bad(f'stage ۹ {subject}: no roll-up box')
-            continue
+        if lst:
+            bad(f'stage ۹ {subject}: {len(lst)} study box(es) in خرداد — that '
+                f'month is the نهایی exams, not study')
+        continue
         lo = min(b['printed'][0] for b in lst)
         hi = max(b['printed'][1] for b in lst)
         want_lo, want_hi = ROLLUP_SPAN[subject]
@@ -268,7 +313,21 @@ STAGE4_DAY = '18 دی'
 
 
 def check_dates(boxes, budget):
-    """No box after its own MAZ day, none before its window opens."""
+    """No box after the deadline that governs it, none before its block opens.
+
+    **Which deadline governs a box?** (revision 20)
+
+    For مراحل ۱، ۳ and ۴ it is MAZ's own day for that row — ۱۹ آبان، ۱۸ دی …
+    That is unchanged.
+
+    For blocks ۵ and ۸ it is **the end of the block**, not MAZ's م۵ day. م۵ and
+    م۸ cover the *same* second-half pages; م۸ is the exam that actually tests
+    them, and it is printed for اردیبهشت, not اسفند. Reading ص80–104 of دین on
+    ۲۳ اسفند is therefore early by م۸'s calendar and late by م۵'s — and م۵'s
+    date is unusable for a plan whose whole point is «نصف دوم تا اسفند». The
+    binding constraint the student cares about is «تا آخر اسفند نصف دوم تمام
+    شود», which is what `BLOCK_DEADLINE` holds.
+    """
     deadline = {}
     for (stage, subject), rows in budget.items():
         days = [d for _, _, d in rows if d]
@@ -281,11 +340,12 @@ def check_dates(boxes, budget):
         if not st:
             continue
         if not (WINDOW_OPEN[st] < b['iso'] <= WINDOW_CLOSE[st]):
-            bad(f'{b["date"]}: box of stage {st} outside its window '
+            bad(f'{b["date"]}: box of stage {st} outside its block '
                 f'({WINDOW_OPEN[st]} → {WINDOW_CLOSE[st]})')
-        if st == '۹':
-            if b['iso'] > '1406-04-03':
-                bad(f'{b["date"]}: stage ۹ box after ۳ تیر')
+        if st in BLOCK_DEADLINE:
+            want = BLOCK_DEADLINE[st]
+            if b['iso'] > want:
+                bad(f'{b["date"]}: stage {st} box after the block deadline {want}')
             continue
         label = deadline.get((st, b['subject']))
         if label is None:
