@@ -109,9 +109,23 @@
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۷",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      15,
+      17
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -212,9 +226,23 @@
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۳",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      1,
+      3
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -301,23 +329,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۷",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      17
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   },
   {
@@ -362,23 +376,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      1,
-      3
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -430,9 +430,23 @@
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۸–۲۰",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      18,
+      20
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 55
   },
   {
@@ -533,9 +547,23 @@
      ],
      "review": false,
      "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۴–۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      4,
+      6
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -622,23 +650,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۸–۲۰",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      18,
-      20
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 85
   }
  ],

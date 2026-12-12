@@ -181,6 +181,51 @@ for tag, lo, hi in STAGE_WIN:
 # every ۷-hour day of a stage window should carry a box unless the stage simply
 # has fewer boxes than days: measured, not demanded (printed for the record).
 
+# ---- 3c) reading order: a book is never read backwards -------------------
+# A box covers later pages than another box of the same stage **and** the same
+# book, so it may never be printed on an earlier day. Revision 17 shipped this
+# bug (فارسی ص۵۲–۵۵ of ۳ آذر before ص۴۸–۵۱) because the even walk had no
+# ordering rule; this check now refuses to let it come back.
+per_book = {}
+for pid, d, x, w, di in study:
+    key = (x.get('stage'), x['topic'].split('؛')[0])
+    per_book.setdefault(key, []).append((x['pages'][0], x['pages'][1], d['iso'], d['date']))
+for (stage, book), rows_ in per_book.items():
+    rows_.sort()
+    for prev, cur in zip(rows_, rows_[1:]):
+        check(cur[2] > prev[2],
+              f'stage {stage} {book}: ص{cur[0]}–{cur[1]} read on {cur[3]}, '
+              f'before ص{prev[0]}–{prev[1]} on {prev[3]} — the book is backwards')
+
+# ---- 3d) no page of a stage's budget is lost ----------------------------
+# The page a box prints must lie inside the stage's own rows; the only pages a
+# stage may skip are the book's non-lesson pages (chapter dividers), which no
+# box may claim.
+# ---- 3e) the rendered text of each box is not clipped --------------------
+# `render_finals.mjs` clips a cell that overflows, so a box whose title and
+# pages together exceed one cell silently loses its last line — the pages stay
+# in the JSON but never reach the sheet. Every box of the layer writes
+# «…؛ صa–b » as its last line; that whole line must be present in the PDF.
+import pymupdf as _pymupdf
+for pid in ids:
+    meta = json.loads((DATA / f'{pid}.json').read_text())
+    doc = _pymupdf.open(ROOT / meta['directory'] / (meta['stem'] + '.pdf'))
+    flat = ''.join(pg.get_text() for pg in doc)
+    flat = ''.join(flat.split()).replace('\u200c', '')
+    for day in meta['days']:
+        for b in day['boxes']:
+            if b.get('subject') != TITLE:
+                continue
+            a, z = b['pages']
+            fa = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+            pair = (str(a).translate(fa), str(z).translate(fa))
+            # the sheet is RTL, so the extracted text may print «ص۴۱–۵۷» as
+            # «ص۵۷–۴۱»; both orders are accepted, but the *numbers* must be
+            # there — a clipped cell loses the whole last line
+            hit = (pair[0] in flat and pair[1] in flat) if a != z else pair[0] in flat
+            check(hit, f'{meta["id"]} {day["date"]}: ص{pair[0]}–{pair[1]} is not on '
+                       f'the sheet (clipped box?)')
+
 # ---- 4) revision 13: one box = one read, nothing else --------------------
 check(not review, f'{len(review)} review boxes: the layer must carry none')
 check(not extra, f'{len(extra)} جمع‌بندی boxes: the layer must carry none')

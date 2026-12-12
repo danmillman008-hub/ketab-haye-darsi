@@ -338,7 +338,12 @@ def build(grown=None, retry=0):
                 line = line_of(rs[0][2])
                 # a book may not take more boxes than its line has cells: two
                 # cells a day at most, and the other books need cells too
-                n = max(1, min(len(line) * PER_CELL, ceil(total / size)))
+                # one box per free cell at most, and never a box of fewer
+                # than BOX_MIN_PAGES pages when the row can carry it (`۵ صفحه =
+                # ۱ ساعت`); a ۲-page box is a waste of a cell the sheet does
+                # not have
+                n = max(1, min(len(line) * PER_CELL, len(line) + 1,
+                               ceil(total / size)))
                 for (ra, rb) in split_range(rs[0][0], rs[-1][1], n):
                     pg = rb - ra + 1
                     out.append(dict(book=book, a=ra, b=rb, dl=rs[0][2],
@@ -383,27 +388,75 @@ def build(grown=None, retry=0):
                 n = len(lst)
                 for i, box in enumerate(lst):
                     merged.append(((i + 0.5) / n, PUBLIC.index(book), i, box))
-            merged.sort()
-            N = len(merged)
-            for k, (_, _, _, box) in enumerate(merged):
-                target = round(k * (ndays - 1) / max(1, N - 1))
-                line = [j for j, d in enumerate(win) if d['iso'] < box['dl']]
-                if not line:
+            # ---- the each-book schedule (order is sacred) ----------------
+            # Every book's boxes get an ideal day, evenly spread over that
+            # book's own line (window's first day → day before its MAZ day):
+            # box i of n aims at `i·(line−1)/(n−1)`. The book is then walked
+            # in reading order, so box i never lands before box i−1 — a page
+            # read later is never printed on an earlier day (this is what
+            # `verify_finals.py` did not catch: فارسی ص۵۲–۵۵ of ۳ آذر used to
+            # come out *after* ص۴۸–۵۱ of ۲۲ آذر, i.e. the book read backwards).
+            plan = []                      # (ideal day, deadline index, book, i, box, n)
+            for book, lst in per.items():
+                n = len(lst)
+                line = line_of(lst[0]['dl'])
+                for i, box in enumerate(lst):
+                    ideal = line[0] if n == 1 else line[round(i * (len(line) - 1) / (n - 1))]
+                    plan.append([ideal, i, book, box, n])
+            # order the ideal days by **deadline first**: a book whose MAZ day
+            # is near must not wait behind a book that has weeks left
+            plan.sort(key=lambda t: (t[3]['dl'], t[0], PUBLIC.index(t[2]), t[1]))
+            ideal_of = {(t[2], t[1]): t[0] for t in plan}
+            # ---- each book on its own line, in reading order -------------
+            # One book at a time, in the order of its MAZ day, and inside the
+            # book box by box (so a page read later never lands on an earlier
+            # day — the bug that had فارسی read backwards). Box i of n aims at
+            # `i·(line−1)/(n−1)` of **its own line**, i.e. the window's first
+            # day to the day before the book's MAZ day: the whole window fills,
+            # week by week, because the six lines all span the same window.
+            # When the aimed day is taken, the box takes the nearest free day
+            # *after* the previous box of its book; a ۷-hour day wins a tie.
+            out = defaultdict(list)
+            free_h = {d['iso']: d['capacity'] for d in win}
+            order_books = sorted(per, key=lambda b: (per[b][0]['dl'], PUBLIC.index(b)))
+            for book in order_books:
+                lst = per[book]
+                n = len(lst)
+                line = line_of(lst[0]['dl'])
+                if not line or n > len(line) * PER_CELL:
                     return None
-                free = [j for j in line if free_c[win[j]['iso']] > 0]
-                if not free:
-                    return None
-                near = [j for j in free if abs(j - target) <= max(2, ndays // 8)]
-                pool = near or free
-                # distance to the even target, with a light day worth a detour:
-                # a box belongs on a ۷-hour day before a ۹-hour one
-                j = min(pool, key=lambda j: (abs(j - target)
-                                             + 1.0 * (win[j]['base_hours'] - 7),
-                                             abs(j - target),
-                                             -free_c[win[j]['iso']]))
-                iso = win[j]['iso']
-                free_c[iso] -= 1
-                out[iso].append((box['book'], box['a'], box['b'], stage, box['hrs']))
+                last = -1
+                for i, box in enumerate(lst):
+                    slot = line[0] if n == 1 else line[round(i * (len(line) - 1) / (n - 1))]
+                    # a day takes the box only if it has a free cell **and** the
+                    # hours left under the ۱۲-hour ceiling. The step must also
+                    # leave one free day per remaining box of this book, or the
+                    # book's own boxes would queue up behind each other at the
+                    # window's end.
+                    left = [j for j in line if j > last]
+                    free = [j for j in left if free_c[win[j]['iso']] > 0
+                            and free_h[win[j]['iso']] >= box['hrs']]
+                    if not free:
+                        return None
+                    need = n - i - 1
+                    capped = [j for j in free
+                              if len([x for x in free if x >= j]) >= need + 1]
+                    if capped:
+                        free = capped
+                    # never after the book's own MAZ day (the line stops there)
+                    near = [j for j in free if abs(j - slot) <= max(2, len(line) // 6)]
+                    pool = near or free
+                    j = min(pool, key=lambda j: (abs(j - slot)
+                                                 + 1.0 * (win[j]['base_hours'] - 7),
+                                                 abs(j - slot),
+                                                 -free_c[win[j]['iso']]))
+                    iso = win[j]['iso']
+                    free_c[iso] -= 1
+                    free_h[iso] -= box['hrs']
+                    last = j
+                    out[iso].append((book, box['a'], box['b'], stage, box['hrs']))
+            return out
+
             return out
 
         start_c = {d['iso']: d['cells'] for d in win}

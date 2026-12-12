@@ -55,23 +55,9 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۳: آزادی؛ ص۲۷–۲۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      27,
-      29
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 70
   },
   {
@@ -112,20 +98,6 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۰–۳۱",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      30,
-      31
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
      "topic": "دین و زندگی؛ درس ۲: یگانۀ بی‌همتا؛ ص۲۴–۲۶",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
@@ -139,7 +111,7 @@
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -229,20 +201,6 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۵–۱۶",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۱",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      15,
-      16
-     ],
-     "review": false,
-     "box_kind": "study"
-    },
-    {
-     "subject": "دروس نهایی",
      "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۳۲–۳۳",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۱",
@@ -256,7 +214,7 @@
      "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 8,
    "tests": 85
   },
   {
@@ -444,9 +402,23 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱۵–۱۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۱",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      15,
+      16
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 7,
+   "hours": 8,
    "tests": 55
   },
   {
@@ -536,20 +508,34 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۰",
+     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۹",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      6,
-      10
+      15,
+      19
+     ],
+     "review": false,
+     "box_kind": "study"
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      12,
+      16
      ],
      "review": false,
      "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 9,
    "tests": 85
   },
   {
@@ -595,9 +581,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "عربی؛ الدَّرسُ الأوّل: الدّينُ وَ التَّدَيُّن؛ ص۱–۵",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۳",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      1,
+      5
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -639,28 +639,28 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۲–۱۶",
+     "topic": "فارسی؛ درس ۱: شکرِ نعمت؛ ص۱۷–۱۸ · درس ۲: مست و هُشیار؛ ص۱۹–۲۱",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      12,
-      16
+      17,
+      21
      ],
      "review": false,
      "box_kind": "study"
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 1: Sense of Appreciation؛ ص۱۵–۱۹",
+     "topic": "دین و زندگی؛ درس ۱: هستی؛ ص۶–۱۰",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۳",
      "hours": 1,
      "tests": 0,
      "pages": [
-      15,
-      19
+      6,
+      10
      ],
      "review": false,
      "box_kind": "study"
