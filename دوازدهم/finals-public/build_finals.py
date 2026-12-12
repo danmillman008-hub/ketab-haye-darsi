@@ -537,27 +537,38 @@ def build(grown=None, retry=0):
             src, snk = flow.node(), flow.node()
             day_node = [flow.node() for _ in win]
             for j, d in enumerate(win):
-                flow.edge(day_node[j], snk, max(0, start_c[d['iso']]), 0)
-            # **the stage's boxes spread over the whole window.** Each book's
-            # ideal day is its own line, but with ۱۵ صفحه an hour a stage has
-            # only a handful of boxes (۶ in a ۴۴-day window): giving every book
-            # its own ۰→۱۰۰٪ line piles them on the first and last days and
-            # leaves three weeks empty in between. So the boxes are ranked
-            # *together* — by their book's deadline first, then by how far into
-            # its own book the box is — and rank r of N aims at the r-th day of
-            # the window. The six books therefore take turns through the stage.
+                # the day's capacity is **hours**, not cells: a ۲-hour box on a
+                # ۹-hour day would pass a cell check and still push the day to
+                # ۱۱. Cells are already guaranteed by `capacity = 3·cells`, so
+                # capping the sink by hours as well is the honest bound — and
+                # it makes the ceiling a property of the solver, not of a
+                # final assert.
+                cap = min(max(0, start_c[d['iso']]),
+                          max(0, d['capacity']))
+                flow.edge(day_node[j], snk, cap, 0)
+            # **interleave the six books through the window.** A box's place
+            # in the queue is how far it sits inside its own book —
+            # `(i+½)/n`, with the book's MAZ day as the tie-break — and rank r
+            # of N takes the r-th day of the stage's window.
+            #
+            # The older scheme (cutting the rows book by book, then ranking by
+            # deadline) put one book's boxes in a slab and left the window bare
+            # behind it: مرحله ۱ had its ۶ boxes on ۳ days of a ۴۴-day window
+            # (۱۰ days blank at the front, ۱۱ at the back) and مرحله ۵ likewise.
+            # Interleaving puts every ۲۰٪ of the stage at every book's own ۲۰٪,
+            # so the six books move together and the window is used edge to
+            # edge — the student's «بقیهٔ بازه‌های جمع‌بندی» is this.
             ordered = sorted(
-                ((box['dl'], (i + 0.5) / len(lst), PUBLIC.index(book), i, book, box)
+                (((i + 0.5) / len(lst), box['dl'], PUBLIC.index(book), i, book, box)
                  for book, lst in per.items() for i, box in enumerate(lst)))
-            total_boxes = len(ordered)
+            N = len(ordered)
             ideal_of = {}
             for r, (_, _, _, i, book, box) in enumerate(ordered):
-                target = round(r * (len(win) - 1) / (total_boxes - 1)) \
-                    if total_boxes > 1 else len(win) // 2
+                t = round(r * (len(win) - 1) / (N - 1)) if N > 1 else len(win) // 2
                 line = line_of(box['dl'])
-                # never on or after the book's own MAZ day
-                target = min(target, line[-1] if line else 0) if line else target
-                ideal_of[(book, i)] = target
+                if line:
+                    t = min(t, line[-1])          # never on/past its MAZ day
+                ideal_of[(book, i)] = t
 
             # a (book, day) gate: at most **one box of a book a day**, so a
             # book is never read twice in a day (and never out of order)
@@ -580,7 +591,15 @@ def build(grown=None, retry=0):
                         if start_c[win[j]['iso']] <= 0:
                             continue
                         # a ۷-hour day is preferred to an ۸- or ۹-hour one
-                        cost = abs(j - ideal) + (0 if win[j]['base_hours'] <= 7 else 40)
+                        # **distance first, then the ۷-hour preference.** The
+                        # old weight (۱ per day, ۴۰ for an ۸- or ۹-hour day)
+                        # let the light day win from ۴۰ days away, so a book's
+                        # boxes were dragged together onto whatever ۷-hour
+                        # days existed. Making the distance outweigh the
+                        # preference keeps both rules: spread first, light
+                        # days as the tie-break.
+                        cost = abs(j - ideal) * 50 + (
+                            0 if win[j]['base_hours'] <= 7 else 40)
                         flow.edge(u, gates[(book, j)], 1, cost)
                     slots.append((book, i, ideal, box, u))
             got = flow.run(src, snk)

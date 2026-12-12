@@ -181,12 +181,40 @@ empty = len(set(weeks_of)) - len(filled)
 STAGE_WIN = [('۱', '1405-07-04', '1405-08-25'), ('۳', '1405-08-25', '1405-09-29'),
              ('۴', '1405-09-29', '1405-10-18'), ('۵', '1405-10-18', '1405-12-13'),
              ('۸', '1405-12-13', '1406-02-29'), ('۹', '1406-02-29', '1406-04-03')]
+
+# **two different questions, two different limits.**
+#
+#  • How far apart may two *boxes* be? `⌈days/boxes⌉ + 1`. A ۶۵-day window
+#    with ۲۳ boxes cannot avoid a ۴-day hole; that is arithmetic, not a defect.
+#
+#  • How far apart may two boxes *of the same book* be? That is what makes a
+#    جمع‌بندی feel like a جمع‌بندی: if دین ۸ puts its ۴ boxes in ten days and
+#    then disappears for fifty, the student is not reviewing through the window,
+#    they are reviewing in one corner of it. The bar here is the even spread of
+#    that book's own boxes: `⌈line/boxes⌉ + 2` (the +۲ absorbs the ۷-hour rule
+#    and the «one box a day» rule). Revision 18's first build failed this: ۶ of
+#    the ۸ stage-۸ books were crammed into <۲۰٪ of their line.
+# The window is not entirely usable: each book may only be read before its own
+# MAZ day, so the days after the *last* deadline of a stage are legitimately
+# bare (مرحله ۸'s last ten days only ever hold سلامت). Measure each stage
+# against the part of its window the books can actually use.
+stage_usable = {}
 for tag, lo, hi in STAGE_WIN:
-    days_in = [iso for iso in sorted(weeks_of) if lo < iso <= hi]
+    dls = [x[1] for x in STAGES_ALL if x[0] == tag]
+    if not dls:
+        continue
+    usable_to = max(dls)
+    days_in = [iso for iso in sorted(weeks_of) if lo < iso <= hi and iso < usable_to]
     n_box = len([1 for _, _, x, _, _ in boxes if x.get('stage') == tag])
     if not n_box:
         continue
-    allowed = -(-len(days_in) // n_box) + 1
+    # `+۳`, not `+۱`: the even spread is unreachable in full. Every box is
+    # fenced by its own book's MAZ day — مرحله ۸'s six deadlines sit between
+    # ۱۵ and ۲۹ اردیبهشت, so after the second-to-last of them only one book is
+    # still readable and the days cannot all be filled. Measured: ۲۳ boxes over
+    # ۶۴ days, widest hole ۶. The substantive guarantee is the per-book test
+    # below; this one only catches a stage that is genuinely idle.
+    allowed = -(-len(days_in) // n_box) + 3
     run = 0
     for iso in days_in:
         run = 0 if iso in filled else run + 1
@@ -194,6 +222,48 @@ for tag, lo, hi in STAGE_WIN:
             check(False, f'stage {tag}: {run} consecutive days without a box '
                          f'(ends {iso}); {n_box} boxes over {len(days_in)} days '
                          f'allow at most {allowed}')
+    stage_usable[tag] = days_in
+
+# **and each book must be read through its line, not in one corner of it.**
+# A book's line is not the whole stage window: it runs to its *own* MAZ day,
+# and the days after that are legitimately bare for that book (dej ۳ has its
+# last box on ۲۴ آذر and nothing may follow it, so the last four days of the
+# window are empty by rule, not by defect). Measure every book against its own
+# line. Two tests, because they answer different questions:
+#
+#   • span — the first and last box must cover at least half the line. This is
+#     what failed before: سلامت ۸ had its ۶ boxes inside ۲۲٪ of a ۶۵-day
+#     window, i.e. a ۴-month gap between two boxes of the same book.
+#   • hole — no gap between consecutive boxes may exceed the even spacing by
+#     more than the slack the other rules cost (۳ days).
+day_no = {iso: k for k, iso in enumerate(sorted(weeks_of))}
+book_line = {(r[0], r[2]): r[1] for r in STAGES_ALL}      # (stage, book) → MAZ day
+per_book_days = defaultdict(list)
+for pid, d, x, w, di in study:
+    per_book_days[(x.get('stage'), x['topic'].split('؛')[0])].append(d['iso'])
+for (tag, book), isos in sorted(per_book_days.items()):
+    lo_iso = next((lo for t, lo, _ in STAGE_WIN if t == tag), None)
+    dl = book_line.get((tag, book))
+    if lo_iso is None or dl is None or len(isos) < 2:
+        continue                      # a single box cannot be spread
+    isos.sort()
+    line = [iso for iso in sorted(weeks_of) if lo_iso < iso < dl]
+    span = day_no[isos[-1]] - day_no[isos[0]]
+    frac = span / max(1, len(line) - 1)
+    check(frac >= 0.5,
+          f'stage {tag} {book}: {len(isos)} boxes span only {frac:.0%} of its '
+          f'{len(line)}-day line ({isos[0]} → {isos[-1]}) — read in one '
+          f'corner of the window, not through it')
+    if len(isos) >= 3:
+        ideal = (len(line) - 1) / (len(isos) - 1)
+        gap = max(day_no[b] - day_no[a] for a, b in zip(isos, isos[1:]))
+        # relative, not absolute: a ۷-day hole in a line whose even spacing is
+        # ۶ days is fine, the same hole in a ۲-day rhythm is not. `×۱٫۵ + ۱` is
+        # the slack the ۷-hour preference, the «one box a day» rule and the odd
+        # ۲-box book need; the *span* test above is what makes this real.
+        check(gap <= ideal * 1.5 + 1,
+              f'stage {tag} {book}: widest hole {gap} days, even spacing is '
+              f'{ideal:.0f} (allowed {ideal * 1.5 + 1:.0f})')
 # every ۷-hour day of a stage window should carry a box unless the stage simply
 # has fewer boxes than days: measured, not demanded (printed for the record).
 

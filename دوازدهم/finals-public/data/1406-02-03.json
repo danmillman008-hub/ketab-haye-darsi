@@ -97,23 +97,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 2: Look it Up!؛ ص۶۰–۷۰ · Lesson 3: Renewable Energy؛ ص۷۱–۷۳",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      60,
-      73
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -159,9 +145,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۴–۸۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      74,
+      86
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -292,14 +292,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۷۴–۸۶",
+     "topic": "هویت اجتماعی؛ درس ۷: تحوّلات هویتی جامعه؛ ص۶۰–۶۱ · درس ۸: بُعد فرهنگی هویت ایران؛ ص۶۲–۷۱ · درس ۹: بُعد سیاسی هویت ایران؛ ص۷۲–۷۵",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      74,
-      86
+      60,
+      75
      ],
      "review": false,
      "box_kind": "study"
@@ -389,23 +389,9 @@
      "detail": "۲۵ تست مرتبط + تحلیل کامل",
      "hours": 2,
      "tests": 25
-    },
-    {
-     "subject": "دروس نهایی",
-     "topic": "زبان انگلیسی؛ Lesson 3: Renewable Energy؛ ص۸۷–۹۹",
-     "detail": "مطالعهٔ متن و تمرین کتاب",
-     "stage": "۸",
-     "hours": 1,
-     "tests": 0,
-     "pages": [
-      87,
-      99
-     ],
-     "review": false,
-     "box_kind": "study"
     }
    ],
-   "hours": 8,
+   "hours": 7,
    "tests": 55
   },
   {
@@ -451,9 +437,23 @@
      "detail": "۲۰ تست تکمیلی + تحلیل و ثبت خطا",
      "hours": 2,
      "tests": 20
+    },
+    {
+     "subject": "دروس نهایی",
+     "topic": "سلامت و بهداشت؛ درس ۱۲: اعتیاد و عوارض آن؛ ص۱۴۳–۱۵۶",
+     "detail": "مطالعهٔ متن و تمرین کتاب",
+     "stage": "۸",
+     "hours": 1,
+     "tests": 0,
+     "pages": [
+      143,
+      156
+     ],
+     "review": false,
+     "box_kind": "study"
     }
    ],
-   "hours": 9,
+   "hours": 10,
    "tests": 100
   },
   {
@@ -580,14 +580,14 @@
     },
     {
      "subject": "دروس نهایی",
-     "topic": "هویت اجتماعی؛ درس ۶: بازتولید هویت اجتماعی؛ ص۴۴–۵۲ · درس ۷: تحوّلات هویتی جامعه؛ ص۵۳–۵۹",
+     "topic": "دین و زندگی؛ درس ۹: پایه‌های استوار؛ ص۱۰۹–۱۲۲",
      "detail": "مطالعهٔ متن و تمرین کتاب",
      "stage": "۸",
      "hours": 1,
      "tests": 0,
      "pages": [
-      44,
-      59
+      109,
+      122
      ],
      "review": false,
      "box_kind": "study"
