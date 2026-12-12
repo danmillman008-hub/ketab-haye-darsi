@@ -1,0 +1,38 @@
+{
+  "status": "passed-for-current-planner",
+  "canonical": "../annual/QA.json",
+  "content_regression": "../annual/TOPIC_QA.json",
+  "check": {
+    "id": "1405-08-01",
+    "docxSha256": "3c62e37929c99545beee3fbc3711f16efdf9092827055716e59a1a59069b0c8b",
+    "pdfSha256": "06b4008d5285a6123d194cc58f1dafa79d677ec3d327129c8f981b7bfbb3df49",
+    "dataSha256": "0f2da293d78e102f2a53854f1ac331b9cf6408519c8ae5fd1140a5eaece643d0",
+    "pages": [
+      {
+        "page": 1,
+        "missingCharacters": 0,
+        "extraCharacters": 0,
+        "pixelSha256At100dpi": "a901141d90fdafd954c633ac31822fc4b246061b5be99be70b6f33e82b0f0b35"
+      },
+      {
+        "page": 2,
+        "missingCharacters": 0,
+        "extraCharacters": 0,
+        "pixelSha256At100dpi": "12f255f6a09d1223f8b912f45a068a33e730f636db62ab981719efce98727e20"
+      },
+      {
+        "page": 3,
+        "missingCharacters": 0,
+        "extraCharacters": 0,
+        "pixelSha256At100dpi": "1a1f7520c0daa21df275121e9fd8caf3514867b19474c6511c2e983258e3896f"
+      },
+      {
+        "page": 4,
+        "missingCharacters": 0,
+        "extraCharacters": 0,
+        "pixelSha256At100dpi": "3424cff95bf99bf7e0f6e19e49b4f8c2c8ccf91bd4d8368d2ef00bdc2842f43a"
+      }
+    ]
+  },
+  "reports": "Unchanged; see annual/preserved.json"
+}

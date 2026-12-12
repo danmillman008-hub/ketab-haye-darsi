@@ -1,0 +1,8 @@
+google_drive/
+.work/
+
+node_modules/
+.venv/
+
+__pycache__/
+*.pyc
