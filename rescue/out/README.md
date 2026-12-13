@@ -2,14 +2,17 @@
 
 | فایل | چیست |
 |---|---|
-| `barnameh-ye-kamel.pdf` | **نسخهٔ چاپی** — ۲ صفحهٔ مقدمه + ۲۸ برگ، هر برگ یک صفحه |
-| `barnameh-ye-kamel.html` | همان محتوا برای مرور در مرورگر (فونت کنارش هست) |
+| `barnameh-ye-najat.docx` | **فایل اصلی** — Word قابل ویرایش، روی قالب تأییدشدهٔ رتبه‌لند |
+| `barnameh-ye-najat.pdf` | PDF — از همان Word رندر شده، نه از یک چیز دیگر |
 | `program.json` | دادهٔ کامل برای بازبینی ماشینی |
 
-بازتولید همه‌چیز:
+۲۸ برگ · ۲ برگ برای هر هفته (برگ اول شنبه‌تا‌دوشنبه، برگ دوم سه‌شنبه‌تا‌جمعه).
 
-    python3 rescue/scripts/verify_program.py   # اول کنترل‌ها
-    python3 rescue/scripts/render_program.py   # بعد رندر
+بازتولید از ریشهٔ `rescue/`:
 
-نیازمندی‌ها: `jdatetime`, `reportlab`, `arabic-reshaper`, `python-bidi`, `pymupdf`.
-فونت: `rescue/assets/fonts/Vazirmatn-*.ttf` (SIL OFL 1.1).
+    ../_scratch/venv/bin/python scripts/verify_program.py
+    ../_scratch/venv/bin/python scripts/build_word.py
+    node scripts/render_pdf.mjs
+
+نیازمندی‌ها: `python-docx`, `lxml`, `jdatetime` · `@deepseek-ai/libreoffice-kit` (npm).
+فونت: `assets/word-fonts/Vazirmatn-*.ttf` — درون Word جاسازی می‌شود.
