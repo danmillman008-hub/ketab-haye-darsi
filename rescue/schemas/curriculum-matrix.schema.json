@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rescue/data/curriculum-matrix.json",
+  "type": "object",
+  "required": ["columns_order_rtl", "rows"],
+  "properties": {
+    "columns_order_rtl": {"type": "array", "minItems": 5, "maxItems": 5},
+    "rows": {
+      "type": "array", "minItems": 12, "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["stage", "زیست‌شناسی", "ریاضی", "فیزیک", "شیمی", "زمین‌شناسی"],
+        "properties": {"stage": {"type": "integer", "minimum": 1, "maximum": 12}},
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

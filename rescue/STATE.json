@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "project": "rescue — برنامهٔ چتر نجات (شروع از آذر، ۱۴۰۶)",
+  "branch": "arena/bdd6d5ce-ketab-haye-darsi",
+  "scope_policy": {
+    "writable": [
+      "rescue/**"
+    ],
+    "readonly": [
+      "هر چیز بیرون از rescue/"
+    ],
+    "real_project_branch": "arena/4a570b0c-ketab-haye-darsi (فقط خواندنی)"
+  },
+  "phase": "analysis — منتظر تصمیم کاربر. هیچ فایلی تولید نشده.",
+  "kill_switch": {
+    "build_blocked": true,
+    "reason": "سه ورودی گم است: (۱) بودجهٔ چتر نجات، (۲) زمین‌شناسی، (۳) قرارداد ساعت/تست هر دوره",
+    "unblock_condition": "blockers همه status=resolved شوند و کاربر تأیید کند"
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "title": "بودجهٔ آزمون‌به‌آزمون چتر نجات",
+      "detail": "بروشور فقط ۵ ستون مبحثی دارد؛ هیچ ساعت/تست/صفحه‌ای ندارد. فایل ماز موجود در ریپو (`1NLhRx-…`، docs/maz-calendar.json) مربوط به برنامهٔ «شروع از مهر» است، نه چتر نجات.",
+      "impact": "بدون این، نمی‌توان باکس ساخت؛ فقط می‌توان نقشهٔ مبحثی کشید.",
+      "options": [
+        "الف) همان فرمول ثابت ریپو (۲۷ باکس / ۴۷ ساعت / ۴۹۵ تست در هر دورهٔ ۱۴ روزه) با تقسیم مساوی روی محتوای آن دوره. سریع‌ترین راه و سازگار با «فرمول ما را پیاده کن».",
+        "ب) بودجهٔ سبک‌تر برای دوره‌های اول (مثلاً ۳ روز مطالعه + ۳ روز جبران) چون دانش‌آموز از صفر شروع می‌کند.",
+        "ج) استخراج بودجهٔ واقعی چتر نجات از ماز (نیاز به فایل/لینک تازه از کاربر)."
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B2",
+      "title": "زمین‌شناسی",
+      "detail": "ستون زمین در بروشور هست (فصل ۱…۷ و جامع) ولی در ریپو هیچ کتاب، جدول فصل یا بودجه‌ای ندارد. ضریب اهمیت ۱ و سهم تست ۰–۱ تا ۱۵.",
+      "options": [
+        "الف) حذف کامل ستون زمین (ساده‌ترین، ولی بروشور را ناقص می‌کند).",
+        "ب) افزودن زمین به‌عنوان «درس سوم» روزهای شیمی با بودجهٔ کوچک (نیاز به تصمیم دربارهٔ ساعت).",
+        "ج) آوردن PDF زمین‌شناسی ۱۴۰۵ به پوشهٔ Drive و ساختن جدول فصل/گفتار از نو (کامل‌ترین، پرهزینه‌ترین)."
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B3",
+      "title": "قرارداد ساعت/تست روز",
+      "detail": "فرمول ریپو دو درس در روز و آرایه‌های ثابت [۸,۷,۹,۷,۹,۷] ساعت و [۷۰,۵۵,۱۰۰,۸۵,۱۰۰,۸۵] تست دارد و برای ۴ درس (زیست/ریاضی/فیزیک/شیمی) طراحی شده — **بدون زمین**. با ورود یا حذف زمین باید صریح تعریف شود.",
+      "status": "open"
+    },
+    {
+      "id": "B4",
+      "title": "دوره‌های بی‌محتوا",
+      "detail": "۲۸ برگ هفتگی از تقویم درمی‌آید ولی بروشور فقط ۱۲ ردیف محتوا (+۳ جامع) دارد. ۵ برگ بین ۲۴ اردیبهشت و ۲۸ خرداد و برگ‌های ۱ هفته‌ای ۱۷→۲۴ اردیبهشت محتوا ندارند.",
+      "options": [
+        "الف) این برگ‌ها «مرور/آزمون جامع» باشند (منطقی، چون به امتحانات نهایی و کنکور نزدیک‌اند).",
+        "ب) با بودجهٔ آزمون‌های ماز همان بازه پر شوند.",
+        "ج) فعلاً حذف شوند و فقط ۱۲ دوره ساخته شود."
+      ],
+      "status": "open"
+    },
+    {
+      "id": "B5",
+      "title": "نقص‌های خودِ پوستر",
+      "detail": "۱۸ مورد در docs/01 با علامت ⚠️/❗ ثبت شده: تناقض ۱۳/۲۰ آذر، تکرار متن مرحلهٔ ۷ در ۸، «مرور حافظیات» بدون موضوع، جامع اول بدون شماره، جمله‌های بریده در کادر NO و جامع دوم، هم‌پوشانی زیست دهم ردیف ۱ و ۲، تکرار فیزیک دوازدهم فصل ۲ در ردیف ۵ و ۶، «فصل‌های ۱ و ۲» بدون پایه در شیمی ردیف ۹.",
+      "status": "open",
+      "note": "هیچ‌کدام خودکار اصلاح نشده‌اند؛ اصلاح بدون تأیید = جعل منبع."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "rescue/AGENTS.md",
+      "status": "done"
+    },
+    {
+      "path": "rescue/STATE.json",
+      "status": "done"
+    },
+    {
+      "path": "rescue/NEXT.md",
+      "status": "done"
+    },
+    {
+      "path": "rescue/docs/00-analysis-and-decisions.md",
+      "status": "done"
+    },
+    {
+      "path": "rescue/docs/01-brochure-transcription.md",
+      "status": "done",
+      "note": "۲۰۲ خط؛ ۴۸ سلول ماتریس + ۱۴ تاریخ + ۵ جامع + نوارها"
+    },
+    {
+      "path": "rescue/docs/02-engine-contract.md",
+      "status": "done"
+    },
+    {
+      "path": "rescue/docs/03-lessons-and-traps.md",
+      "status": "done",
+      "note": "۱۵ تلهٔ ریپو + ۱۰ تلهٔ این پوشه"
+    },
+    {
+      "path": "rescue/docs/10-reproducibility.md",
+      "status": "done"
+    },
+    {
+      "path": "rescue/data/stages.json",
+      "status": "done"
+    },
+    {
+      "path": "rescue/data/curriculum-matrix.json",
+      "status": "done"
+    },
+    {
+      "path": "rescue/data/curriculum-reference.json",
+      "status": "done"
+    },
+    {
+      "path": "rescue/schemas/",
+      "status": "done",
+      "note": "۵ schema"
+    },
+    {
+      "path": "rescue/engine/contract.py",
+      "status": "done",
+      "note": "قانون فرمول ۲۷/۴۷/۴۹۵ + اعتبارسنج"
+    },
+    {
+      "path": "rescue/engine/calendar.py",
+      "status": "done",
+      "note": "۲۸ برگ هفتگی، همه ✅"
+    },
+    {
+      "path": "rescue/engine/plan.py",
+      "status": "not_started",
+      "note": "تولید باکس — بسته به B1..B3"
+    },
+    {
+      "path": "rescue/scripts/verify_reading.py",
+      "status": "done",
+      "note": "PASS"
+    },
+    {
+      "path": "rescue/scripts/render_tiles.py",
+      "status": "done",
+      "note": "۱۳+ tile، تست‌شده"
+    },
+    {
+      "path": "rescue/scripts/check_data.py",
+      "status": "done",
+      "note": "۱۷ بررسی، PASS"
+    },
+    {
+      "path": "rescue/scripts/test_negative.py",
+      "status": "done",
+      "note": "۷ تزریق، همه شناسایی — و یک باگ واقعی در خودش پیدا کرد"
+    },
+    {
+      "path": "rescue/scripts/check_scope.py",
+      "status": "done",
+      "note": "با تست مثبت/منفی؛ دامنه پاک"
+    },
+    {
+      "path": "rescue/out/",
+      "status": "empty",
+      "note": "عمداً خالی (kill-switch)"
+    }
+  ],
+  "reading_proof": {
+    "text_layer_chars": 0,
+    "failed_tool": "pymupdf (گلیف‌ها ناقص/تخریب‌شده رندر می‌شد؛ اعداد قابل اعتماد نبودند)",
+    "working_tool": "pdfium (pypdfium2) + tile cropping",
+    "pages": 2,
+    "cells_transcribed": 60,
+    "markers": {
+      "verified": 56,
+      "uncertain": 21,
+      "unknown": 2,
+      "note": "شمارش grep روی docs/01؛ ❓ فقط دو مورد (واژه‌های مخدوش) و در دادهٔ ماشینی هیچ‌کدام استفاده نشده"
+    },
+    "second_pass": {
+      "reason": "خوانش اول مخرج برچسب‌های «نسبت تست در کنکور» را ندیده بود",
+      "result": "مخرج‌ها کشف شد: زیست ۴۵ · ریاضی ۳۰ · فیزیک ۳۰ · شیمی ۳۵ · زمین ۱۵",
+      "verified_columns": "۱۲۰ برچسب در ۵ ستون بازخوانی و ثبت شد"
+    },
+    "corrections_made": [
+      "ادعای «ریاضی دوازدهم فصل ۶ ندارد» غلط بود؛ ۷ فصل دارد (۶=هندسه ص۱۲۱–۱۴۲، ۷=احتمال ص۱۴۳–۱۴۸)",
+      "فاصلهٔ ۱۸ دی→۹ بهمن ۲۱ روز است نه ۲۲",
+      "همهٔ ۱۴ تاریخ جمعه‌اند (تأیید با jdatetime)",
+      "برچسب‌های تست: الگوی «نسبت تا مخرج» نه «تا عدد تصادفی»"
+    ],
+    "honesty_note": "هر ادعایی که در خوانش اول اشتباه بود، در docs/01 با علامت «اصلاحیه» مانده است؛ پاک نشد."
+  },
+  "next_actions": [
+    "منتظر پاسخ کاربر به ۴ پرسش باز (NEXT.md §۲)",
+    "پس از پاسخ: پر کردن data/budget.json و باز کردن engine/",
+    "نوشتن check_stages.py / check_matrix.py / check_style.py با تست منفی"
+  ],
+  "verification_log": [
+    {
+      "cmd": "python3 rescue/scripts/verify_reading.py",
+      "result": "PASS (۵ بررسی)"
+    },
+    {
+      "cmd": "python3 rescue/scripts/check_data.py",
+      "result": "PASS (۱۷ بررسی، ۰ خطا، ۱ هشدار عمدی: زمین)"
+    },
+    {
+      "cmd": "python3 rescue/scripts/test_negative.py",
+      "result": "PASS (۷/۷ تزریق شناسایی شد)"
+    },
+    {
+      "cmd": "python3 rescue/scripts/check_scope.py",
+      "result": "PASS (فقط rescue/ + .gitignore)"
+    },
+    {
+      "cmd": "python3 rescue/engine/calendar.py",
+      "result": "PASS (۲۸ برگ، همه جمعه/شنبه/پنجشنبه درست)"
+    },
+    {
+      "cmd": "python3 rescue/engine/contract.py",
+      "result": "PASS (۲۷=۲۷، ۴۷ ساعت، ۴۹۵ تست)"
+    }
+  ]
+}
