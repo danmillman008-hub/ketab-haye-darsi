@@ -54,6 +54,26 @@ CASES = [
         "file": "curriculum-reference.json",
         "mutate": lambda d: d["books"][2].pop("sha256"),
     },
+    # --- دو تزریق زیر از خطای واقعیِ خوانش دوم آمدند -----------------
+    # خوانش دوم ستون زیست ۱۱ مقدار داشت (یکی جا افتاده بود) و هیچ چکی
+    # آن را نگرفت. این تزریق همان حالت را بازمی‌سازد.
+    {
+        "name": "ستون زیست با ۱۱ مقدار (یک ردیف جا افتاده) باید رد شود",
+        "file": "curriculum-matrix.json",
+        "mutate": lambda d: d["kurkon_test_share_labels"]["زیست‌شناسی"].pop("7"),
+    },
+    {
+        "name": "ستون فیزیک با مخرج ناهمگون باید رد شود",
+        "file": "curriculum-matrix.json",
+        "mutate": lambda d: d["kurkon_test_share_labels"]["فیزیک"].__setitem__("3", "۳ تا ۲۵"),
+    },
+    # بازه‌فروکاستن: «۴ الی ۵ تا ۴۵» به «۴ تا ۴۵» تنزل داده شود.
+    # این همان خطای خوانش دوم است؛ باید به‌عنوان کاهش اطلاعات گرفته شود.
+    {
+        "name": "فروکاستن بازهٔ «الی» به کف آن باید رد شود",
+        "file": "curriculum-matrix.json",
+        "mutate": lambda d: d["kurkon_test_share_labels"]["زیست‌شناسی"].__setitem__("3", "۴ تا ۴۵"),
+    },
 ]
 
 

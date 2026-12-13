@@ -55,6 +55,16 @@ def jalali(s: str):
     return jdatetime.date(y, m, d)
 
 
+def state_zamin_excluded() -> bool:
+    """آیا STATE.json صریحاً می‌گوید زمین‌شناسی حذف شده است؟"""
+    try:
+        st = json.loads((ROOT / "STATE.json").read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    decision = (st.get("scope_decisions") or {}).get("zamin_excluded")
+    return bool(decision and decision.get("decided_by") == "user" and decision.get("value") is True)
+
+
 def main() -> int:
     try:
         import jdatetime  # noqa: F401
@@ -141,6 +151,75 @@ def main() -> int:
         ]
         check(not uncertain, "هر سلول uncertain دلیل (flag) دارد", f"بدون دلیل: {uncertain}")
 
+        # ---------------------------------------------------------------
+        # بررسی ساختاری برچسب‌های آبی «نسبت تست در کنکور».
+        # این بررسی اضافه شد چون خوانش دوم زیست فقط ۱۱ مقدار داشت و هیچ
+        # چکی آن را نگرفت (خطای حذف، نه خطای مقدار). حالا هر ستون باید
+        # دقیقاً ۱۲ کلید با شمارهٔ ۱..۱۲ داشته باشد و هر مقدار به مخرج
+        # همان ستون ختم شود.
+        # ---------------------------------------------------------------
+        labels = matrix.get("kurkon_test_share_labels") or {}
+        if labels:
+            check(len(labels) == 5, f"۵ ستون برچسب نسبت تست", f"{len(labels)} ستون")
+            for col, series in labels.items():
+                keys = sorted(series, key=lambda k: int(k)) if all(k.isdigit() for k in series) else []
+                check(
+                    keys == [str(i) for i in range(1, 13)],
+                    f"ستون «{col}» هر ۱۲ کلید ۱..۱۲ را دارد",
+                    f"ستون «{col}» کلیدهایش {keys} است، نه ۱..۱۲ — یعنی یک مقدار جا افتاده یا تکرار شده",
+                )
+                dens = sorted({v.split("تا")[-1].strip() for v in series.values()})
+                check(
+                    len(dens) == 1,
+                    f"ستون «{col}» یک مخرج ثابت دارد ({dens[0] if dens else '?'})",
+                    f"ستون «{col}» چند مخرج دارد: {dens}",
+                )
+                # بازه‌ها نباید به کف خود فرو کاسته شده باشند.
+                # خطای واقعی خوانش دوم: «۴ الی ۵ تا ۴۵» به «۴ تا ۴۵» تنزل کرد.
+                # معیار: هر ستون باید دست‌کم یک بازهٔ «الی» داشته باشد (در
+                # پوستر ۱۹ بازه از ۶۰ برچسب وجود دارد)، و تعداد بازه‌ها
+                # نباید از حد پایهٔ ثبت‌شده کمتر شود.
+                ranges = {k: v for k, v in series.items() if "الی" in v}
+                floor = (matrix.get("share_label_ranges_floor") or {}).get(col)
+                if floor is None:
+                    check(False, f"ستون «{col}» حد پایهٔ بازه‌ها ثبت شده", f"ستون «{col}» در share_label_ranges_floor نیست")
+                else:
+                    check(
+                        len(ranges) >= floor,
+                        f"ستون «{col}» بازه‌های «الی» را حفظ کرده ({len(ranges)} ≥ {floor})",
+                        f"ستون «{col}» فقط {len(ranges)} بازه دارد ولی حد پایه {floor} است — بازه‌ای به کف خود فرو کاسته شده",
+                    )
+
+        # ---------------------------------------------------------------
+        # chapters_by_grade: بدون این نقشه، صفحه‌شماری بی‌اعتبار است.
+        # آرایهٔ grades × chapters مجموعه‌ای است و ۲۹ سلول از ۴۴ سلول را
+        # برای محاسبهٔ صفحه بی‌اعتبار می‌کرد (ضرب دکارتی غلط).
+        # ---------------------------------------------------------------
+        bad_cbg = []
+        for row in matrix["rows"]:
+            for col in cols:
+                cell = row[col]
+                active = matrix.get("columns_active_rtl")
+                cbg = cell.get("chapters_by_grade", "__missing__")
+                if active and col not in active:
+                    continue
+                if cbg == "__missing__":
+                    bad_cbg.append((row["stage"], col, "کلید ندارد"))
+                    continue
+                if row["stage"] == 12:
+                    continue  # ردیف جامع، محتوای تازه ندارد
+                if not isinstance(cbg, dict) or not cbg:
+                    bad_cbg.append((row["stage"], col, "تهی است"))
+                    continue
+                flat = [ch for chs in cbg.values() for ch in chs]
+                listed = {c for c in (cell.get("chapters") or []) if isinstance(c, int)}
+                # chapters_by_grade باید ابرمجموعهٔ chapters باشد، نه مساوی آن:
+                # فصل‌هایی که فقط «مرور» می‌شوند (مثل مرور گیاهی دهم) در
+                # chapters نیامده‌اند ولی در نقشهٔ پایه→فصل باید باشند.
+                if not listed.issubset(set(flat)):
+                    bad_cbg.append((row["stage"], col, f"chapters={sorted(listed)} ولی نقشه فقط {sorted(set(flat))}"))
+        check(not bad_cbg, "chapters هر سلول زیرمجموعهٔ chapters_by_grade است", f"ناسازگار: {bad_cbg}")
+
     print("\n== ۵) مرجع کتاب‌ها ==")
     ref = load("curriculum-reference.json")
     if ref:
@@ -150,9 +229,15 @@ def main() -> int:
         check(not no_hash, "همهٔ کتاب‌ها SHA-256 دارند", f"بدون هش: {no_hash}")
         no_drive = [b["key"] for b in books if not b.get("drive_id")]
         check(not no_drive, "همهٔ کتاب‌ها Drive ID دارند", f"بدون شناسه: {no_drive}")
+        # B2 بسته شد: کاربر صریحاً گفت زمین‌شناسی لازم نیست. پس نبودِ کتاب
+        # زمین هشدار نیست؛ ولی باید *ثبت* شود که آگاهانه حذف شده، نه این‌که
+        # کسی فراموش کرده باشد.
         zoology = [k for k in books if k["key"].startswith("z")]
-        if not zoology:
-            warnings.append("زمین‌شناسی در مرجع کتاب‌ها نیست (blocker B2).")
+        excluded = state_zamin_excluded()
+        if excluded and zoology:
+            problems.append("زمین‌شناسی حذف شده ولی کتاب زمین در مرجع هست — تصمیم و داده ناسازگارند")
+        if not excluded and not zoology:
+            warnings.append("زمین‌شناسی نه حذف شده و نه کتابش موجود است (blocker B2 باز است).")
 
     print("\n== ۶) هیچ خروجی‌ای نباید ساخته شده باشد ==")
     out = ROOT / "out"
