@@ -83,15 +83,25 @@ def validate_week(boxes: list[dict]) -> None:
         if seen != set(expected):
             raise ContractError(f"درس‌های روز {DAYS[day]} باید {expected} باشند، هست {seen}")
 
-        # قانون ۵: مطالعه/درسنامه قبل از اولین تست همان درس
+        # قانون ۵: مطالعه/درسنامه قبل از اولین تست همان درس **در همان روز**.
+        # ⚠️ اصلاح: نسخهٔ اول این قانون می‌گفت هر درس باید هر روز باکس مطالعه
+        # داشته باشد — ولی برنامهٔ واقعی ریپو این‌طور نیست (ریاضی فقط شنبه و
+        # فیزیک فقط یکشنبه باکس مطالعه دارد؛ بقیهٔ روزها دو باکس تست‌اند).
+        # آن نسخه روی برگ واقعی ۱۴۰۵-۱۱-۰۹ می‌شکست. قانون درست:
+        #   * اگر درسی در روزی باکس مطالعه دارد، باید پیش از تست‌هایش باشد.
+        #   * هر درس باید **در کل هفته** حداقل یک باکس مطالعه داشته باشد.
         for subject in expected:
             subj = [b for b in day_boxes if b["subject"].startswith(subject)]
             first_study = next((i for i, b in enumerate(subj) if b["tests"] == 0), None)
             first_test = next((i for i, b in enumerate(subj) if b["tests"] > 0), None)
-            if first_study is None:
-                raise ContractError(f"درس {subject} در روز {DAYS[day]} باکس مطالعه ندارد")
-            if first_test is not None and first_study > first_test:
+            if first_study is not None and first_test is not None and first_study > first_test:
                 raise ContractError(f"در {subject} روز {DAYS[day]} تست قبل از مطالعه آمده")
+
+    # قانون ۵ب: هر درس در کل هفته حداقل یک باکس مطالعه دارد
+    for subject in RULES:
+        subj = [b for b in boxes if b["subject"].startswith(subject)]
+        if not any(b["tests"] == 0 for b in subj):
+            raise ContractError(f"درس {subject} در کل هفته هیچ باکس مطالعه ندارد")
 
 
 def validate_reading_minimum(box: dict) -> None:
