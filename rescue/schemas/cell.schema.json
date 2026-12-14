@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "یک سلول ماتریس (درس × مرحله)",
+  "type": "object",
+  "required": ["text", "grades", "status"],
+  "properties": {
+    "text": {"type": "string", "minLength": 1},
+    "grades": {"type": ["array", "string"], "items": {"enum": [10, 11, 12]}},
+    "chapters": {"type": ["array", "string"], "items": {"anyOf": [{"type": "integer"}, {"type": "string"}]}},
+    "boundary": {"type": ["string", "null"]},
+    "status": {"enum": ["verified", "uncertain"]},
+    "flag": {"type": "string"},
+    "note": {"type": "string"}
+  },
+  "if": {"properties": {"status": {"const": "uncertain"}}},
+  "then": {"required": ["flag"]},
+  "additionalProperties": true
+}

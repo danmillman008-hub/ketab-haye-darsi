@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@deepseek-ai/libreoffice-kit": "^0.2.5"
+  }
+}

@@ -1,0 +1,1193 @@
+{
+ "$source": "استخراج فقط‌خواندنی از annual/SOURCE_QA.json (اثرانگشت صفحه/کلیدواژهٔ ریپو) در کامیت a98537fac90ea0eb169dc54dc21349d46fd70743.",
+ "sha256": "da2e3bc1ad38bd7281b4fa660320e944ce9623557589c652514efe1ee2d089fc",
+ "source_file": "annual/SOURCE_QA.json",
+ "repo_commit": "a98537fac90ea0eb169dc54dc21349d46fd70743",
+ "rows": [
+  {
+   "book": "c10",
+   "page": 98,
+   "anchor": "غلظت مولی"
+  },
+  {
+   "book": "c12",
+   "page": 37,
+   "anchor": "آسایش و رفاه"
+  },
+  {
+   "book": "c12",
+   "page": 44,
+   "anchor": "سفر"
+  },
+  {
+   "book": "c12",
+   "page": 61,
+   "anchor": "آبکاری"
+  },
+  {
+   "book": "c12",
+   "page": 62,
+   "anchor": "فرایند هال"
+  },
+  {
+   "book": "c12",
+   "page": 77,
+   "anchor": "شاره"
+  },
+  {
+   "book": "c12",
+   "page": 86,
+   "anchor": "واناد"
+  },
+  {
+   "book": "c12",
+   "page": 103,
+   "anchor": "آمونیاک"
+  },
+  {
+   "book": "c12",
+   "page": 111,
+   "anchor": "ارزش فناوری"
+  },
+  {
+   "book": "c11",
+   "page": 77,
+   "anchor": "غذای سالم"
+  },
+  {
+   "book": "p12",
+   "page": 15,
+   "anchor": "شتاب ثابت"
+  },
+  {
+   "book": "p12",
+   "page": 37,
+   "anchor": "اصطکاک"
+  },
+  {
+   "book": "p12",
+   "page": 44,
+   "anchor": "تکانه"
+  },
+  {
+   "book": "p12",
+   "page": 62,
+   "anchor": "مشخصه"
+  },
+  {
+   "book": "p12",
+   "page": 64,
+   "anchor": "موج عرضی"
+  },
+  {
+   "book": "p12",
+   "page": 76,
+   "anchor": "بازتاب"
+  },
+  {
+   "book": "p12",
+   "page": 112,
+   "anchor": "ساختار هسته"
+  },
+  {
+   "book": "p11",
+   "page": 45,
+   "anchor": "عوامل مؤثر"
+  },
+  {
+   "book": "p11",
+   "page": 85,
+   "anchor": "القای"
+  },
+  {
+   "book": "m12",
+   "page": 77,
+   "anchor": "مشتق"
+  },
+  {
+   "book": "m11",
+   "page": 25,
+   "anchor": "ترسیم"
+  },
+  {
+   "book": "m10",
+   "page": 94,
+   "anchor": "تابع"
+  },
+  {
+   "book": "b10",
+   "page": 2,
+   "anchor": "زیست"
+  },
+  {
+   "book": "b10",
+   "page": 7,
+   "anchor": "گسترهٔ"
+  },
+  {
+   "book": "b10",
+   "page": 11,
+   "anchor": "یاخته"
+  },
+  {
+   "book": "b10",
+   "page": 18,
+   "anchor": "ساختار"
+  },
+  {
+   "book": "b10",
+   "page": 25,
+   "anchor": "جذب"
+  },
+  {
+   "book": "b10",
+   "page": 30,
+   "anchor": "تنوع"
+  },
+  {
+   "book": "b10",
+   "page": 34,
+   "anchor": "سازوکار"
+  },
+  {
+   "book": "b10",
+   "page": 40,
+   "anchor": "تهویهٔ"
+  },
+  {
+   "book": "b10",
+   "page": 45,
+   "anchor": "تنوع"
+  },
+  {
+   "book": "b10",
+   "page": 48,
+   "anchor": "قلب"
+  },
+  {
+   "book": "b10",
+   "page": 55,
+   "anchor": "رگ"
+  },
+  {
+   "book": "b10",
+   "page": 61,
+   "anchor": "خون"
+  },
+  {
+   "book": "b10",
+   "page": 65,
+   "anchor": "تنوع"
+  },
+  {
+   "book": "b10",
+   "page": 70,
+   "anchor": "هم"
+  },
+  {
+   "book": "b10",
+   "page": 73,
+   "anchor": "تشکیل"
+  },
+  {
+   "book": "b10",
+   "page": 76,
+   "anchor": "تنوع"
+  },
+  {
+   "book": "b10",
+   "page": 80,
+   "anchor": "یاختهٔ"
+  },
+  {
+   "book": "b10",
+   "page": 86,
+   "anchor": "سامانهٔ"
+  },
+  {
+   "book": "b10",
+   "page": 90,
+   "anchor": "ساختار"
+  },
+  {
+   "book": "b10",
+   "page": 98,
+   "anchor": "تغذیهٔ"
+  },
+  {
+   "book": "b10",
+   "page": 102,
+   "anchor": "جانداران"
+  },
+  {
+   "book": "b10",
+   "page": 105,
+   "anchor": "انتقال"
+  },
+  {
+   "book": "b11",
+   "page": 2,
+   "anchor": "یاخته"
+  },
+  {
+   "book": "b11",
+   "page": 9,
+   "anchor": "دستگاه"
+  },
+  {
+   "book": "b11",
+   "page": 20,
+   "anchor": "گیرنده"
+  },
+  {
+   "book": "b11",
+   "page": 23,
+   "anchor": "حواس"
+  },
+  {
+   "book": "b11",
+   "page": 33,
+   "anchor": "گیرنده"
+  },
+  {
+   "book": "b11",
+   "page": 38,
+   "anchor": "استخوان"
+  },
+  {
+   "book": "b11",
+   "page": 45,
+   "anchor": "ماهیچه"
+  },
+  {
+   "book": "b11",
+   "page": 54,
+   "anchor": "ارتباط"
+  },
+  {
+   "book": "b11",
+   "page": 56,
+   "anchor": "غدد"
+  },
+  {
+   "book": "b11",
+   "page": 64,
+   "anchor": "خط"
+  },
+  {
+   "book": "b11",
+   "page": 66,
+   "anchor": "خط"
+  },
+  {
+   "book": "b11",
+   "page": 72,
+   "anchor": "دفاع"
+  },
+  {
+   "book": "b11",
+   "page": 80,
+   "anchor": "فام"
+  },
+  {
+   "book": "b11",
+   "page": 84,
+   "anchor": "رشتمان"
+  },
+  {
+   "book": "b11",
+   "page": 92,
+   "anchor": "کاستمان"
+  },
+  {
+   "book": "b11",
+   "page": 98,
+   "anchor": "تولیدمثل"
+  },
+  {
+   "book": "b11",
+   "page": 102,
+   "anchor": "تولیدمثل"
+  },
+  {
+   "book": "b11",
+   "page": 108,
+   "anchor": "رشد"
+  },
+  {
+   "book": "b11",
+   "page": 115,
+   "anchor": "تولیدمثل"
+  },
+  {
+   "book": "b11",
+   "page": 120,
+   "anchor": "تولیدمثل"
+  },
+  {
+   "book": "b11",
+   "page": 124,
+   "anchor": "تولیدمثل"
+  },
+  {
+   "book": "b11",
+   "page": 130,
+   "anchor": "از"
+  },
+  {
+   "book": "b11",
+   "page": 138,
+   "anchor": "تنظیم"
+  },
+  {
+   "book": "b11",
+   "page": 146,
+   "anchor": "پاسخ"
+  },
+  {
+   "book": "b12",
+   "page": 2,
+   "anchor": "نوکلئیک"
+  },
+  {
+   "book": "b12",
+   "page": 9,
+   "anchor": "همانندسازی"
+  },
+  {
+   "book": "b12",
+   "page": 15,
+   "anchor": "پروتئین"
+  },
+  {
+   "book": "b12",
+   "page": 22,
+   "anchor": "رونویسی"
+  },
+  {
+   "book": "b12",
+   "page": 27,
+   "anchor": "به"
+  },
+  {
+   "book": "b12",
+   "page": 33,
+   "anchor": "تنظیم"
+  },
+  {
+   "book": "b12",
+   "page": 38,
+   "anchor": "مفاهیم"
+  },
+  {
+   "book": "b12",
+   "page": 42,
+   "anchor": "انواع"
+  },
+  {
+   "book": "b12",
+   "page": 48,
+   "anchor": "تغییر"
+  },
+  {
+   "book": "b12",
+   "page": 53,
+   "anchor": "تغییر"
+  },
+  {
+   "book": "b12",
+   "page": 57,
+   "anchor": "تغییر"
+  },
+  {
+   "book": "b12",
+   "page": 64,
+   "anchor": "تأمین"
+  },
+  {
+   "book": "b12",
+   "page": 69,
+   "anchor": "اکسایش"
+  },
+  {
+   "book": "b12",
+   "page": 73,
+   "anchor": "زیستن"
+  },
+  {
+   "book": "b12",
+   "page": 78,
+   "anchor": "فتوسنتز"
+  },
+  {
+   "book": "b12",
+   "page": 82,
+   "anchor": "واکنش"
+  },
+  {
+   "book": "b12",
+   "page": 86,
+   "anchor": "فتوسنتز"
+  },
+  {
+   "book": "b12",
+   "page": 92,
+   "anchor": "مهندسی"
+  },
+  {
+   "book": "b12",
+   "page": 97,
+   "anchor": "مهندسی"
+  },
+  {
+   "book": "b12",
+   "page": 101,
+   "anchor": "کاربردهای"
+  },
+  {
+   "book": "b12",
+   "page": 108,
+   "anchor": "اساس"
+  },
+  {
+   "book": "b12",
+   "page": 115,
+   "anchor": "انتخاب"
+  },
+  {
+   "book": "b12",
+   "page": 121,
+   "anchor": "ارتباط"
+  },
+  {
+   "book": "m10",
+   "page": 2,
+   "anchor": "مجموعه"
+  },
+  {
+   "book": "m10",
+   "page": 8,
+   "anchor": "متمم"
+  },
+  {
+   "book": "m10",
+   "page": 14,
+   "anchor": "الگو"
+  },
+  {
+   "book": "m10",
+   "page": 21,
+   "anchor": "دنباله"
+  },
+  {
+   "book": "m10",
+   "page": 29,
+   "anchor": "نسبت"
+  },
+  {
+   "book": "m10",
+   "page": 36,
+   "anchor": "دایرهٔ"
+  },
+  {
+   "book": "m10",
+   "page": 42,
+   "anchor": "روابط"
+  },
+  {
+   "book": "m10",
+   "page": 48,
+   "anchor": "ریشه"
+  },
+  {
+   "book": "m10",
+   "page": 54,
+   "anchor": "ریشهٔ"
+  },
+  {
+   "book": "m10",
+   "page": 59,
+   "anchor": "توان"
+  },
+  {
+   "book": "m10",
+   "page": 62,
+   "anchor": "عبارت"
+  },
+  {
+   "book": "m10",
+   "page": 70,
+   "anchor": "معادلهٔ"
+  },
+  {
+   "book": "m10",
+   "page": 78,
+   "anchor": "سهمی"
+  },
+  {
+   "book": "m10",
+   "page": 83,
+   "anchor": "تعیین"
+  },
+  {
+   "book": "m10",
+   "page": 95,
+   "anchor": "مفهوم"
+  },
+  {
+   "book": "m10",
+   "page": 101,
+   "anchor": "دامنه"
+  },
+  {
+   "book": "m10",
+   "page": 109,
+   "anchor": "انواع"
+  },
+  {
+   "book": "m10",
+   "page": 119,
+   "anchor": "شمارش"
+  },
+  {
+   "book": "m10",
+   "page": 127,
+   "anchor": "جایگشت"
+  },
+  {
+   "book": "m10",
+   "page": 133,
+   "anchor": "ترکیب"
+  },
+  {
+   "book": "m10",
+   "page": 142,
+   "anchor": "احتمال"
+  },
+  {
+   "book": "m10",
+   "page": 152,
+   "anchor": "آمار"
+  },
+  {
+   "book": "m10",
+   "page": 159,
+   "anchor": "متغیر"
+  },
+  {
+   "book": "m11",
+   "page": 2,
+   "anchor": "هندسهٔ"
+  },
+  {
+   "book": "m11",
+   "page": 11,
+   "anchor": "معادله"
+  },
+  {
+   "book": "m11",
+   "page": 19,
+   "anchor": "معادلات"
+  },
+  {
+   "book": "m11",
+   "page": 26,
+   "anchor": "ترسیم"
+  },
+  {
+   "book": "m11",
+   "page": 31,
+   "anchor": "استدلال"
+  },
+  {
+   "book": "m11",
+   "page": 42,
+   "anchor": "تشابه"
+  },
+  {
+   "book": "m11",
+   "page": 48,
+   "anchor": "انواع"
+  },
+  {
+   "book": "m11",
+   "page": 57,
+   "anchor": "وارون"
+  },
+  {
+   "book": "m11",
+   "page": 65,
+   "anchor": "اعمال"
+  },
+  {
+   "book": "m11",
+   "page": 72,
+   "anchor": "واحدهای"
+  },
+  {
+   "book": "m11",
+   "page": 77,
+   "anchor": "روابط"
+  },
+  {
+   "book": "m11",
+   "page": 88,
+   "anchor": "توابع"
+  },
+  {
+   "book": "m11",
+   "page": 96,
+   "anchor": "تابع"
+  },
+  {
+   "book": "m11",
+   "page": 105,
+   "anchor": "تابع"
+  },
+  {
+   "book": "m11",
+   "page": 115,
+   "anchor": "نمودار"
+  },
+  {
+   "book": "m11",
+   "page": 120,
+   "anchor": "فرایندهای"
+  },
+  {
+   "book": "m11",
+   "page": 128,
+   "anchor": "محاسبهٔ"
+  },
+  {
+   "book": "m11",
+   "page": 137,
+   "anchor": "پیوستگی"
+  },
+  {
+   "book": "m11",
+   "page": 144,
+   "anchor": "احتمال"
+  },
+  {
+   "book": "m11",
+   "page": 153,
+   "anchor": "آمار"
+  },
+  {
+   "book": "m12",
+   "page": 2,
+   "anchor": "توابع"
+  },
+  {
+   "book": "m12",
+   "page": 11,
+   "anchor": "ترکیب"
+  },
+  {
+   "book": "m12",
+   "page": 24,
+   "anchor": "تابع"
+  },
+  {
+   "book": "m12",
+   "page": 32,
+   "anchor": "تناوب"
+  },
+  {
+   "book": "m12",
+   "page": 42,
+   "anchor": "دو برابر"
+  },
+  {
+   "book": "m12",
+   "page": 50,
+   "anchor": "حد"
+  },
+  {
+   "book": "m12",
+   "page": 58,
+   "anchor": "حد"
+  },
+  {
+   "book": "m12",
+   "page": 66,
+   "anchor": "مفهوم"
+  },
+  {
+   "book": "m12",
+   "page": 93,
+   "anchor": "آهنگ"
+  },
+  {
+   "book": "m12",
+   "page": 102,
+   "anchor": "اکسترمم"
+  },
+  {
+   "book": "m12",
+   "page": 113,
+   "anchor": "بهینه"
+  },
+  {
+   "book": "m12",
+   "page": 122,
+   "anchor": "تفکر"
+  },
+  {
+   "book": "m12",
+   "page": 134,
+   "anchor": "دایره"
+  },
+  {
+   "book": "m12",
+   "page": 144,
+   "anchor": "قانون"
+  },
+  {
+   "book": "p10",
+   "page": 2,
+   "anchor": "فیزیک"
+  },
+  {
+   "book": "p10",
+   "page": 5,
+   "anchor": "مدل"
+  },
+  {
+   "book": "p10",
+   "page": 6,
+   "anchor": "کمیت"
+  },
+  {
+   "book": "p10",
+   "page": 7,
+   "anchor": "دستگاه"
+  },
+  {
+   "book": "p10",
+   "page": 14,
+   "anchor": "دقت"
+  },
+  {
+   "book": "p10",
+   "page": 16,
+   "anchor": "چگالی"
+  },
+  {
+   "book": "p10",
+   "page": 19,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p10",
+   "page": 24,
+   "anchor": "حالت"
+  },
+  {
+   "book": "p10",
+   "page": 28,
+   "anchor": "نیروهای"
+  },
+  {
+   "book": "p10",
+   "page": 32,
+   "anchor": "فشار"
+  },
+  {
+   "book": "p10",
+   "page": 40,
+   "anchor": "شناوری"
+  },
+  {
+   "book": "p10",
+   "page": 43,
+   "anchor": "شاره"
+  },
+  {
+   "book": "p10",
+   "page": 48,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p10",
+   "page": 54,
+   "anchor": "انرژی"
+  },
+  {
+   "book": "p10",
+   "page": 55,
+   "anchor": "کار"
+  },
+  {
+   "book": "p10",
+   "page": 61,
+   "anchor": "کار"
+  },
+  {
+   "book": "p10",
+   "page": 64,
+   "anchor": "کار"
+  },
+  {
+   "book": "p10",
+   "page": 68,
+   "anchor": "پایستگی"
+  },
+  {
+   "book": "p10",
+   "page": 71,
+   "anchor": "کار"
+  },
+  {
+   "book": "p10",
+   "page": 73,
+   "anchor": "توان"
+  },
+  {
+   "book": "p10",
+   "page": 78,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p10",
+   "page": 84,
+   "anchor": "دما"
+  },
+  {
+   "book": "p10",
+   "page": 87,
+   "anchor": "انبساط"
+  },
+  {
+   "book": "p10",
+   "page": 96,
+   "anchor": "گرما"
+  },
+  {
+   "book": "p10",
+   "page": 103,
+   "anchor": "تغییر"
+  },
+  {
+   "book": "p10",
+   "page": 111,
+   "anchor": "انتقال"
+  },
+  {
+   "book": "p10",
+   "page": 118,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p11",
+   "page": 2,
+   "anchor": "بار"
+  },
+  {
+   "book": "p11",
+   "page": 3,
+   "anchor": "پایستگی"
+  },
+  {
+   "book": "p11",
+   "page": 5,
+   "anchor": "قانون"
+  },
+  {
+   "book": "p11",
+   "page": 10,
+   "anchor": "میدان"
+  },
+  {
+   "book": "p11",
+   "page": 11,
+   "anchor": "میدان"
+  },
+  {
+   "book": "p11",
+   "page": 16,
+   "anchor": "خطوط"
+  },
+  {
+   "book": "p11",
+   "page": 20,
+   "anchor": "انرژی"
+  },
+  {
+   "book": "p11",
+   "page": 22,
+   "anchor": "پتانسیل"
+  },
+  {
+   "book": "p11",
+   "page": 25,
+   "anchor": "توزیع"
+  },
+  {
+   "book": "p11",
+   "page": 28,
+   "anchor": "خازن"
+  },
+  {
+   "book": "p11",
+   "page": 33,
+   "anchor": "انرژی"
+  },
+  {
+   "book": "p11",
+   "page": 36,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p11",
+   "page": 40,
+   "anchor": "جریان"
+  },
+  {
+   "book": "p11",
+   "page": 43,
+   "anchor": "مقاومت"
+  },
+  {
+   "book": "p11",
+   "page": 45,
+   "anchor": "عوامل"
+  },
+  {
+   "book": "p11",
+   "page": 50,
+   "anchor": "نیروی"
+  },
+  {
+   "book": "p11",
+   "page": 53,
+   "anchor": "توان"
+  },
+  {
+   "book": "p11",
+   "page": 55,
+   "anchor": "ترکیب"
+  },
+  {
+   "book": "p11",
+   "page": 62,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p11",
+   "page": 66,
+   "anchor": "قطب"
+  },
+  {
+   "book": "p11",
+   "page": 67,
+   "anchor": "میدان"
+  },
+  {
+   "book": "p11",
+   "page": 71,
+   "anchor": "نیروی"
+  },
+  {
+   "book": "p11",
+   "page": 73,
+   "anchor": "نیروی"
+  },
+  {
+   "book": "p11",
+   "page": 76,
+   "anchor": "میدان"
+  },
+  {
+   "book": "p11",
+   "page": 83,
+   "anchor": "ویژگی"
+  },
+  {
+   "book": "p11",
+   "page": 87,
+   "anchor": "قانون"
+  },
+  {
+   "book": "p11",
+   "page": 91,
+   "anchor": "قانون"
+  },
+  {
+   "book": "p11",
+   "page": 93,
+   "anchor": "القاگرها"
+  },
+  {
+   "book": "p11",
+   "page": 97,
+   "anchor": "جریان"
+  },
+  {
+   "book": "p11",
+   "page": 100,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p12",
+   "page": 2,
+   "anchor": "شناخت"
+  },
+  {
+   "book": "p12",
+   "page": 13,
+   "anchor": "حرکت"
+  },
+  {
+   "book": "p12",
+   "page": 15,
+   "anchor": "حرکت"
+  },
+  {
+   "book": "p12",
+   "page": 22,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p12",
+   "page": 28,
+   "anchor": "قوانین"
+  },
+  {
+   "book": "p12",
+   "page": 33,
+   "anchor": "نیروهای"
+  },
+  {
+   "book": "p12",
+   "page": 46,
+   "anchor": "نیروی"
+  },
+  {
+   "book": "p12",
+   "page": 50,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p12",
+   "page": 54,
+   "anchor": "نوسان"
+  },
+  {
+   "book": "p12",
+   "page": 55,
+   "anchor": "حرکت"
+  },
+  {
+   "book": "p12",
+   "page": 58,
+   "anchor": "انرژی"
+  },
+  {
+   "book": "p12",
+   "page": 60,
+   "anchor": "تشدید"
+  },
+  {
+   "book": "p12",
+   "page": 61,
+   "anchor": "موج"
+  },
+  {
+   "book": "p12",
+   "page": 81,
+   "anchor": "شکست"
+  },
+  {
+   "book": "p12",
+   "page": 89,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "p12",
+   "page": 96,
+   "anchor": "فوتون"
+  },
+  {
+   "book": "p12",
+   "page": 99,
+   "anchor": "طیف"
+  },
+  {
+   "book": "p12",
+   "page": 103,
+   "anchor": "مدل"
+  },
+  {
+   "book": "p12",
+   "page": 110,
+   "anchor": "لیزر"
+  },
+  {
+   "book": "p12",
+   "page": 112,
+   "anchor": "ساختار"
+  },
+  {
+   "book": "p12",
+   "page": 115,
+   "anchor": "پرتوزایی"
+  },
+  {
+   "book": "p12",
+   "page": 122,
+   "anchor": "پرسش"
+  },
+  {
+   "book": "c10",
+   "page": 1,
+   "anchor": "کیهان"
+  },
+  {
+   "book": "c10",
+   "page": 47,
+   "anchor": "ردپای"
+  },
+  {
+   "book": "c10",
+   "page": 85,
+   "anchor": "آب"
+  },
+  {
+   "book": "c11",
+   "page": 1,
+   "anchor": "قدر"
+  },
+  {
+   "book": "c11",
+   "page": 51,
+   "anchor": "در"
+  },
+  {
+   "book": "c11",
+   "page": 99,
+   "anchor": "پوشاک"
+  },
+  {
+   "book": "c12",
+   "page": 1,
+   "anchor": "مولکول"
+  },
+  {
+   "book": "c12",
+   "page": 37,
+   "anchor": "آسایش"
+  },
+  {
+   "book": "c12",
+   "page": 67,
+   "anchor": "شیمی"
+  },
+  {
+   "book": "c12",
+   "page": 91,
+   "anchor": "شیمی"
+  }
+ ]
+}

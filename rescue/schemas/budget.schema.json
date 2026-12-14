@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rescue/data/budget.json — قرارداد ساعت/تست هر دوره (فعلاً وجود ندارد؛ فقط قالب)",
+  "description": "این فایل تا وقتی B1 حل نشود ساخته نمی‌شود. اگر ساخته شد، این قالب اجباری است.",
+  "type": "object",
+  "required": ["contract_version", "source", "stages"],
+  "properties": {
+    "contract_version": {"type": "integer"},
+    "source": {
+      "type": "object",
+      "required": ["kind", "confirmed_by_user"],
+      "properties": {
+        "kind": {"enum": ["repo_formula", "lighter_first_stages", "maz_official", "mixed"]},
+        "confirmed_by_user": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "stages": {
+      "type": "array", "minItems": 12, "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["no", "weeks", "boxes_per_week", "hours_per_week", "tests_per_week"],
+        "properties": {
+          "no": {"type": "integer"},
+          "weeks": {"type": "integer", "minimum": 1},
+          "boxes_per_week": {"type": "integer"},
+          "hours_per_week": {"type": "integer"},
+          "tests_per_week": {"type": "integer"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
