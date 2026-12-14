@@ -255,7 +255,18 @@ def render_one(item: dict) -> Path:
             if half:
                 render_exam_card(meta, week)
         else:
-            # مرحلهٔ ۱ (نقطهٔ صفر): پنجرهٔ مطالعه ندارد — فقط برگ آزمون.
+            # مرحلهٔ ۱ (نقطهٔ صفر): پنجرهٔ مطالعه ندارد — محتوا از خودِ پوستر،
+            # نه یک برگِ خالی. (پیش‌تر فقط یک جملهٔ مدیریتی رندر می‌شد.)
+            if item.get("panel"):
+                text(w.doc.add_paragraph(), item["panel"], 9)
+                gap(1)
+            diag = item.get("diagnostic") or {}
+            for s, t in diag.items():
+                if t:
+                    p = w.doc.add_paragraph()
+                    text(p, f"{s}: {t}", 9)
+            if diag:
+                gap(1)
             for note in item.get("notes", []):
                 text(w.doc.add_paragraph(), note, 9)
             gap(1)
@@ -277,6 +288,59 @@ def render_one(item: dict) -> Path:
     return out, sheets
 
 
+def write_readmes(built):
+    """ساختارِ اورجینالِ ریپو: ۱۲ پوشهٔ ماه (حتی خالی) + README در هر سطح."""
+    months = ["۰۱ - مهر", "۰۲ - آبان", "۰۳ - آذر", "۰۴ - دی", "۰۵ - بهمن",
+              "۰۶ - اسفند", "۰۷ - فروردین", "۰۸ - اردیبهشت", "۰۹ - خرداد",
+              "۱۰ - تیر", "۱۱ - مرداد", "۱۲ - شهریور"]
+    root = ROOT / "برنامه تحصیلی"
+    root.mkdir(exist_ok=True)
+    by_month = {m: [] for m in months}
+    undated = []
+    for label, path, pages in built:
+        rel = path.relative_to(root)
+        if rel.parts[0] == "تاریخ اعلام‌نشده":
+            undated.append((label, str(rel)))
+        elif rel.parts[0] in by_month:
+            by_month[rel.parts[0]].append((label, str(rel), pages))
+    for m in months:
+        d = root / m
+        d.mkdir(exist_ok=True)
+        rows = by_month.get(m, [])
+        lines = [f"# {m}", ""]
+        if rows:
+            lines.append(f"{len(rows)} برنامهٔ آزمون در این ماه.")
+            lines.append("")
+            for label, rel, pages in rows:
+                sub = Path(rel).parent.relative_to(m)      # مثلاً «۲۰ آذر»
+                base = Path(rel).name
+                stem = base.rsplit(".", 1)[0]
+                lines.append(f"- {label}: [Word](<{sub}/{base}>) · "
+                             f"[PDF](<{sub}/{stem}.pdf>)")
+        else:
+            lines.append("برنامهٔ آزمونی در این ماه نیست (طبق پوسترِ فایل جدید).")
+        (d / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # README ریشه: جدولِ همهٔ برنامه‌ها
+    head = ["# برنامه‌های مطالعاتی — چتر نجات", "",
+            "یک Word و یک PDF برای هر آزمون؛ تاریخ‌ها از فایل جدید (پوستر) است، "
+            "نه از فایل‌های قدیمی. ۱۴ آزمون تاریخ‌دار و ۳ جامعِ بی‌تاریخ.", "",
+            "| آزمون | Word | PDF |", "|---|---|---|"]
+    for m in months:
+        for label, rel, pages in by_month.get(m, []):
+            base = Path(rel).name
+            stem = base.rsplit(".", 1)[0]
+            sub = str(Path(rel).parent.relative_to(m))     # «۲۰ آذر»
+            head.append(f"| {label} | [Word](<{m}/{sub}/{base}>) | "
+                        f"[PDF](<{m}/{sub}/{stem}.pdf>) |")
+    for label, rel in undated:
+        base = Path(rel).name
+        stem = base.rsplit(".", 1)[0]
+        parent = str(Path(rel).parent)
+        head.append(f"| {label} — بدون تاریخ | [Word](<{parent}/{base}>) | "
+                    f"[PDF](<{parent}/{stem}.pdf>) |")
+    (root / "README.md").write_text("\n".join(head) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     built = []
     for item in PROGRAM["programs"]:
@@ -285,6 +349,7 @@ def main() -> int:
         print(f"  {item['label']:<16} {pages:>2} برگ  →  "
               f"{out.relative_to(ROOT)}")
     print(f"\n{len(built)} فایل Word ساخته شد.")
+    write_readmes(built)
     # فهرستِ تحویل برای چکِ بعدی
     (ROOT / "out").mkdir(exist_ok=True)
     (ROOT / "out" / "manifest.json").write_text(

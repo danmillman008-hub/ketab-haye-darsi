@@ -13,7 +13,7 @@
   * عنوان هر باکس باید در دادهٔ کتاب موجود باشد؛ اگر نبود، ساخته نمی‌شود و گزارش می‌شود.
   * گفتار زیست هرگز شکسته نمی‌شود؛ صفحه‌ای حذف یا دوباره شمرده نمی‌شود.
 """
-import json, sys, itertools
+import json, re, sys, itertools
 from pathlib import Path
 from datetime import timedelta
 
@@ -311,9 +311,29 @@ def topic_groups(units):
 
 
 def bio_label(chunk):
-    """برچسب روزِ زیست — دقیقاً سبک ریپو: نام گفتار + فصل + بازهٔ صفحه."""
+    """برچسب روزِ زیست — دقیقاً سبک ریپو: نام گفتار + فصل + بازهٔ صفحه.
+
+    اگر یک بخش بیش از دو فصل بگیرد (هفته‌های مرور/جامع)، به سبکِ اورجینالِ
+    برنامهٔ ۴ تیر نوشته می‌شود: «دنیای زنده، گوارش، تنفس…؛ ص۱–۱۱۱» — نامِ
+    فصل‌ها با ویرگول و یک بازه، نه فهرستِ «فصل ۱ و ۲ و ۳…».
+    """
     if not chunk:
         return "مرور و تثبیت مباحث هفته‌های پیشین همین مرحله"
+    chapters = {(u["grade"], u["chapter"]) for u in chunk}
+    if len(chapters) > 2:
+        names, seen = [], set()
+        for u in sorted(chunk, key=lambda x: (x.get("grade") or 0, x["start"])):
+            t = u.get("chapter_title")
+            if t and t not in seen:
+                seen.add(t)
+                names.append(t)
+        runs = page_runs(chunk)
+        rng = "، ".join(f"ص {fa(a)}–{fa(b)}" for a, b in runs[:2])
+        if len(runs) > 2:
+            rng += "…"
+        if names:
+            return ("، ".join(names[:6]) + ("…" if len(names) > 6 else "")
+                    + "؛ " + rng)
     by = {}
     for u in chunk:
         by.setdefault((u["grade"], u["chapter"]), []).append(u)
@@ -326,7 +346,23 @@ def bio_label(chunk):
         text = names if len(by) == 1 else title
         parts.append(text + "؛ فصل " + fa(ch) + "، گفتار " + label
                      + "؛ ص " + fa(us[0]["start"]) + "–" + fa(us[-1]["end"]))
-    return " / ".join(parts)
+    full = " / ".join(parts)
+    if len(full) > TOPIC_LIMIT - 1 and len(by) >= 2:
+        # جا نمی‌شود → به‌جای بریدن و گذاشتن «…»، فشرده می‌شود (سبک اورجینال):
+        # نامِ فصل‌ها با ویرگول + یک بازهٔ پیوسته.
+        cnames = []
+        for (g, ch), us in by.items():
+            t = us[0].get("chapter_title")
+            if t and t not in cnames:
+                cnames.append(t)
+        # هرگز min–max: اگر میان دو فصل شکاف باشد، صفحه‌ای که در برنامه
+        # نیست داخل بازه نمی‌آید (همان باگی که در scope_title رفع شد).
+        runs = page_runs(chunk)
+        rng = "، ".join(f"ص {fa(a)}–{fa(b)}" for a, b in runs[:2])
+        if len(runs) > 2:
+            rng += "…"
+        return "، ".join(cnames) + "؛ " + rng
+    return full
 
 
 def bio_subject(chunk):
@@ -390,6 +426,32 @@ def page_runs(us):
         else:
             out.append((a, b))
     return out
+
+
+def combo_title(units, scope):
+    """باکسِ «ترکیبی» به سبکِ اورجینال: نامِ موضوع‌ها با ویرگول + یک بازه.
+
+    اورجینال (برنامهٔ ۴ تیر): «مرور ریاضی سه پایه؛ مفاهیم و خطاهای ثبت‌شده» و
+    «دنیای زنده، گوارش، تنفس…؛ ص۱–۱۱۱» — هرگز «فصل ۱ و ۲ و ۳ و ۴ و ۵ و ۶ و ۷».
+    """
+    if not units:
+        return "ترکیبی"
+    runs = page_runs(units)
+    rng = "، ".join(f"ص {fa(a)}–{fa(b)}" for a, b in runs[:2])
+    if len(runs) > 2:
+        rng += "…"
+    titles, seen = [], set()
+    for u in sorted(units, key=lambda x: (x.get("grade") or 0, x["start"])):
+        t = u.get("title")
+        if t and t not in seen:
+            seen.add(t)
+            titles.append(t)
+    if not titles:
+        return ("ترکیبی؛ " + scope) if scope else "ترکیبی"
+    if len(titles) <= 2:
+        return f"ترکیبی؛ {'، '.join(titles)}؛ {rng}"
+    head = "، ".join(titles[:5]) + ("…" if len(titles) > 5 else "")
+    return f"ترکیبی؛ مرور {head}؛ {rng}"
 
 
 def scope_title(units, subject, grade=None):
@@ -514,6 +576,24 @@ def build_calendar():
 
 
 # ------------------------------------------------------------ ساخت هفته
+def names_only(topic):
+    """هفته‌های مرور/جامع: نامِ موضوع‌ها می‌ماند، بازهٔ صفحه حذف می‌شود.
+
+    سبک اورجینال (برنامهٔ ۴ تیر): «جبر، معادله، مجموعه و دنباله» — نه
+    «مجموعه…؛ ص ۱–۷ / متمم…؛ ص ۸–۱۳ / الگو…؛ ص ۱۴–۲۰ …».
+    """
+    parts = [p.strip() for p in topic.split(" / ")]
+    if len(parts) <= 2 and "…" not in topic:
+        return topic
+    out = []
+    for p in parts:
+        p = re.sub(r"؛?\s*ص\s*[۰-۹]+\s*[–-]\s*[۰-۹]+…?$", "", p).strip("؛ ")
+        p = re.sub(r"؛?\s*ص\s*[۰-۹]+…?$", "", p).strip("؛ ")
+        if p and p not in out:
+            out.append(p)
+    return "، ".join(out[:5]) + ("…" if len(out) > 5 else "")
+
+
 def week_content(subject, stage_no, week_units, review=False, note_start="", note_end=""):
     """موضوع هر باکس از واحدهای همان هفته — بدون اختراع عنوان."""
     if not week_units:
@@ -537,22 +617,34 @@ def week_content(subject, stage_no, week_units, review=False, note_start="", not
             out.append((label, "مرور و تثبیت مباحث همان هفته"))
         return out[:3]
     if subject == "chem":
-        return chem_runs(week_units, note_start, note_end)
+        out = chem_runs(week_units, note_start, note_end)
+        if review:
+            out = [(s, names_only(t)) for s, t in out]
+        return out
     # physics / math: ۶ باکس = درسنامه + ۵ تست
+    #
+    # قاعدهٔ اورجینال (plan.json): درسنامه «بخشِ اولِ هفته» است نه کلِ هفته، و
+    # باکسِ ترکیبی نامِ موضوعها را با ویرگول می‌نویسد نه «فصل ۱ و ۲ و ۳…».
     g = week_units[0].get("grade") if week_units else None
     scope = scope_title(week_units, subject, g)
     groups = split_n(week_units, 4)
     tests = []
-    for i, grp in enumerate(groups):
-        if not grp:
-            tests.append(("مرور " + scope) if scope else "")
-        else:
-            t = " / ".join(unit_title(u) for u in grp)
-            tests.append(t)
+    for grp in groups:
+        tests.append(" / ".join(unit_title(u) for u in grp) if grp else "")
+    if not any(tests):
+        tests = [scope] * 4
+    if review:
+        tests = [names_only(t) for t in tests]
+    # درسنامه = باریک‌ترین بخشِ واقعیِ هفته (اولین گروهِ پُر)، نه کلِ دامنه
+    first = next((t for t in tests if t), scope) or "مرور مباحث هفته"
+    if review:
+        first = "مرور " + first if not first.startswith("مرور") else first
+    # گروهِ خالی (تقسیمِ نامساوی) هرگز باکسِ بی‌موضوع نمی‌سازد
+    tests = [t or first for t in tests]
     while len(tests) < 4:
-        tests.append("مرور " + scope)
-    tests.append("ترکیبی؛ " + scope if scope else "ترکیبی")
-    return [scope] + tests
+        tests.append(first)
+    tests.append(combo_title(week_units, scope))
+    return [first] + tests[:4] + [tests[4]]
 
 
 def make_week(wi, start, content, review=False):
