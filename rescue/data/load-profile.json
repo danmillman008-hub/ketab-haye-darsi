@@ -1,0 +1,120 @@
+{
+  "$comment": "خروجی scripts/load_profile.py — بازتولیدشدنی. صفحه‌ها از curriculum-reference.json و بازه‌های جزئی از متن پوستر.",
+  "rows": [
+    {
+      "stage": 1,
+      "bio": 32,
+      "math": 46,
+      "phys": 52,
+      "chem": 46
+    },
+    {
+      "stage": 2,
+      "bio": 66,
+      "math": 83,
+      "phys": 43,
+      "chem": 38
+    },
+    {
+      "stage": 3,
+      "bio": 36,
+      "math": 59,
+      "phys": 27,
+      "chem": 30
+    },
+    {
+      "stage": 4,
+      "bio": 62,
+      "math": 53,
+      "phys": 126,
+      "chem": 38
+    },
+    {
+      "stage": 5,
+      "bio": 58,
+      "math": 53,
+      "phys": 58,
+      "chem": 50
+    },
+    {
+      "stage": 6,
+      "bio": 66,
+      "math": 52,
+      "phys": 52,
+      "chem": 43
+    },
+    {
+      "stage": 7,
+      "bio": 61,
+      "math": 24,
+      "phys": 29,
+      "chem": 24
+    },
+    {
+      "stage": 8,
+      "bio": 52,
+      "math": 20,
+      "phys": 23,
+      "chem": 24
+    },
+    {
+      "stage": 9,
+      "bio": 34,
+      "math": 96,
+      "phys": 42,
+      "chem": 66
+    },
+    {
+      "stage": 10,
+      "bio": 83,
+      "math": 71,
+      "phys": 30,
+      "chem": 48
+    },
+    {
+      "stage": 11,
+      "bio": 18,
+      "math": 64,
+      "phys": 119,
+      "chem": 33
+    },
+    {
+      "stage": 12,
+      "bio": null,
+      "math": null,
+      "phys": null,
+      "chem": null,
+      "note": "ردیف جامع — محتوای تازه ندارد؛ مرور کامل پایهٔ دوازدهم"
+    }
+  ],
+  "totals": {
+    "bio": 568,
+    "math": 621,
+    "phys": 601,
+    "chem": 440
+  },
+  "book_pages": {
+    "bio": 387,
+    "math": 484,
+    "phys": 349,
+    "chem": 368
+  },
+  "chapter_table_sum": {
+    "bio": 387,
+    "math": 397,
+    "phys": 349,
+    "chem": 368
+  },
+  "chapter_table_gap": {
+    "bio": 0,
+    "math": 87,
+    "phys": 0,
+    "chem": 0
+  },
+  "coverage_multiple": {
+    "bio": 1.468,
+    "math": 1.283,
+    "phys": 1.722,
+    "chem": 1.196
+  }
+}
