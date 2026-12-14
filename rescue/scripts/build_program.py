@@ -396,9 +396,16 @@ def chem_runs(units, note_start="", note_end=""):
                 runs[-1][2] = p
             else:
                 runs.append([g, p, p, t])
-        text = " / ".join(
-            f"{t}؛ ص {fa(a)}" + (f"–{fa(b)}" if a != b else "")
-            for _, a, b, t in runs)
+        # سبک اورجینال: نام‌ها با ویرگول + بازه، نه «a؛ ص x / b؛ ص y»
+        names, seen = [], set()
+        for _, a, b, t in runs:
+            if t not in seen:
+                seen.add(t)
+                names.append(t)
+        rngs = [f"ص {fa(a)}" + (f"–{fa(b)}" if a != b else "")
+                for _, a, b, _ in runs]
+        text = ("، ".join(names[:4]) + ("…" if len(names) > 4 else "")
+                + "؛ " + "، ".join(rngs[:2]) + ("…" if len(rngs) > 2 else ""))
         if i == 0 and note_start:
             text += "؛ " + note_start
         if i == 2 and note_end:
@@ -428,6 +435,40 @@ def page_runs(us):
     return out
 
 
+def group_title(us):
+    """عنوانِ یک گروه به سبکِ اورجینال: نام‌ها با ویرگول + یک بازهٔ صفحه.
+
+    اورجینال هرگز «a؛ ص ۱–۱۰ / b؛ ص ۱۱–۲۳» نمی‌نویسد؛ می‌نویسد:
+    «حرکت بر خط راست؛ مکان، جابه‌جایی، سرعت، شتاب و حرکت با سرعت ثابت؛ ص ۱–۱۵».
+    هم کوتاه‌تر است هم خوانا — و دیگر به سقفِ ۸۵ کاراکتر نمی‌خورد.
+    """
+    if not us:
+        return ""
+    names, seen = [], set()
+    for u in sorted(us, key=lambda x: (x.get("grade") or 0, x["start"])):
+        t = u.get("title")
+        if t and t not in seen:
+            seen.add(t)
+            names.append(t)
+    runs = page_runs(us)
+    rng = "، ".join(f"ص {fa(a)}–{fa(b)}" for a, b in runs[:2])
+    if len(runs) > 2:
+        rng += "…"
+    # بودجه‌بندی: نام‌ها تا جایی اضافه می‌شوند که «؛ بازه» هم جا شود؛
+    # وگرنه خودِ trim_topic می‌برد و بازهٔ صفحه خراب می‌شود.
+    head = ""
+    for n in names:
+        cand = f"{head}، {n}" if head else n
+        if len(cand) + len(rng) + 2 > TOPIC_LIMIT - 1:
+            break
+        head = cand
+    if not head:
+        head = names[0] if names else ""
+    if not head:
+        return rng
+    return f"{head}؛ {rng}" if rng else head
+
+
 def combo_title(units, scope):
     """باکسِ «ترکیبی» به سبکِ اورجینال: نامِ موضوع‌ها با ویرگول + یک بازه.
 
@@ -450,8 +491,10 @@ def combo_title(units, scope):
         return ("ترکیبی؛ " + scope) if scope else "ترکیبی"
     if len(titles) <= 2:
         return f"ترکیبی؛ {'، '.join(titles)}؛ {rng}"
-    head = "، ".join(titles[:5]) + ("…" if len(titles) > 5 else "")
-    return f"ترکیبی؛ مرور {head}؛ {rng}"
+    # زیاد است → اورجینال فقط نامِ اصلی را می‌گذارد؛ فهرستِ بلند «شلخته» می‌شود
+    return (f"ترکیبی؛ مرور {titles[0]}، {titles[1]} و…؛ {rng}"
+            if len(titles) > 3 else
+            f"ترکیبی؛ مرور {'، '.join(titles)}؛ {rng}")
 
 
 def scope_title(units, subject, grade=None):
@@ -527,7 +570,14 @@ def trim_topic(t, limit=TOPIC_LIMIT):
             head = f"{parts[0]}؛ {parts[-1]}"
             if len(head) <= limit - 1:
                 return head + " …"
-    return t[:limit - 1].rstrip() + "…"
+    # آخرین راه: هرگز وسطِ بازهٔ صفحه نبر — «ص ۳۹–۴۳» نباید «ص ۳۹–…» شود.
+    cut = t[:limit - 1]
+    m = re.search(r"ص\s*[۰-۹]+\s*[–-]\s*[۰-۹]*$", cut)
+    if m:
+        cut = cut[:m.start()].rstrip("؛، ")
+    elif re.search(r"ص\s*[۰-۹]*$", cut):
+        cut = re.sub(r"؛?\s*ص\s*[۰-۹]*$", "", cut).rstrip("؛، ")
+    return cut.rstrip() + "…"
 
 
 def box(s, t, d, h, n=0, review=False, src=None):
@@ -628,9 +678,7 @@ def week_content(subject, stage_no, week_units, review=False, note_start="", not
     g = week_units[0].get("grade") if week_units else None
     scope = scope_title(week_units, subject, g)
     groups = split_n(week_units, 4)
-    tests = []
-    for grp in groups:
-        tests.append(" / ".join(unit_title(u) for u in grp) if grp else "")
+    tests = [group_title(grp) if grp else "" for grp in groups]
     if not any(tests):
         tests = [scope] * 4
     if review:
