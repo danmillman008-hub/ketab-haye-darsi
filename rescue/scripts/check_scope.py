@@ -49,8 +49,15 @@ def main() -> int:
         print(f"❌ بیرون از دامنه: [{st}] {p}")
 
     print("\n== ۲) commitهای این شاخه ==")
-    log = git("log", "--name-only", "--pretty=format:__C__", "origin/main..HEAD")
-    committed = [l.strip() for l in log.splitlines() if l.strip() and l.strip() != "__C__"]
+    # core.quotePath مسیرهای فارسی را «"rescue/\330\250…"» نقل‌قول می‌کند؛
+    # بدون برداشتن گیومه، همهٔ فایل‌ها بیرون از دامنه دیده می‌شوند.
+    log = git("-c", "core.quotePath=false", "log", "--name-only",
+              "--pretty=format:__C__", "origin/main..HEAD")
+    committed = []
+    for l in log.splitlines():
+        l = l.strip().strip('"')
+        if l and l != "__C__":
+            committed.append(l)
     bad = [p for p in committed if not p.startswith(ALLOWED_PREFIX) and p not in ALLOWED_EXACT]
     if committed:
         print(f"{len(committed)} فایل در commitها؛ {len(bad)} فایل بیرون از دامنه")

@@ -377,8 +377,28 @@ def unit_title(u):
     return f"{u['title']}؛ ص {fa(u['start'])}" + (f"–{fa(u['end'])}" if u["start"] != u["end"] else "")
 
 
+def page_runs(us):
+    """بازه‌های پیوستهٔ صفحه — هرگز روی شکافِ فصل پرش نمی‌کند.
+
+    واحدهایی که صفحهٔ مشترک دارند (قانونِ فیزیک) یکی می‌شوند؛ فاصلهٔ
+    واقعی (مثلاً فصل ۴ که در برنامه نیست) باقی می‌ماند.
+    """
+    out = []
+    for a, b in sorted((u["start"], u["end"]) for u in us):
+        if out and a <= out[-1][1] + 1:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
 def scope_title(units, subject, grade=None):
-    """عنوانِ دامنهٔ هفته — به تفکیک پایه، تا فصلِ دو پایه با هم قاطی نشود."""
+    """عنوانِ دامنهٔ هفته — به تفکیک پایه، تا فصلِ دو پایه با هم قاطی نشود.
+
+    اگر صفحه‌ها پیوسته نباشند (فصلی در میانه حذف شده)، به‌جای «کمینه–بیشینه»
+    بازه‌های واقعی نوشته می‌شود تا دانش‌آموز صفحه‌ای را که در برنامه نیست
+    نخواند.
+    """
     if not units:
         return ""
     by = {}
@@ -387,14 +407,25 @@ def scope_title(units, subject, grade=None):
     parts = []
     for g in sorted(by, key=lambda x: (x is None, -(x or 0))):
         us = by[g]
-        lo = min(u["start"] for u in us)
-        hi = max(u["end"] for u in us)
-        chaps = sorted(set(u["chapter"] for u in us))
         head = (f"ریاضی {GRADE[g]}؛ " if g else "ریاضی؛ ") if subject == "math" \
             else f"{SUBJ_FA[subject]} {GRADE[g] if g else ''}؛ "
-        name = ref_name(subject, g, chaps) if g else ""
-        tail = f"فصل {' و '.join(fa(c) for c in chaps)}؛ ص {fa(lo)}–{fa(hi)}"
-        parts.append(head + (name + "؛ " if name else "") + tail)
+        runs = page_runs(us)
+        if len(runs) == 1:
+            chaps = sorted(set(u["chapter"] for u in us))
+            name = ref_name(subject, g, chaps) if g else ""
+            tail = (f"فصل {' و '.join(fa(c) for c in chaps)}؛ "
+                    f"ص {fa(runs[0][0])}–{fa(runs[0][1])}")
+            parts.append(head + (name + "؛ " if name else "") + tail)
+        else:
+            # شکاف هست → هر پیوستگی با فصلِ خودش، با « / » تا هرس هم بتواند ببردش
+            segs = []
+            by_ch = {}
+            for u in us:
+                by_ch.setdefault(u["chapter"], []).append(u)
+            for ch in sorted(by_ch):
+                for a, b in page_runs(by_ch[ch]):
+                    segs.append(f"فصل {fa(ch)}؛ ص {fa(a)}–{fa(b)}")
+            parts.append(head + " / ".join(segs))
     return " / ".join(parts)
 
 
