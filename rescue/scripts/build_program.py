@@ -332,8 +332,16 @@ def bio_label(chunk):
         if len(runs) > 2:
             rng += "…"
         if names:
-            return ("، ".join(names[:6]) + ("…" if len(names) > 6 else "")
-                    + "؛ " + rng)
+            # بودجه‌بندی تا بازهٔ صفحه همیشه جا شود (وگرنه trim کلش را حذف می‌کرد)
+            head = ""
+            for n in names:
+                cand = f"{head}، {n}" if head else n
+                if len(cand) + len(rng) + 2 > TOPIC_LIMIT - 1:
+                    break
+                head = cand
+            if head:
+                return f"{head}؛ {rng}"
+            return f"{names[0]}؛ {rng}" if rng else names[0]
     by = {}
     for u in chunk:
         by.setdefault((u["grade"], u["chapter"]), []).append(u)
@@ -404,12 +412,26 @@ def chem_runs(units, note_start="", note_end=""):
                 names.append(t)
         rngs = [f"ص {fa(a)}" + (f"–{fa(b)}" if a != b else "")
                 for _, a, b, _ in runs]
-        text = ("، ".join(names[:4]) + ("…" if len(names) > 4 else "")
-                + "؛ " + "، ".join(rngs[:2]) + ("…" if len(rngs) > 2 else ""))
-        if i == 0 and note_start:
-            text += "؛ " + note_start
-        if i == 2 and note_end:
-            text += "؛ " + note_end
+        note = (note_start if i == 0 and note_start else "") + \
+               ("؛ " if i == 0 and note_start and note_end else "") + \
+               (note_end if i == 2 and note_end else "")
+        rng = "، ".join(rngs[:2]) + ("…" if len(rngs) > 2 else "")
+        # بودجه‌بندی: بازهٔ صفحه همیشه باید جا شود — وگرنه trim_topic کلش را
+        # حذف می‌کرد و موضوعِ بدون «ص ...» می‌شد (۴۶ مورد).
+        head = ""
+        for n in names:
+            cand = f"{head}، {n}" if head else n
+            tail = ("؛ " + rng) if rng else ""
+            if note:
+                tail += "؛ " + note
+            if len(cand) + len(tail) > TOPIC_LIMIT - 1:
+                break
+            head = cand
+        if not head:
+            head = names[0] if names else ""
+        text = f"{head}؛ {rng}" if head and rng else (head or rng)
+        if note:
+            text += "؛ " + note
         grades = sorted(set(r[0] for r in runs))
         subj = "شیمی " + " و ".join(GRADE[g] for g in grades) if grades else "شیمی"
         out.append((subj, text))
@@ -680,18 +702,32 @@ def week_content(subject, stage_no, week_units, review=False, note_start="", not
     groups = split_n(week_units, 4)
     tests = [group_title(grp) if grp else "" for grp in groups]
     if not any(tests):
-        tests = [scope] * 4
+        tests = [""] * 4
     if review:
         tests = [names_only(t) for t in tests]
     # درسنامه = باریک‌ترین بخشِ واقعیِ هفته (اولین گروهِ پُر)، نه کلِ دامنه
     first = next((t for t in tests if t), scope) or "مرور مباحث هفته"
     if review:
         first = "مرور " + first if not first.startswith("مرور") else first
-    # گروهِ خالی (تقسیمِ نامساوی) هرگز باکسِ بی‌موضوع نمی‌سازد
-    tests = [t or first for t in tests]
+    combo = combo_title(week_units, scope)
+    # گروهِ خالی و تکرارِ متوالی هرگز: اگر هفته به ۴ گروه نرسد، جای خالی با
+    # «ترکیبی/مرور»ِ متمایز پر می‌شود — نه کپیِ گروهِ قبلی (باگ: دوشنبهٔ ریاضی
+    # دو بار «مفهوم مشتق؛ ص ۶۵–۷۶» با یک توضیح).
+    # «ترکیبی» خودِ آخرِ فهرست است؛ پس رفعِ تکرار باید علیهِ آن هم انجام
+    # شود وگرنه چهارشنبه دو بار «ترکیبی؛ …» می‌گیرد (باگِ ۳ موردی).
+    fb = ["مرور " + first, scope or "مرور مباحث هفته", "مرور جامع مباحث هفته"]
+    out, used = [], {combo}
+    for t in tests:
+        if not t or t in used:
+            t = next((f for f in fb if f not in used), fb[-1])
+        out.append(t)
+        used.add(t)
+    tests = out
     while len(tests) < 4:
-        tests.append(first)
-    tests.append(combo_title(week_units, scope))
+        t = next((f for f in fb if f not in used), combo)
+        tests.append(t)
+        used.add(t)
+    tests.append(combo)
     return [first] + tests[:4] + [tests[4]]
 
 

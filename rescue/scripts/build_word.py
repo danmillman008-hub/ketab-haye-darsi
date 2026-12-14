@@ -199,6 +199,32 @@ def render_day(meta, week, day, half):
     gap(1)
 
 
+def identity_row(meta):
+    """ردیفِ هویت و هدف — عیناً در نمونهٔ تأییدشده (plan-1-aban-1405) هست:
+
+        نام داوطلب: ___ | رشته / پایه: تجربی / دوازدهم | مشاور: ___
+        | هدف ساعت: ۴۷* | هدف تست: ۴۹۵
+
+    قبلاً رندر نمی‌شد و صفحه «شلخته» به نظر می‌رسید. هدف ۴۷ ساعت و ۴۹۵ تست
+    همان قراردادِ هفتگیِ خود برنامه است (۸+۷+۹+۷+۹+۷ و ۷۰+۵۵+۱۰۰+۸۵+۱۰۰+۸۵).
+    """
+    zero = not (meta.get("weeks") or [])
+    t = grid(1, 5, "Planner Header", [46, 60, 34, 31, 31])
+    t.rows[0].height = Mm(5.5)
+    for c in t.rows[0].cells:
+        c.vertical_alignment = w.WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        margins(c, left=1, right=1)
+        for edge in ("top", "left", "right"):
+            border(c, edge, val="nil")
+        border(c, "bottom", "DDDDDD", 3)
+    vals = ["نام داوطلب:", "رشته / پایه: تجربی / دهم تا دوازدهم", "مشاور:",
+            "هدف ساعت: " + ("—" if zero else "۴۷*"),
+            "هدف تست: " + ("—" if zero else "۴۹۵")]
+    for i, v in enumerate(vals):
+        text(t.cell(0, i).paragraphs[0], v, 7.5, bold=(i >= 3))
+    return t
+
+
 def render_exam_card(meta, week):
     t = grid(3, 1, "Planner Exam")
     t.rows[0].height = Mm(7)
@@ -247,6 +273,7 @@ def render_one(item: dict) -> Path:
             p.add_run().add_break(WD_BREAK.PAGE)
         week, half = sheet // 2, sheet % 2
         branding.planner_header(w, week, half)
+        identity_row(meta)
         gap(1)
 
         if weeks:
