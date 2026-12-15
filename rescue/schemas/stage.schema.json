@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "بخش stage در فایل stages.json (قانون: تاریخ جمعه، فاصله مضرب ۷، هیچ عددی حدسی نیست)",
+  "type": "object",
+  "required": ["no", "date_jalali", "confidence"],
+  "properties": {
+    "no": {"type": "integer"},
+    "date_jalali": {"type": ["string", "null"]},
+    "confidence": {"enum": ["verified", "uncertain", "unknown"]},
+    "uncertainty_note": {"type": "string"}
+  },
+  "if": {"properties": {"confidence": {"const": "uncertain"}}},
+  "then": {"required": ["uncertainty_note"]},
+  "additionalProperties": true
+}

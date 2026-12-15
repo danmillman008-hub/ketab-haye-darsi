@@ -1,0 +1,1116 @@
+{
+ "$source": "استخراج فقط-خواندنی از شاخهٔ arena/4a570b0c-ketab-haye-darsi (annual/curriculum.py + annual/BOOK_EDITIONS.json). هیچ فایلی از آن شاخه تغییر نکرد.",
+ "books": [
+  {
+   "key": "b10",
+   "file": "google_drive/C110216 (2).pdf",
+   "drive_id": "1pSgBQkHqVyyBdyQfhjuPLGXj7RWlDe3k",
+   "print_year": 1405,
+   "sha256": "58f6685b03e63b07a10eb4243f89aca467264eb9d9f419febd2a25bf47320114",
+   "pdf_pages": 120,
+   "printed_content_end": 111,
+   "pdf_offset": 6
+  },
+  {
+   "key": "b11",
+   "file": "google_drive/C111216.pdf",
+   "drive_id": "1C_lHBjJmj6ZcytTvs36OJ3EFCxyRBiQF",
+   "print_year": 1405,
+   "sha256": "ea24ce40ecafd3f5dbdad5ac0e46984c8fe8d43dab33226bd09bda5c03b3262b",
+   "pdf_pages": 168,
+   "printed_content_end": 152,
+   "pdf_offset": 8
+  },
+  {
+   "key": "b12",
+   "file": "google_drive/C112216 (2).pdf",
+   "drive_id": "1eysOP0ItX2H9gcH5Qu7REdRk2qfxU7ug",
+   "print_year": 1405,
+   "sha256": "e0b8f1be318499a2b162f30a9dea9fc8e8cc334e633ee9748ddfd38e6e0ebd91",
+   "pdf_pages": 136,
+   "printed_content_end": 124,
+   "pdf_offset": 8
+  },
+  {
+   "key": "c10",
+   "file": "google_drive/C110210 (4).pdf",
+   "drive_id": "1K2lbD6i-NyYcdQCHByPravQD5JJklW1r",
+   "print_year": 1405,
+   "sha256": "ee15155a28806185a3620acbf3f45e4c2825d15e5fb38f57cf14a3bc17ce3e36",
+   "pdf_pages": 136,
+   "printed_content_end": 122,
+   "pdf_offset": 10
+  },
+  {
+   "key": "c11",
+   "file": "google_drive/C111210 (2).pdf",
+   "drive_id": "1-zZ8sQc2eFRnUYkLf0zPRVthUzYsnKq8",
+   "print_year": 1405,
+   "sha256": "c7e35f67ae84d6dedeeefbe3efb77881d39a7620b0e6fc12eeb28358f469f257",
+   "pdf_pages": 136,
+   "printed_content_end": 123,
+   "pdf_offset": 8
+  },
+  {
+   "key": "c12",
+   "file": "google_drive/C112210.pdf",
+   "drive_id": "1wnuo80nizjZ-usCKpcCaL9gfXZ1EtK_J",
+   "print_year": 1405,
+   "sha256": "8dbf4ab4969abb48bcd55293a834b28fc189f27182d6e5dc7af9a51d6f5ce563",
+   "pdf_pages": 136,
+   "printed_content_end": 123,
+   "pdf_offset": 8
+  },
+  {
+   "key": "m10",
+   "file": "google_drive/C110211 (3).pdf",
+   "drive_id": "1Ff8JGImVmnI-0nmwHVbjFg07mcRx1rml",
+   "print_year": 1405,
+   "sha256": "e20ccb8cb88c75dab899ffb9c69801557e5327522044e97c0223840be83da59d",
+   "pdf_pages": 176,
+   "printed_content_end": 170,
+   "pdf_offset": 6
+  },
+  {
+   "key": "m11",
+   "file": "google_drive/C111211 (2).pdf",
+   "drive_id": "1U68kZ3vGkF5Apw9jfXoevoRk2gkSyrQk",
+   "print_year": 1405,
+   "sha256": "e5c287975ff848a499fc75ed4889120b1cd6aac6b9feb6357e083da3919185b1",
+   "pdf_pages": 176,
+   "printed_content_end": 166,
+   "pdf_offset": 8
+  },
+  {
+   "key": "m12",
+   "file": "google_drive/C112211 (2).pdf",
+   "drive_id": "1U_I-KA0R11lNSBtKj71fA8o5Evwkrl7i",
+   "print_year": 1405,
+   "sha256": "bc1b9a3e2e8934025c464672cf0678ffcd7bf20fa2ad39ff14cb397881b1209c",
+   "pdf_pages": 160,
+   "printed_content_end": 148,
+   "pdf_offset": 8
+  },
+  {
+   "key": "p10",
+   "file": "google_drive/C110214 (1).pdf",
+   "drive_id": "1G12GDK-VN5s415Dle985U-1oKPQZ3-DZ",
+   "print_year": 1405,
+   "sha256": "5d8c8f85dc8b79e481694d559404fcf17eacaa1b51f93b746f6a755078a13db9",
+   "pdf_pages": 136,
+   "printed_content_end": 120,
+   "pdf_offset": 10
+  },
+  {
+   "key": "p11",
+   "file": "google_drive/C111244 (1).pdf",
+   "drive_id": "1QzEd-1Yh-I7rIpjE6c0LMdPwKO1Zz3GQ",
+   "print_year": 1405,
+   "sha256": "2fbda9ed4bdedb20ee3182e39e0eb39c15f908770cd7de56fff3d91a6160aac4",
+   "pdf_pages": 119,
+   "printed_content_end": 104,
+   "pdf_offset": 8
+  },
+  {
+   "key": "p12",
+   "file": "google_drive/C112244 (2).pdf",
+   "drive_id": "1i9UhPOaLrahssFAgr9DCW0Qt1DJV4lDV",
+   "print_year": 1405,
+   "sha256": "25662ce9a7d292b0f70048a82b412e64ed9ac000add1f19730ba9c2b066ebc7e",
+   "pdf_pages": 143,
+   "printed_content_end": 125,
+   "pdf_offset": 9
+  }
+ ],
+ "bio": {
+  "10": {
+   "book": "b10",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "دنیای زنده",
+     "start": 1,
+     "end": 16,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "زیست‌شناسی چیست؟",
+       "start": 2,
+       "end": 6
+      },
+      {
+       "no": 2,
+       "title": "گسترهٔ حیات",
+       "start": 7,
+       "end": 10
+      },
+      {
+       "no": 3,
+       "title": "یاخته و بافت",
+       "start": 11,
+       "end": 16
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "title": "گوارش و جذب",
+     "start": 17,
+     "end": 32,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "ساختار لولهٔ گوارش",
+       "start": 18,
+       "end": 24
+      },
+      {
+       "no": 2,
+       "title": "جذب و تنظیم گوارش",
+       "start": 25,
+       "end": 29
+      },
+      {
+       "no": 3,
+       "title": "تنوع گوارش",
+       "start": 30,
+       "end": 32
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "title": "تبادلات گازی",
+     "start": 33,
+     "end": 46,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "سازوکار تنفس",
+       "start": 34,
+       "end": 39
+      },
+      {
+       "no": 2,
+       "title": "تهویهٔ ششی",
+       "start": 40,
+       "end": 44
+      },
+      {
+       "no": 3,
+       "title": "تنوع تبادلات گازی",
+       "start": 45,
+       "end": 46
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "title": "گردش مواد",
+     "start": 47,
+     "end": 68,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "قلب",
+       "start": 48,
+       "end": 54
+      },
+      {
+       "no": 2,
+       "title": "رگ‌ها",
+       "start": 55,
+       "end": 60
+      },
+      {
+       "no": 3,
+       "title": "خون",
+       "start": 61,
+       "end": 64
+      },
+      {
+       "no": 4,
+       "title": "تنوع گردش مواد",
+       "start": 65,
+       "end": 68
+      }
+     ]
+    },
+    {
+     "no": 5,
+     "title": "تنظیم اسمزی و دفع",
+     "start": 69,
+     "end": 78,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "هم‌ایستایی و کلیه",
+       "start": 70,
+       "end": 72
+      },
+      {
+       "no": 2,
+       "title": "تشکیل و تخلیهٔ ادرار",
+       "start": 73,
+       "end": 75
+      },
+      {
+       "no": 3,
+       "title": "تنوع دفع",
+       "start": 76,
+       "end": 78
+      }
+     ]
+    },
+    {
+     "no": 6,
+     "title": "از یاخته تا گیاه",
+     "start": 79,
+     "end": 96,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "یاختهٔ گیاهی",
+       "start": 80,
+       "end": 85
+      },
+      {
+       "no": 2,
+       "title": "سامانهٔ بافتی",
+       "start": 86,
+       "end": 89
+      },
+      {
+       "no": 3,
+       "title": "ساختار گیاهان",
+       "start": 90,
+       "end": 96
+      }
+     ]
+    },
+    {
+     "no": 7,
+     "title": "جذب و انتقال در گیاه",
+     "start": 97,
+     "end": 111,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تغذیهٔ گیاهی",
+       "start": 98,
+       "end": 101
+      },
+      {
+       "no": 2,
+       "title": "جانداران مؤثر در تغذیه",
+       "start": 102,
+       "end": 104
+      },
+      {
+       "no": 3,
+       "title": "انتقال مواد",
+       "start": 105,
+       "end": 111
+      }
+     ]
+    }
+   ]
+  },
+  "11": {
+   "book": "b11",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "تنظیم عصبی",
+     "start": 1,
+     "end": 18,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "یاخته‌های عصبی",
+       "start": 2,
+       "end": 8
+      },
+      {
+       "no": 2,
+       "title": "دستگاه عصبی",
+       "start": 9,
+       "end": 18
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "title": "حواس",
+     "start": 19,
+     "end": 36,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "گیرنده‌های حسی",
+       "start": 20,
+       "end": 22
+      },
+      {
+       "no": 2,
+       "title": "حواس ویژه",
+       "start": 23,
+       "end": 32
+      },
+      {
+       "no": 3,
+       "title": "حواس جانوران",
+       "start": 33,
+       "end": 36
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "title": "دستگاه حرکتی",
+     "start": 37,
+     "end": 52,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "استخوان و اسکلت",
+       "start": 38,
+       "end": 44
+      },
+      {
+       "no": 2,
+       "title": "ماهیچه",
+       "start": 45,
+       "end": 52
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "title": "تنظیم شیمیایی",
+     "start": 53,
+     "end": 62,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "ارتباط شیمیایی",
+       "start": 54,
+       "end": 55
+      },
+      {
+       "no": 2,
+       "title": "غدد درون‌ریز",
+       "start": 56,
+       "end": 62
+      }
+     ]
+    },
+    {
+     "no": 5,
+     "title": "ایمنی",
+     "start": 63,
+     "end": 78,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "خط اول دفاع",
+       "start": 64,
+       "end": 65
+      },
+      {
+       "no": 2,
+       "title": "خط دوم دفاع",
+       "start": 66,
+       "end": 71
+      },
+      {
+       "no": 3,
+       "title": "دفاع اختصاصی",
+       "start": 72,
+       "end": 78
+      }
+     ]
+    },
+    {
+     "no": 6,
+     "title": "تقسیم یاخته",
+     "start": 79,
+     "end": 96,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "فام‌تن",
+       "start": 80,
+       "end": 83
+      },
+      {
+       "no": 2,
+       "title": "رشتمان",
+       "start": 84,
+       "end": 91
+      },
+      {
+       "no": 3,
+       "title": "کاستمان",
+       "start": 92,
+       "end": 96
+      }
+     ]
+    },
+    {
+     "no": 7,
+     "title": "تولیدمثل",
+     "start": 97,
+     "end": 118,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تولیدمثل مرد",
+       "start": 98,
+       "end": 101
+      },
+      {
+       "no": 2,
+       "title": "تولیدمثل زن",
+       "start": 102,
+       "end": 107
+      },
+      {
+       "no": 3,
+       "title": "رشد جنین",
+       "start": 108,
+       "end": 114
+      },
+      {
+       "no": 4,
+       "title": "تولیدمثل جانوران",
+       "start": 115,
+       "end": 118
+      }
+     ]
+    },
+    {
+     "no": 8,
+     "title": "تولیدمثل نهاندانگان",
+     "start": 119,
+     "end": 136,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تولیدمثل غیرجنسی",
+       "start": 120,
+       "end": 123
+      },
+      {
+       "no": 2,
+       "title": "تولیدمثل جنسی",
+       "start": 124,
+       "end": 129
+      },
+      {
+       "no": 3,
+       "title": "از تخم تا گیاه",
+       "start": 130,
+       "end": 136
+      }
+     ]
+    },
+    {
+     "no": 9,
+     "title": "پاسخ گیاه به محرک",
+     "start": 137,
+     "end": 152,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تنظیم رشد",
+       "start": 138,
+       "end": 145
+      },
+      {
+       "no": 2,
+       "title": "پاسخ به محیط",
+       "start": 146,
+       "end": 152
+      }
+     ]
+    }
+   ]
+  },
+  "12": {
+   "book": "b12",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "مولکول‌های اطلاعاتی",
+     "start": 1,
+     "end": 20,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "نوکلئیک‌اسیدها",
+       "start": 2,
+       "end": 8
+      },
+      {
+       "no": 2,
+       "title": "همانندسازی دنا",
+       "start": 9,
+       "end": 14
+      },
+      {
+       "no": 3,
+       "title": "پروتئین‌ها",
+       "start": 15,
+       "end": 20
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "title": "جریان اطلاعات",
+     "start": 21,
+     "end": 36,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "رونویسی",
+       "start": 22,
+       "end": 26
+      },
+      {
+       "no": 2,
+       "title": "به سوی پروتئین",
+       "start": 27,
+       "end": 32
+      },
+      {
+       "no": 3,
+       "title": "تنظیم بیان ژن",
+       "start": 33,
+       "end": 36
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "title": "انتقال اطلاعات",
+     "start": 37,
+     "end": 46,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "مفاهیم پایه",
+       "start": 38,
+       "end": 41
+      },
+      {
+       "no": 2,
+       "title": "انواع صفات",
+       "start": 42,
+       "end": 46
+      }
+     ]
+    },
+    {
+     "no": 4,
+     "title": "تغییر اطلاعات وراثتی",
+     "start": 47,
+     "end": 62,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تغییر مادهٔ وراثتی",
+       "start": 48,
+       "end": 52
+      },
+      {
+       "no": 2,
+       "title": "تغییر جمعیت",
+       "start": 53,
+       "end": 56
+      },
+      {
+       "no": 3,
+       "title": "تغییر گونه",
+       "start": 57,
+       "end": 62
+      }
+     ]
+    },
+    {
+     "no": 5,
+     "title": "از ماده به انرژی",
+     "start": 63,
+     "end": 76,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "تأمین انرژی",
+       "start": 64,
+       "end": 68
+      },
+      {
+       "no": 2,
+       "title": "اکسایش بیشتر",
+       "start": 69,
+       "end": 72
+      },
+      {
+       "no": 3,
+       "title": "زیستن مستقل از اکسیژن",
+       "start": 73,
+       "end": 76
+      }
+     ]
+    },
+    {
+     "no": 6,
+     "title": "از انرژی به ماده",
+     "start": 77,
+     "end": 90,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "فتوسنتز",
+       "start": 78,
+       "end": 81
+      },
+      {
+       "no": 2,
+       "title": "واکنش‌های فتوسنتزی",
+       "start": 82,
+       "end": 85
+      },
+      {
+       "no": 3,
+       "title": "فتوسنتز در شرایط دشوار",
+       "start": 86,
+       "end": 90
+      }
+     ]
+    },
+    {
+     "no": 7,
+     "title": "فناوری‌های نوین زیستی",
+     "start": 91,
+     "end": 106,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "مهندسی ژنتیک",
+       "start": 92,
+       "end": 96
+      },
+      {
+       "no": 2,
+       "title": "مهندسی پروتئین و بافت",
+       "start": 97,
+       "end": 100
+      },
+      {
+       "no": 3,
+       "title": "کاربردهای زیست‌فناوری",
+       "start": 101,
+       "end": 106
+      }
+     ]
+    },
+    {
+     "no": 8,
+     "title": "رفتارهای جانوران",
+     "start": 107,
+     "end": 124,
+     "goftars": [
+      {
+       "no": 1,
+       "title": "اساس رفتار",
+       "start": 108,
+       "end": 114
+      },
+      {
+       "no": 2,
+       "title": "انتخاب طبیعی و رفتار",
+       "start": 115,
+       "end": 120
+      },
+      {
+       "no": 3,
+       "title": "ارتباط و زندگی گروهی",
+       "start": 121,
+       "end": 124
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "physics": {
+  "10": {
+   "book": "p10",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "فیزیک و اندازه‌گیری",
+     "start": 1,
+     "end": 22
+    },
+    {
+     "no": 2,
+     "title": "ویژگی‌های فیزیکی مواد",
+     "start": 23,
+     "end": 52
+    },
+    {
+     "no": 3,
+     "title": "کار، انرژی و توان",
+     "start": 53,
+     "end": 82
+    },
+    {
+     "no": 4,
+     "title": "دما و گرما",
+     "start": 83,
+     "end": 120
+    }
+   ]
+  },
+  "11": {
+   "book": "p11",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "الکتریسیتهٔ ساکن",
+     "start": 1,
+     "end": 38
+    },
+    {
+     "no": 2,
+     "title": "جریان و مدار",
+     "start": 39,
+     "end": 64
+    },
+    {
+     "no": 3,
+     "title": "مغناطیس و القا",
+     "start": 65,
+     "end": 104
+    }
+   ]
+  },
+  "12": {
+   "book": "p12",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "حرکت بر خط راست",
+     "start": 1,
+     "end": 26
+    },
+    {
+     "no": 2,
+     "title": "دینامیک",
+     "start": 27,
+     "end": 52
+    },
+    {
+     "no": 3,
+     "title": "نوسان و امواج",
+     "start": 53,
+     "end": 94
+    },
+    {
+     "no": 4,
+     "title": "فیزیک اتمی و هسته‌ای",
+     "start": 95,
+     "end": 125
+    }
+   ]
+  }
+ },
+ "chemistry": {
+  "10": {
+   "book": "c10",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "کیهان، زادگاه الفبای هستی",
+     "start": 1,
+     "end": 46
+    },
+    {
+     "no": 2,
+     "title": "ردپای گازها در زندگی",
+     "start": 47,
+     "end": 84
+    },
+    {
+     "no": 3,
+     "title": "آب، آهنگ زندگی",
+     "start": 85,
+     "end": 122
+    }
+   ]
+  },
+  "11": {
+   "book": "c11",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "قدر هدایای زمینی را بدانیم",
+     "start": 1,
+     "end": 50
+    },
+    {
+     "no": 2,
+     "title": "در پی غذای سالم",
+     "start": 51,
+     "end": 98
+    },
+    {
+     "no": 3,
+     "title": "پوشاک، نیازی پایان‌ناپذیر",
+     "start": 99,
+     "end": 123
+    }
+   ]
+  },
+  "12": {
+   "book": "c12",
+   "chapters": [
+    {
+     "no": 1,
+     "title": "مولکول‌ها در خدمت تندرستی",
+     "start": 1,
+     "end": 36
+    },
+    {
+     "no": 2,
+     "title": "آسایش و رفاه در سایه شیمی",
+     "start": 37,
+     "end": 66
+    },
+    {
+     "no": 3,
+     "title": "شیمی، جلوه‌ای از هنر، زیبایی و ماندگاری",
+     "start": 67,
+     "end": 90
+    },
+    {
+     "no": 4,
+     "title": "شیمی، راهی به سوی آینده‌ای روشن‌تر",
+     "start": 91,
+     "end": 123
+    }
+   ]
+  }
+ },
+ "math": {
+  "note": "از M(...) های annual/curriculum.py. جدول «فصل→صفحه» برای ریاضی در ریپو صریح نیست؛ اینجا فقط قطعه‌های صفحه‌ایِ واقعیِ استفاده‌شده در برنامه‌ها آمده است.",
+  "segments_by_grade": {
+   "10": [
+    {
+     "topic": "مجموعه، الگو و دنباله",
+     "book": "m10",
+     "range": [
+      1,
+      27
+     ]
+    },
+    {
+     "topic": "مثلثات (نسبت‌ها و دایرهٔ مثلثاتی)",
+     "book": "m10",
+     "range": [
+      28,
+      46
+     ]
+    },
+    {
+     "topic": "توان‌های گویا و عبارت‌های جبری",
+     "book": "m10",
+     "range": [
+      47,
+      68
+     ]
+    },
+    {
+     "topic": "معادله، نامعادله و تعیین علامت",
+     "book": "m10",
+     "range": [
+      83,
+      93
+     ]
+    },
+    {
+     "topic": "تابع: مفهوم و نمایش / دامنه و برد / انواع تابع",
+     "book": "m10",
+     "range": [
+      94,
+      117
+     ]
+    },
+    {
+     "topic": "شمارش بدون شمردن",
+     "book": "m10",
+     "range": [
+      118,
+      140
+     ]
+    },
+    {
+     "topic": "احتمال",
+     "book": "m10",
+     "range": [
+      141,
+      151
+     ]
+    },
+    {
+     "topic": "آمار",
+     "book": "m10",
+     "range": [
+      152,
+      170
+     ]
+    }
+   ],
+   "11": [
+    {
+     "topic": "هندسهٔ تحلیلی (مختصات، خط، فاصله)",
+     "book": "m11",
+     "range": [
+      1,
+      10
+     ]
+    },
+    {
+     "topic": "معادلات گویا و رادیکالی",
+     "book": "m11",
+     "range": [
+      19,
+      24
+     ]
+    },
+    {
+     "topic": "ترسیم‌های هندسی",
+     "book": "m11",
+     "range": [
+      25,
+      30
+     ]
+    },
+    {
+     "topic": "هندسه (تالس، تشابه)",
+     "book": "m11",
+     "range": [
+      31,
+      46
+     ]
+    },
+    {
+     "topic": "توابع: انواع، یکنوایی، وارون",
+     "book": "m11",
+     "range": [
+      47,
+      70
+     ]
+    },
+    {
+     "topic": "مثلثات (توابع مثلثاتی، تبدیل)",
+     "book": "m11",
+     "range": [
+      71,
+      94
+     ]
+    },
+    {
+     "topic": "توابع نمایی و لگاریتمی",
+     "book": "m11",
+     "range": [
+      95,
+      118
+     ]
+    },
+    {
+     "topic": "حد",
+     "book": "m11",
+     "range": [
+      119,
+      142
+     ]
+    },
+    {
+     "topic": "احتمال و آمار",
+     "book": "m11",
+     "range": [
+      143,
+      166
+     ]
+    }
+   ],
+   "12": [
+    {
+     "topic": "تابع",
+     "book": "m12",
+     "range": [
+      1,
+      29
+     ]
+    },
+    {
+     "topic": "مثلثات و معادلات مثلثاتی",
+     "book": "m12",
+     "range": [
+      31,
+      48
+     ]
+    },
+    {
+     "topic": "حد بی‌نهایت و حد در بی‌نهایت",
+     "book": "m12",
+     "range": [
+      49,
+      76
+     ]
+    },
+    {
+     "topic": "مشتق",
+     "book": "m12",
+     "range": [
+      77,
+      100
+     ]
+    },
+    {
+     "topic": "کاربرد مشتق (اکسترمم، بهینه‌سازی)",
+     "book": "m12",
+     "range": [
+      101,
+      120
+     ]
+    },
+    {
+     "topic": "هندسه (فصل ۶)",
+     "book": "m12",
+     "range": [
+      121,
+      142
+     ]
+    },
+    {
+     "topic": "احتمال (فصل ۷)",
+     "book": "m12",
+     "range": [
+      143,
+      148
+     ]
+    }
+   ]
+  },
+  "integrity": "همهٔ بازه‌ها از M(...) موجود در ریپو گرفته شده و در check_topics.py هم استفاده می‌شوند؛ صرفاً جامع نیستند (همهٔ صفحات کتاب را پوشش نمی‌دهند)."
+ },
+ "missing_in_repo": [
+  "زمین‌شناسی: هیچ کتاب یا جدول فصلی در ریپو نیست",
+  "جدول کامل فصل→صفحهٔ ریاضی: در ریپو نیست، فقط قطعه‌های بالا"
+ ]
+}
