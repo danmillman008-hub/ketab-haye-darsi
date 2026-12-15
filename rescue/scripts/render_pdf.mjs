@@ -1,16 +1,18 @@
 // PDF از همان Word — با همان مبدلی که ریپوی اصلی استفاده می‌کند.
-// اجرا از ریشهٔ rescue/:  node scripts/render_pdf.mjs
+// اجرا از ریشهٔ rescue/:  node scripts/render_pdf.mjs [مسیرِ manifest]
 //
 // یک فایل PDF برای هر آزمون، کنار همان .docx. تعداد صفحهٔ هر PDF باید
-// دقیقاً با شمار برگِ ثبت‌شده در out/manifest.json برابر باشد
-// (آزمونِ ۲ هفته‌ای = ۴ برگ).
+// دقیقاً با شمار برگِ ثبت‌شده در manifest برابر باشد (آزمونِ ۲ هفته‌ای = ۴ برگ).
+// پیش‌فرض: out/manifest.json (برنامهٔ اصلی)؛
+// لایهٔ نهایی: node scripts/render_pdf.mjs out/manifest-finals.json
 import {createConverter} from '@deepseek-ai/libreoffice-kit';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 
 const R = path.resolve(import.meta.dirname, '..');
+const manArg = process.argv[2] || 'out/manifest.json';
 const manifest = JSON.parse(
-    await fs.readFile(path.join(R, 'out/manifest.json'), 'utf8'));
+    await fs.readFile(path.join(R, manArg), 'utf8'));
 
 const c = await createConverter({
   timeoutMs: 300000,

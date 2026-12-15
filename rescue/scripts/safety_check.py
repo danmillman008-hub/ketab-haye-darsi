@@ -71,7 +71,8 @@ FORBIDDEN = ["ماز", "annual/", "PAGE_CATALOG", "SOURCE_QA", "build_data.py",
 def s1_no_old_reads():
     """هیچ‌کدام از اسکریپت‌های خطِ تولید نباید فایلی خارج از rescue/ بخواند."""
     live = ["build_program.py", "build_word.py", "render_pdf.mjs",
-            "check_program.py", "check_word.py"]
+            "check_program.py", "check_word.py", "build_finals.py",
+            "build_word_finals.py", "check_finals.py", "book_index.py"]
     bad = []
     for name in live:
         src = (ROOT / "scripts" / name).read_text(encoding="utf-8")
@@ -159,7 +160,9 @@ def s1_no_forbidden_in_docx():
     """هیچ رشتهٔ ممنوعی نباید در فایل‌های ورد دانش‌آموزی باشد."""
     bad = []
     n = 0
-    for f in sorted((ROOT / "برنامه تحصیلی").rglob("*.docx")):
+    # هر دو ریشهٔ دانش‌آموزی: اصلی و «با دروس نهایی»
+    _roots = [ROOT / "برنامه تحصیلی", ROOT / "برنامه تحصیلی — با دروس نهایی"]
+    for f in sorted(p for _r in _roots for p in _r.rglob("*.docx")):
         d = Document(f)
         parts = [p.text for p in d.paragraphs]
         for t in d.tables:
